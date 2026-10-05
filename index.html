@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>001studio | Affordable Luxury Fashion Sri Lanka</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            linen: '#F4F1EA',
+                            sand: '#EAE5DC',
+                            taupe: '#D5CCBE',
+                            charcoal: '#1A1A1A',
+                            muted: '#736B63',
+                            accent: '#C5A880'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F9F7F5;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
+        .serif-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F4F1EA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CCBE;
+            border-radius: 3px;
+        }
+        .glass-nav {
+            background: rgba(249, 247, 245, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .img-zoom {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-[#F9F7F5] text-[#1A1A1A] antialiased selection:bg-[#C5A880] selection:text-white">
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-[#EAE5DC] transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-[#1A1A1A] focus:outline-none p-1" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <!-- Brand Logo -->
+            <a href="#home" class="flex items-center space-x-2">
+                <span class="serif-heading text-2xl sm:text-3xl font-bold tracking-widest text-[#1A1A1A]">001<span class="text-[#C5A880] font-light">STUDIO</span></span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+                <a href="#catalog" class="text-[#1A1A1A] hover:text-[#C5A880] transition-colors py-2 border-b-2 border-[#1A1A1A]">Collection</a>
+                <a href="#story" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Our Story</a>
+                <a href="#fabrics" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Fabrics</a>
+                <a href="#contact" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Contact</a>
+            </nav>
+
+            <!-- Right Actions: Currency, Search, Cart -->
+            <div class="flex items-center space-x-5 sm:space-x-6">
+                <!-- Currency Selector -->
+                <div class="relative hidden sm:block">
+                    <select id="currency-selector" class="bg-transparent text-xs font-semibold tracking-wider text-[#1A1A1A] border border-[#D5CCBE] rounded-full py-1.5 px-3 focus:outline-none focus:border-[#1A1A1A] cursor-pointer" aria-label="Select Currency">
+                        <option value="LKR">LKR (Rs.)</option>
+                        <option value="USD">USD ($)</option>
+                    </select>
+                </div>
+
+                <!-- Search Trigger -->
+                <button id="search-trigger" class="text-lg text-[#1A1A1A] hover:text-[#C5A880] transition-colors" title="Search catalog">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <!-- Cart Drawer Trigger -->
+                <button id="cart-trigger" class="relative text-lg text-[#1A1A1A] hover:text-[#C5A880] transition-colors p-1" title="Shopping Bag">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-[#1A1A1A] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#F9F7F5] border-b border-[#EAE5DC] shadow-xl py-6 px-6 transition-all">
+            <nav class="flex flex-col space-y-4 text-base font-medium">
+                <a href="#catalog" class="mobile-link text-[#1A1A1A] hover:text-[#C5A880]">Collection</a>
+                <a href="#story" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Our Story</a>
+                <a href="#fabrics" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Fabrics</a>
+                <a href="#contact" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Contact</a>
+                <div class="pt-4 border-t border-[#EAE5DC] flex items-center justify-between">
+                    <span class="text-xs text-[#736B63]">Select Currency</span>
+                    <select id="mobile-currency-selector" class="bg-transparent text-xs font-semibold text-[#1A1A1A] border border-[#D5CCBE] rounded-full py-1 px-3" aria-label="Select Currency Mobile">
+                        <option value="LKR">LKR (Rs.)</option>
+                        <option value="USD">USD ($)</option>
+                    </select>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative pt-28 sm:pt-32 min-h-[90vh] flex items-center bg-[#F4F1EA] overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Editorial Text -->
+                <div class="lg:col-span-7 space-y-6 sm:space-y-8 z-10">
+                    <div class="inline-flex items-center space-x-2 bg-[#EAE5DC] px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest text-[#736B63]">
+                        <span class="w-2 h-2 rounded-full bg-[#C5A880]"></span>
+                        <span>KURUNEGALA, SRI LANKA · AFFORDABLE LUXURY</span>
+                    </div>
+                    <h1 class="serif-heading text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.1] text-[#1A1A1A]">
+                        Versatile Styles. <br><span class="italic font-normal">Poly, Cotton & Linen.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-[#736B63] max-w-xl font-light leading-relaxed">
+                        Thoughtfully curated apparel tailored from breathable linens, combed cottons, and refined poly blends. Designed for effortless transitions from Colombo mornings to tropical evenings. Sizes XS to 3XL.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
+                        <a href="#catalog" class="bg-[#1A1A1A] text-white text-sm font-medium tracking-widest uppercase px-8 py-4 rounded-full text-center hover:bg-[#C5A880] transition-all shadow-sm">
+                            Shop the Collection
+                        </a>
+                        <a href="#story" class="border border-[#1A1A1A] text-[#1A1A1A] text-sm font-medium tracking-widest uppercase px-8 py-4 rounded-full text-center hover:bg-[#1A1A1A] hover:text-white transition-all">
+                            Our Story
+                        </a>
+                    </div>
+                    <!-- Brand Metrics -->
+                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-[#D5CCBE]/50">
+                        <div>
+                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">100%</p>
+                            <p class="text-xs text-[#736B63] tracking-wide mt-1">Female-Led Craftsmanship</p>
+                        </div>
+                        <div>
+                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">XS - 3XL</p>
+                            <p class="text-xs text-[#736B63] tracking-wide mt-1">Inclusive Sizing</p>
+                        </div>
+                        <div>
+                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">Rs. 4,500+</p>
+                            <p class="text-xs text-[#736B63] tracking-wide mt-1">Honest Luxury Pricing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Image Grid -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-[#EAE5DC] relative group">
+                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800" alt="001studio versatile apparel" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/800x1000/EAE5DC/1A1A1A?text=001studio'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-white">
+                                <span class="text-xs uppercase tracking-widest bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">New Drop 01</span>
+                                <h3 class="serif-heading text-xl font-medium mt-2">The Kurunegala Series</h3>
+                            </div>
+                        </div>
+                        <!-- Floating secondary accent image -->
+                        <div class="absolute -bottom-8 -left-8 w-40 h-48 rounded-2xl overflow-hidden shadow-xl hidden sm:block border-4 border-[#F9F7F5]">
+                            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=400" alt="Fabric detail" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x500/D5CCBE/1A1A1A?text=Fabric'">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- "Our Story" Section (incorporating Women Empowerment) -->
+    <section id="story" class="py-24 bg-[#F9F7F5] border-t border-[#EAE5DC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                
+                <!-- Story Visual Column -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-[#EAE5DC] relative">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Women artisans at 001studio Kurunegala" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/800x1000/EAE5DC/1A1A1A?text=Women+Empowerment'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-6 left-6 right-6 text-white">
+                                <span class="text-xs uppercase tracking-widest bg-[#C5A880] px-3 py-1 rounded-full font-semibold">100% Female-Led & Crafted</span>
+                                <h3 class="serif-heading text-2xl font-light mt-2">Kurunegala Studio Artisans</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Text Narrative Column -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center space-x-2 bg-[#EAE5DC] px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest text-[#736B63]">
+                        <span class="w-2 h-2 rounded-full bg-[#C5A880]"></span>
+                        <span>OUR STORY & WOMEN EMPOWERMENT</span>
+                    </div>
+                    
+                    <h2 class="serif-heading text-3xl sm:text-5xl font-light leading-[1.1] text-[#1A1A1A]">
+                        Made for Us, By Us.
+                    </h2>
+
+                    <p class="text-lg text-[#1A1A1A] font-medium leading-relaxed italic border-l-2 border-[#C5A880] pl-4 py-1">
+                        "We aren't designing from a faraway boardroom. Every stitch, measurement, and fabric choice is shaped by local women who understand your days. Real quality, honest pricing, made right here in Sri Lanka."
+                    </p>
+
+                    <p class="text-sm text-[#736B63] font-light leading-relaxed pt-2">
+                        Founded as a female-owned brand, <strong class="text-[#1A1A1A] font-semibold">001studio</strong> goes beyond affordable luxury—it is a platform for female empowerment. Every single garment is manufactured, tailored, and quality-assured by a passionate collective of skilled women artisans in Kurunegala, Sri Lanka.
+                    </p>
+                    <p class="text-sm text-[#736B63] font-light leading-relaxed">
+                        By fostering financial independence, safe working conditions, and creative leadership, our workshop ensures that when you wear 001studio, you are wearing the dedication, strength, and artistry of Sri Lankan women.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC]">
+                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">100%</p>
+                            <p class="text-xs text-[#736B63] mt-1">Female-Owned & Operated</p>
+                        </div>
+                        <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC]">
+                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">Kurunegala</p>
+                            <p class="text-xs text-[#736B63] mt-1">Local Artisan Workshop</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 3 Pillar Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-[#EAE5DC]">
+                <!-- Value Card 1 -->
+                <div class="bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 transition-all hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-[#C5A880]/10 flex items-center justify-center text-[#C5A880] text-xl">
+                        <i class="fa-solid fa-venus"></i>
+                    </div>
+                    <h3 class="serif-heading text-xl font-medium text-[#1A1A1A]">Female Leadership</h3>
+                    <p class="text-sm text-[#736B63] leading-relaxed">
+                        Designed by women who understand modern versatility, comfort, and the true meaning of effortless everyday luxury.
+                    </p>
+                </div>
+
+                <!-- Value Card 2 -->
+                <div class="bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 transition-all hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-[#C5A880]/10 flex items-center justify-center text-[#C5A880] text-xl">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <h3 class="serif-heading text-xl font-medium text-[#1A1A1A]">Artisan Independence</h3>
+                    <p class="text-sm text-[#736B63] leading-relaxed">
+                        All manufacturing is carried out by talented local women artisans, providing fair wages and professional growth in Sri Lanka.
+                    </p>
+                </div>
+
+                <!-- Value Card 3 -->
+                <div class="bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 transition-all hover:shadow-lg">
+                    <div class="w-12 h-12 rounded-2xl bg-[#C5A880]/10 flex items-center justify-center text-[#C5A880] text-xl">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <h3 class="serif-heading text-xl font-medium text-[#1A1A1A]">Honest Quality</h3>
+                    <p class="text-sm text-[#736B63] leading-relaxed">
+                        Carefully engineered linen, cotton, and poly blends crafted to withstand tropical island life while remaining remarkably accessible.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fabrics Showcase Section -->
+    <section id="fabrics" class="py-20 bg-[#F4F1EA] border-t border-[#EAE5DC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div class="space-y-3">
+                    <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">Our Material Palette</span>
+                    <h2 class="serif-heading text-3xl sm:text-4xl font-light text-[#1A1A1A]">Engineered for Island Climates</h2>
+                </div>
+                <p class="text-sm text-[#736B63] max-w-md mt-4 md:mt-0 font-light">
+                    Every fabric is tested for breathability, drape, and durability under tropical weather conditions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Fabric Card 1 -->
+                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="Linen">
+                    <div>
+                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC]">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=400" alt="Linen Fabric" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Linen'">
+                        </div>
+                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Pure & Blended Linen</h3>
+                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Airy, natural texture with signature relaxed drape. Keeps you cool all day.</p>
+                    </div>
+                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                        <span>Filter Linen Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+
+                <!-- Fabric Card 2 -->
+                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="Cotton">
+                    <div>
+                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC]">
+                            <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&q=80&w=400" alt="Cotton Fabric" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Cotton'">
+                        </div>
+                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Combed Cotton</h3>
+                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Soft-touch luxury cotton with crisp structure and skin-friendly breathability.</p>
+                    </div>
+                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                        <span>Filter Cotton Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+
+                <!-- Fabric Card 3 -->
+                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="Poly">
+                    <div>
+                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC]">
+                            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=400" alt="Poly Blend Fabric" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Poly+Blend'">
+                        </div>
+                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Performance Poly Blends</h3>
+                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Wrinkle-resistant, sleek finish ideal for sharp workwear and evening socials.</p>
+                    </div>
+                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                        <span>Filter Poly Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+
+                <!-- Fabric Card 4 -->
+                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="All">
+                    <div>
+                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC] flex items-center justify-center bg-gradient-to-br from-[#EAE5DC] to-[#D5CCBE]">
+                            <span class="serif-heading text-2xl font-light text-[#1A1A1A]">001 All-Access</span>
+                        </div>
+                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Explore Full Catalog</h3>
+                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Browse all versatile styles across every fabrication and size (XS - 3XL).</p>
+                    </div>
+                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                        <span>View All Products</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection & Fabric Filtering Section -->
+    <section id="catalog" class="py-24 bg-[#F9F7F5] border-t border-[#EAE5DC]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header & Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#EAE5DC]">
+                <div>
+                    <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">The Curated Catalog</span>
+                    <h2 class="serif-heading text-3xl sm:text-5xl font-light text-[#1A1A1A] mt-2">Versatile Styles Collection</h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-tabs">
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1A1A1A] text-white transition-all" data-filter="All">All Items</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all" data-filter="Linen">Linen</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all" data-filter="Cotton">Cotton</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all" data-filter="Poly">Poly</button>
+                </div>
+            </div>
+
+            <!-- Product Grid Container -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products will be dynamically populated via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Product Modal -->
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div class="bg-[#F9F7F5] w-full max-w-4xl mx-4 rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col md:flex-row">
+            
+            <!-- Close Button -->
+            <button id="modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#1A1A1A] flex items-center justify-center shadow-md transition-colors" aria-label="Close modal">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Modal Image Column -->
+            <div class="md:w-1/2 bg-[#EAE5DC] relative min-h-[300px] md:min-h-[500px]">
+                <img id="modal-img" src="" alt="Product Detail" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                <span id="modal-fabric-badge" class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider"></span>
+            </div>
+
+            <!-- Modal Details Column -->
+            <div class="md:w-1/2 p-6 sm:p-10 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">001studio Kurunegala Atelier</span>
+                        <span id="modal-price" class="serif-heading text-xl font-bold text-[#1A1A1A]"></span>
+                    </div>
+
+                    <h2 id="modal-title" class="serif-heading text-2xl sm:text-3xl font-normal text-[#1A1A1A]"></h2>
+
+                    <p id="modal-desc" class="text-sm text-[#736B63] font-light leading-relaxed"></p>
+
+                    <!-- Hand Feel / Material Highlights -->
+                    <div class="bg-[#F4F1EA] p-4 rounded-2xl border border-[#EAE5DC] space-y-2">
+                        <div class="flex items-center space-x-2 text-xs font-semibold text-[#1A1A1A]">
+                            <i class="fa-solid fa-feather text-[#C5A880]"></i>
+                            <span>Hand-Feel & Texture</span>
+                        </div>
+                        <p id="modal-handfeel" class="text-xs text-[#736B63] leading-relaxed"></p>
+                    </div>
+
+                    <!-- Size Selector (XS to 3XL) -->
+                    <div class="space-y-2 pt-2">
+                        <div class="flex justify-between items-center text-xs font-semibold text-[#1A1A1A]">
+                            <span>Select Size (XS - 3XL)</span>
+                            <span class="text-[#736B63] cursor-pointer hover:underline text-[11px]">Size Guide</span>
+                        </div>
+                        <div id="modal-sizes" class="flex flex-wrap gap-2">
+                            <!-- Size buttons generated dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add to Bag Action -->
+                <div class="pt-8 mt-6 border-t border-[#EAE5DC]">
+                    <button id="modal-add-to-bag" class="w-full bg-[#1A1A1A] text-white text-xs font-semibold tracking-widest uppercase py-4 rounded-full hover:bg-[#C5A880] transition-colors shadow-sm flex items-center justify-center space-x-2">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Add to Shopping Bag</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Slide-Out Shopping Bag Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
+        <div id="cart-drawer-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#F9F7F5] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
+            
+            <!-- Drawer Header -->
+            <div class="p-6 border-b border-[#EAE5DC] flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <span class="serif-heading text-xl font-medium text-[#1A1A1A]">Shopping Bag</span>
+                    <span id="cart-drawer-count" class="bg-[#EAE5DC] text-[#1A1A1A] text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
+                </div>
+                <button id="cart-close" class="text-lg text-[#1A1A1A] hover:text-[#C5A880] p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Items Container -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Cart items populated dynamically -->
+            </div>
+
+            <!-- Drawer Footer / Checkout -->
+            <div class="p-6 border-t border-[#EAE5DC] bg-[#F4F1EA] space-y-4">
+                <div class="flex justify-between items-center text-sm font-medium text-[#736B63]">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="serif-heading text-xl font-bold text-[#1A1A1A]">Rs. 0</span>
+                </div>
+                <p class="text-[11px] text-[#736B63] italic text-center">Taxes & island-wide shipping calculated at checkout.</p>
+                <button id="checkout-btn" class="w-full bg-[#1A1A1A] text-white text-xs font-semibold tracking-widest uppercase py-4 rounded-full hover:bg-[#C5A880] transition-colors shadow-sm text-center">
+                    Proceed to Secure Checkout
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="bg-[#1A1A1A] text-[#F4F1EA] pt-20 pb-12 border-t border-[#333]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-16 border-b border-[#333]">
+                
+                <!-- Brand Info -->
+                <div class="space-y-6">
+                    <span class="serif-heading text-3xl font-bold tracking-widest text-white">001<span class="text-[#C5A880] font-light">STUDIO</span></span>
+                    <p class="text-xs text-[#D5CCBE] leading-relaxed">
+                        Affordable luxury fashion designed and crafted in Kurunegala, Sri Lanka. Versatile styles in premium linen, cotton, and poly fabrications. Inclusive sizing from XS to 3XL.
+                    </p>
+                    <div class="flex space-x-4 text-lg">
+                        <a href="#" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-4">
+                    <h4 class="serif-heading text-lg font-medium text-white">Navigation</h4>
+                    <ul class="space-y-2 text-xs text-[#D5CCBE]">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home Banner</a></li>
+                        <li><a href="#catalog" class="hover:text-white transition-colors">Versatile Collection</a></li>
+                        <li><a href="#story" class="hover:text-white transition-colors">Our Story & Women Empowerment</a></li>
+                        <li><a href="#fabrics" class="hover:text-white transition-colors">Fabric Engineering</a></li>
+                    </ul>
+                </div>
+
+                <!-- Studio Location -->
+                <div class="space-y-4">
+                    <h4 class="serif-heading text-lg font-medium text-white">Kurunegala Atelier</h4>
+                    <ul class="space-y-2 text-xs text-[#D5CCBE]">
+                        <li class="flex items-start space-x-2">
+                            <i class="fa-solid fa-location-dot text-[#C5A880] mt-0.5"></i>
+                            <span>Main Street Atelier, Kurunegala 60000, Sri Lanka</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-phone text-[#C5A880]"></i>
+                            <span>+94 37 222 5501</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fa-solid fa-envelope text-[#C5A880]"></i>
+                            <span>concierge@001studio.lk</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter Subscription -->
+                <div class="space-y-4">
+                    <h4 class="serif-heading text-lg font-medium text-white">Join 001 Club</h4>
+                    <p class="text-xs text-[#D5CCBE]">Subscribe for private collection previews, seasonal drops, and subscriber-only privileges.</p>
+                    <form id="newsletter-form" class="space-y-2">
+                        <input type="email" id="newsletter-email" placeholder="Enter your email address" required class="w-full bg-[#2A2A2A] text-xs text-white px-4 py-3 rounded-xl border border-[#444] focus:outline-none focus:border-[#C5A880]">
+                        <button type="submit" class="w-full bg-[#C5A880] text-[#1A1A1A] text-xs font-semibold tracking-widest uppercase py-3 rounded-xl hover:bg-white transition-colors">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Copyright & Bottom Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#888]">
+                <p>&copy; 2026 001studio (Pvt) Ltd. All Rights Reserved. Proudly crafted in Sri Lanka by women artisans.</p>
+                <div class="flex space-x-6 mt-4 sm:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-colors">Shipping & Returns</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application JavaScript -->
+    <script>
+        // Product Catalog Data with LKR and USD pricing, versatile fabrications, and size options
+        const products = [
+            {
+                id: 1,
+                title: "Colombo Minimalist Linen Shift Dress",
+                fabric: "Linen",
+                priceLKR: 7450,
+                priceUSD: 24.50,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800",
+                description: "An effortlessly chic shift dress tailored from 100% breathable tropical linen. Features clean architectural lines designed for effortless day-to-evening transitions.",
+                handFeel: "Airy, natural flax texture with a soft garment-washed hand-feel that breathes exceptionally well in humid tropical weather.",
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"]
+            },
+            {
+                id: 2,
+                title: "Kandy Combed Cotton Wrap Blouse",
+                fabric: "Cotton",
+                priceLKR: 5800,
+                priceUSD: 19.00,
+                image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800",
+                description: "Expertly cut from premium combed cotton with a flattering wrap silhouette and adjustable waist tie. Crisp structure combined with skin-friendly softness.",
+                handFeel: "Ultra-smooth combed cotton weave with a gentle crispness and excellent moisture absorption.",
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"]
+            },
+            {
+                id: 3,
+                title: "Galle Fort Poly-Blend Pleated Trouser",
+                fabric: "Poly",
+                priceLKR: 8200,
+                priceUSD: 27.00,
+                image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=800",
+                description: "Sleek, wrinkle-resistant performance poly-blend trousers with tailored front pleats. Designed for all-day boardroom comfort and evening dining.",
+                handFeel: "Silky, fluid drape with a cool-to-touch finish and zero wrinkle memory.",
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"]
+            },
+            {
+                id: 4,
+                title: "Sigiriya Linen Utility Midi Skirt",
+                fabric: "Linen",
+                priceLKR: 6900,
+                priceUSD: 22.50,
+                image: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&q=80&w=800",
+                description: "A high-waisted utility midi skirt featuring organic coconut shell buttons and deep functional pockets. Crafted from sturdy linen-cotton blend.",
+                handFeel: "Substantial flax weight with a softened touch that becomes suppler with every wash.",
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"]
+            },
+            {
+                id: 5,
+                title: "Ella Breeze Cotton Oversized Shirt",
+                fabric: "Cotton",
+                priceLKR: 6200,
+                priceUSD: 20.50,
+                image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&q=80&w=800",
+                description: "The ultimate relaxed-fit button-down shirt. Breathable, versatile, and expertly tailored with dropped shoulders for effortless layering.",
+                handFeel: "Crisp yet butter-soft poplin cotton that sits lightly on the skin without clinging.",
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"]
+            },
+            {
+                id: 6,
+                title: "Bentota Evening Poly-Satin Slip Dress",
+                fabric: "Poly",
+                priceLKR: 8900,
+                priceUSD: 29.50,
+                image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800",
+                description: "An exquisite satin-finish poly slip dress that drapes impeccably. Lightweight, luxurious, and designed to turn heads under evening lights.",
+                handFeel: "Liquid-smooth satin weave with a subtle sheen and feather-light weightlessness.",
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"]
+            }
+        ];
+
+        // Global State
+        let currentCurrency = 'LKR';
+        let currentFilter = 'All';
+        let cart = [];
+        let selectedProductForModal = null;
+        let selectedSizeForModal = 'M';
+
+        // Toast Notification Helper
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `px-5 py-3 rounded-2xl shadow-xl text-xs font-semibold tracking-wide transition-all transform translate-y-2 opacity-0 flex items-center space-x-2 pointer-events-auto ${
+                type === 'success' ? 'bg-[#1A1A1A] text-white' : 'bg-[#C5A880] text-white'
+            }`;
+            toast.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Format Price based on Currency
+        function formatPrice(lkr, usd) {
+            if (currentCurrency === 'LKR') {
+                return `Rs. ${lkr.toLocaleString()}`;
+            } else {
+                return `$${usd.toFixed(2)}`;
+            }
+        }
+
+        // Render Product Catalog
+        function renderProducts(filter = 'All') {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'All' ? products : products.filter(p => p.fabric === filter);
+
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all hover:shadow-xl';
+                card.innerHTML = `
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
+                        <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider">${product.fabric}</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                            <button class="w-full bg-white/90 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-widest py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">
+                                Quick View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Kurunegala</span>
+                                <span class="serif-heading text-lg font-bold text-[#1A1A1A]">${formatPrice(product.priceLKR, product.priceUSD)}</span>
+                            </div>
+                            <h3 class="serif-heading text-xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#C5A880] transition-colors" data-id="${product.id}">${product.title}</h3>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-[11px] text-[#736B63]">Sizes: XS - 3XL</span>
+                            <button class="text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#C5A880] transition-colors product-click flex items-center space-x-1" data-id="${product.id}">
+                                <span>View Details</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            // Bind click events to product triggers
+            document.querySelectorAll('.product-click').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    const id = parseInt(e.currentTarget.getAttribute('data-id'));
+                    openProductModal(id);
+                });
+            });
+        }
+
+        // Open Product Modal
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            selectedProductForModal = product;
+            selectedSizeForModal = 'M'; // default
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-fabric-badge').textContent = product.fabric;
+            document.getElementById('modal-title').textContent = product.title;
+            document.getElementById('modal-price').textContent = formatPrice(product.priceLKR, product.priceUSD);
+            document.getElementById('modal-desc').textContent = product.description;
+            document.getElementById('modal-handfeel').textContent = product.handFeel;
+
+            // Render Size Buttons
+            const sizesContainer = document.getElementById('modal-sizes');
+            sizesContainer.innerHTML = '';
+            product.sizes.forEach(size => {
+                const btn = document.createElement('button');
+                btn.className = `px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    size === selectedSizeForModal 
+                        ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]' 
+                        : 'bg-[#F4F1EA] text-[#1A1A1A] border-[#D5CCBE] hover:border-[#1A1A1A]'
+                }`;
+                btn.textContent = size;
+                btn.addEventListener('click', () => {
+                    selectedSizeForModal = size;
+                    openProductModal(product.id); // Re-render modal sizing state
+                });
+                sizesContainer.appendChild(btn);
+            });
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div').classList.remove('scale-95');
+            }, 10);
+        }
+
+        // Close Product Modal
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('div').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Render Cart Drawer
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('cart-drawer-count');
+            const subtotalEl = document.getElementById('cart-subtotal');
+
+            container.innerHTML = '';
+            let totalCount = 0;
+            let subtotalLKR = 0;
+            let subtotalUSD = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-4">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-[#EAE5DC] flex items-center justify-center text-[#736B63] text-xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <p class="serif-heading text-lg text-[#1A1A1A]">Your shopping bag is empty</p>
+                        <p class="text-xs text-[#736B63]">Explore our versatile collection and add your favorite pieces.</p>
+                    </div>
+                `;
+            } else {
+                cart.forEach((item, index) => {
+                    totalCount += item.quantity;
+                    subtotalLKR += item.priceLKR * item.quantity;
+                    subtotalUSD += item.priceUSD * item.quantity;
+
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'flex items-center space-x-4 bg-[#F4F1EA] p-4 rounded-2xl border border-[#EAE5DC]';
+                    itemEl.innerHTML = `
+                        <img src="${item.image}" alt="${item.title}" class="w-16 h-20 object-cover rounded-xl bg-[#EAE5DC]">
+                        <div class="flex-1">
+                            <h4 class="serif-heading text-sm font-medium text-[#1A1A1A]">${item.title}</h4>
+                            <p class="text-[11px] text-[#736B63] mt-0.5">Size: <span class="font-semibold text-[#1A1A1A]">${item.size}</span> | Fabric: <span class="font-semibold text-[#1A1A1A]">${item.fabric}</span></p>
+                            <div class="flex items-center justify-between mt-3">
+                                <span class="text-xs font-bold text-[#1A1A1A]">${formatPrice(item.priceLKR, item.priceUSD)}</span>
+                                <div class="flex items-center space-x-2 bg-white px-2 py-1 rounded-lg border border-[#D5CCBE]">
+                                    <button class="decrease-qty text-xs text-[#736B63] hover:text-[#1A1A1A] px-1" data-index="${index}">-</button>
+                                    <span class="text-xs font-semibold text-[#1A1A1A]">${item.quantity}</span>
+                                    <button class="increase-qty text-xs text-[#736B63] hover:text-[#1A1A1A] px-1" data-index="${index}">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="remove-item text-[#736B63] hover:text-red-600 text-sm p-2" data-index="${index}">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    `;
+                    container.appendChild(itemEl);
+                });
+
+                // Bind quantity and remove events
+                container.querySelectorAll('.decrease-qty').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = parseInt(e.target.getAttribute('data-index'));
+                        if (cart[idx].quantity > 1) {
+                            cart[idx].quantity--;
+                        } else {
+                            cart.splice(idx, 1);
+                        }
+                        renderCart();
+                    });
+                });
+
+                container.querySelectorAll('.increase-qty').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = parseInt(e.target.getAttribute('data-index'));
+                        cart[idx].quantity++;
+                        renderCart();
+                    });
+                });
+
+                container.querySelectorAll('.remove-item').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const idx = parseInt(e.currentTarget.getAttribute('data-index'));
+                        cart.splice(idx, 1);
+                        renderCart();
+                        showToast('Item removed from bag', 'info');
+                    });
+                });
+            }
+
+            badge.textContent = totalCount;
+            drawerCount.textContent = totalCount;
+            subtotalEl.textContent = formatPrice(subtotalLKR, subtotalUSD);
+        }
+
+        // Open Cart Drawer
+        function openCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const panel = document.getElementById('cart-drawer-panel');
+            drawer.classList.remove('hidden');
+            setTimeout(() => {
+                drawer.classList.remove('opacity-0');
+                panel.classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        // Close Cart Drawer
+        function closeCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            const panel = document.getElementById('cart-drawer-panel');
+            drawer.classList.add('opacity-0');
+            panel.classList.add('translate-x-full');
+            setTimeout(() => {
+                drawer.classList.add('hidden');
+            }, 300);
+        }
+
+        // Event Listeners Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            // Render initial catalog & cart
+            renderProducts('All');
+            renderCart();
+
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Currency Selectors synchronization
+            const currencySelector = document.getElementById('currency-selector');
+            const mobileCurrencySelector = document.getElementById('mobile-currency-selector');
+
+            function handleCurrencyChange(val) {
+                currentCurrency = val;
+                currencySelector.value = val;
+                mobileCurrencySelector.value = val;
+                renderProducts(currentFilter);
+                renderCart();
+                if (selectedProductForModal) {
+                    document.getElementById('modal-price').textContent = formatPrice(selectedProductForModal.priceLKR, selectedProductForModal.priceUSD);
+                }
+                showToast(`Currency switched to ${currentCurrency}`);
+            }
+
+            currencySelector.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
+            mobileCurrencySelector.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
+
+            // Filter Tabs Logic
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-[#1A1A1A]', 'text-white');
+                        b.classList.add('bg-[#F4F1EA]', 'text-[#736B63]');
+                    });
+                    const target = e.currentTarget;
+                    target.classList.remove('bg-[#F4F1EA]', 'text-[#736B63]');
+                    target.classList.add('bg-[#1A1A1A]', 'text-white');
+
+                    currentFilter = target.getAttribute('data-filter');
+                    renderProducts(currentFilter);
+                });
+            });
+
+            // Fabric Card Direct Filters
+            document.querySelectorAll('.fabric-filter-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    const fabric = card.getAttribute('data-fabric');
+                    currentFilter = fabric;
+                    
+                    // Update active state on filter buttons
+                    filterBtns.forEach(b => {
+                        if (b.getAttribute('data-filter') === fabric) {
+                            b.classList.remove('bg-[#F4F1EA]', 'text-[#736B63]');
+                            b.classList.add('bg-[#1A1A1A]', 'text-white');
+                        } else {
+                            b.classList.remove('bg-[#1A1A1A]', 'text-white');
+                            b.classList.add('bg-[#F4F1EA]', 'text-[#736B63]');
+                        }
+                    });
+
+                    renderProducts(fabric);
+                    const catalogSection = document.getElementById('catalog');
+                    catalogSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Modal Close Triggers
+            document.getElementById('modal-close').addEventListener('click', closeProductModal);
+            document.getElementById('product-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'product-modal') closeProductModal();
+            });
+
+            // Add to Bag from Modal
+            document.getElementById('modal-add-to-bag').addEventListener('click', () => {
+                if (!selectedProductForModal) return;
+
+                const existingItem = cart.find(item => item.id === selectedProductForModal.id && item.size === selectedSizeForModal);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({
+                        ...selectedProductForModal,
+                        size: selectedSizeForModal,
+                        quantity: 1
+                    });
+                }
+
+                renderCart();
+                closeProductModal();
+                openCartDrawer();
+                showToast(`Added ${selectedProductForModal.title} (${selectedSizeForModal}) to bag`);
+            });
+
+            // Cart Drawer Triggers
+            document.getElementById('cart-trigger').addEventListener('click', openCartDrawer);
+            document.getElementById('cart-close').addEventListener('click', closeCartDrawer);
+            document.getElementById('cart-drawer').addEventListener('click', (e) => {
+                if (e.target.id === 'cart-drawer') closeCartDrawer();
+            });
+
+            // Checkout Button simulation
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showToast('Your bag is empty!', 'error');
+                    return;
+                }
+                showToast('Redirecting to secure Sri Lankan payment gateway...');
+                setTimeout(() => {
+                    alert('Thank you for shopping with 001studio! Order placed successfully. Crafted with love in Kurunegala, Sri Lanka.');
+                    cart = [];
+                    renderCart();
+                    closeCartDrawer();
+                }, 1500);
+            });
+
+            // Newsletter Form Submission
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('newsletter-email').value;
+                if (email) {
+                    showToast('Welcome to the 001 Club! Check your inbox soon.');
+                    document.getElementById('newsletter-form').reset();
+                }
+            });
+
+            // Search Trigger simulation
+            document.getElementById('search-trigger').addEventListener('click', () => {
+                const query = prompt('Search 001studio collection (e.g. Linen, Cotton, Dress, Trouser):');
+                if (query) {
+                    const q = query.toLowerCase();
+                    const found = products.filter(p => p.title.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
+                    if (found.length > 0) {
+                        currentFilter = 'All';
+                        const grid = document.getElementById('product-grid');
+                        grid.innerHTML = '';
+                        found.forEach(product => {
+                            const card = document.createElement('div');
+                            card.className = 'group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all hover:shadow-xl';
+                            card.innerHTML = `
+                                <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
+                                    <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                                    <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider">${product.fabric}</span>
+                                </div>
+                                <div class="p-6 flex flex-col justify-between flex-1">
+                                    <div>
+                                        <div class="flex justify-between items-start mb-2">
+                                            <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Kurunegala</span>
+                                            <span class="serif-heading text-lg font-bold text-[#1A1A1A]">${formatPrice(product.priceLKR, product.priceUSD)}</span>
+                                        </div>
+                                        <h3 class="serif-heading text-xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#C5A880] transition-colors" data-id="${product.id}">${product.title}</h3>
+                                    </div>
+                                    <div class="pt-4 mt-4 border-t border-[#EAE5DC] flex items-center justify-between">
+                                        <span class="text-[11px] text-[#736B63]">Sizes: XS - 3XL</span>
+                                        <button class="text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#C5A880] transition-colors product-click flex items-center space-x-1" data-id="${product.id}">
+                                            <span>View Details</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `;
+                            grid.appendChild(card);
+                        });
+                        document.querySelectorAll('.product-click').forEach(el => {
+                            el.addEventListener('click', (ev) => {
+                                openProductModal(parseInt(ev.currentTarget.getAttribute('data-id')));
+                            });
+                        });
+                        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+                        showToast(`Found ${found.length} style(s) matching "${query}"`);
+                    } else {
+                        showToast(`No styles found matching "${query}"`, 'error');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
