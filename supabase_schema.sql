@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS public.orders (
     customer_email VARCHAR(255) NOT NULL,
     customer_phone VARCHAR(50) NOT NULL, -- e.g. '0771234567'
     delivery_address TEXT NOT NULL,
-    district VARCHAR(100) NOT NULL, -- e.g. 'Colombo', 'Kurunegala', 'Kandy'
+    district VARCHAR(100) NOT NULL, -- e.g. 'Colombo', 'Gampaha', 'Kandy'
     delivery_notes TEXT,
     
     payment_method VARCHAR(50) NOT NULL, -- 'COD' or 'BANK_TRANSFER'
@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS public.store_settings (
     bank_name VARCHAR(255) DEFAULT 'Commercial Bank of Ceylon PLC',
     bank_account_name VARCHAR(255) DEFAULT '001studio (Pvt) Ltd',
     bank_account_number VARCHAR(100) DEFAULT '1000-8492-3810',
-    bank_branch VARCHAR(100) DEFAULT 'Kurunegala Metro (Branch Code: 052)',
+    bank_branch VARCHAR(100) DEFAULT 'City Branch (Branch Code: 001)',
     whatsapp_number VARCHAR(50) DEFAULT '+94770000000',
     colombo_shipping_lkr NUMERIC(10, 2) DEFAULT 350.00,
     outstation_shipping_lkr NUMERIC(10, 2) DEFAULT 450.00,

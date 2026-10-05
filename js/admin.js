@@ -406,7 +406,8 @@ window.StudioAdmin = (function () {
                 },
                 shipping: {
                     westernProvinceRate: parseFloat(document.getElementById('setting-ship-western').value),
-                    kurunegalaLocalRate: 300,
+                    localRate: 350,
+                    kurunegalaLocalRate: 350,
                     outstationRate: parseFloat(document.getElementById('setting-ship-outstation').value),
                     freeShippingThreshold: parseFloat(document.getElementById('setting-ship-free').value)
                 },

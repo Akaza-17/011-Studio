@@ -9,7 +9,7 @@ A luxury minimalist e-commerce storefront for Sri Lankan fashion, featuring **Ca
 1. **Luxury Fashion Catalog**: Responsive showcase with fabric filters (Linen, Cotton, Poly), size picker (XS to 3XL), multi-currency toggle (LKR & USD), and modal quick view.
 2. **Persistent Shopping Bag**: Retains chosen items across page reloads via `localStorage`.
 3. **Sri Lanka Express Checkout**:
-   - **District Selector**: All 25 Sri Lankan districts with automated courier delivery tiers (Western Province Rs. 350, Kurunegala local Rs. 300, Outstation Rs. 450, Free over Rs. 15,000).
+   - **District Selector**: All 25 Sri Lankan districts with automated courier delivery tiers (Western Province Rs. 350, Local Rs. 350, Outstation Rs. 450, Free over Rs. 15,000).
    - **Cash on Delivery (COD)**: Doorstep cash settlement with courier.
    - **Direct Bank Transfer**: Displays atelier bank account details, allows file upload of payment receipt/slip with instant image preview, or manual reference number entry.
 4. **Order Confirmation & WhatsApp Concierge**:

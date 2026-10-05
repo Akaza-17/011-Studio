@@ -85,12 +85,12 @@ window.StudioCheckout = (function () {
         const selectedOpt = districtSelect.options[districtSelect.selectedIndex];
         const zone = selectedOpt ? selectedOpt.getAttribute('data-zone') : 'western';
 
-        if (zone === 'kurunegala') {
-            return shipping.kurunegalaLocalRate;
-        } else if (zone === 'western') {
-            return shipping.westernProvinceRate;
+        if (zone === 'western') {
+            return shipping.westernProvinceRate || 350;
+        } else if (zone === 'local' || zone === 'kurunegala') {
+            return shipping.localRate || shipping.kurunegalaLocalRate || 350;
         } else {
-            return shipping.outstationRate;
+            return shipping.outstationRate || 450;
         }
     }
 

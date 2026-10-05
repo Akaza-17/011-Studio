@@ -65,15 +65,58 @@
         .group:hover .img-zoom {
             transform: scale(1.05);
         }
+
+        /* Ambient Glow & Floating Card Styles (Pinterest Inspiration) */
+        .ambient-glow-bg {
+            background: radial-gradient(circle at 50% 36%, #FF7F24 0%, #EA580C 32%, #B73804 68%, #722002 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-floating-card {
+            background: linear-gradient(135deg, rgba(162, 60, 18, 0.96) 0%, rgba(132, 45, 12, 0.96) 50%, rgba(95, 27, 6, 0.98) 100%);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 35px 80px -15px rgba(60, 15, 0, 0.65), inset 0 1px 2px rgba(255, 255, 255, 0.35);
+        }
+        @keyframes levitateGarment {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(0.4deg);
+            }
+        }
+        @keyframes shadowPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.45;
+            }
+            50% {
+                transform: scale(0.82);
+                opacity: 0.22;
+            }
+        }
+        .hero-garment-float {
+            animation: levitateGarment 5s ease-in-out infinite;
+        }
+        .hero-shadow-pulse {
+            animation: shadowPulse 5s ease-in-out infinite;
+        }
+        .hero-size-pill {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hero-size-pill:hover {
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 <body class="bg-[#F9F7F5] text-[#1A1A1A] antialiased selection:bg-[#C5A880] selection:text-white">
 
     <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col space-y-3 pointer-events-none"></div>
 
-    <!-- Navigation Bar -->
-    <header class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-[#EAE5DC] transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <!-- Sticky Navigation Bar (Appears seamlessly on scroll for persistent navigation) -->
+    <header id="sticky-header" class="fixed top-0 left-0 right-0 z-40 glass-nav border-b border-[#EAE5DC] transition-all duration-300 transform -translate-y-full opacity-0 pointer-events-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between pointer-events-auto">
             
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-btn" class="md:hidden text-2xl text-[#1A1A1A] focus:outline-none p-1" aria-label="Toggle menu">
@@ -117,7 +160,7 @@
         </div>
 
         <!-- Mobile Navigation Menu -->
-        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#F9F7F5] border-b border-[#EAE5DC] shadow-xl py-6 px-6 transition-all">
+        <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#F9F7F5] border-b border-[#EAE5DC] shadow-xl py-6 px-6 transition-all pointer-events-auto">
             <nav class="flex flex-col space-y-4 text-base font-medium">
                 <a href="#catalog" class="mobile-link text-[#1A1A1A] hover:text-[#C5A880]">Collection</a>
                 <a href="#story" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Our Story</a>
@@ -134,67 +177,170 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative pt-28 sm:pt-32 min-h-[90vh] flex items-center bg-[#F4F1EA] overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <!-- Hero Section (Pinterest Ambient Glow & Floating Rounded Card Layout) -->
+    <section id="home" class="relative ambient-glow-bg min-h-screen py-6 sm:py-10 lg:py-14 px-3 sm:px-6 lg:px-8 flex items-center justify-center">
+        
+        <!-- Ambient Decorative Lighting Elements -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-amber-400/25 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-orange-600/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Floating Rounded Card Canvas -->
+        <div class="hero-floating-card w-full max-w-7xl mx-auto p-6 sm:p-10 lg:p-12 relative z-10">
+            
+            <!-- Card Header / Floating Capsule Navbar (Pinterest Replica) -->
+            <div class="flex items-center justify-between pb-8 sm:pb-12 border-b border-white/10">
                 
-                <!-- Left Editorial Text -->
-                <div class="lg:col-span-7 space-y-6 sm:space-y-8 z-10">
-                    <div class="inline-flex items-center space-x-2 bg-[#EAE5DC] px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest text-[#736B63]">
-                        <span class="w-2 h-2 rounded-full bg-[#C5A880]"></span>
-                        <span>KURUNEGALA, SRI LANKA · AFFORDABLE LUXURY</span>
+                <!-- Left: Logo -->
+                <a href="#home" class="flex items-center space-x-2 text-white group">
+                    <span class="serif-heading text-xl sm:text-2xl font-bold tracking-[0.25em]">001<span class="font-sans font-light tracking-[0.2em] text-amber-200">STUDIO</span></span>
+                </a>
+
+                <!-- Center: Floating Pill Capsule Menu -->
+                <div class="hidden md:flex items-center bg-black/35 backdrop-blur-md p-1.5 rounded-full border border-white/15 shadow-inner">
+                    <a href="#catalog" class="bg-white text-[#1A1A1A] font-bold px-5 py-2 rounded-full text-xs uppercase tracking-wider transition-all shadow-md">Collection</a>
+                    <a href="#story" class="text-white/85 hover:text-white font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Our Story</a>
+                    <a href="#fabrics" class="text-white/85 hover:text-white font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Fabrics</a>
+                    <a href="#contact" class="text-white/85 hover:text-white font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Contact</a>
+                </div>
+
+                <!-- Right: Action Pills -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <!-- Hero Currency Toggle -->
+                    <div class="relative hidden sm:block">
+                        <select id="hero-currency-selector" class="bg-black/30 hover:bg-black/45 text-xs font-semibold tracking-wider text-white border border-white/20 rounded-full py-1.5 px-3 focus:outline-none cursor-pointer backdrop-blur-md transition-colors" aria-label="Currency Switcher">
+                            <option value="LKR" class="bg-[#1A1A1A] text-white">LKR (Rs.)</option>
+                            <option value="USD" class="bg-[#1A1A1A] text-white">USD ($)</option>
+                        </select>
                     </div>
-                    <h1 class="serif-heading text-4xl sm:text-6xl lg:text-7xl font-light leading-[1.1] text-[#1A1A1A]">
-                        Versatile Styles. <br><span class="italic font-normal">Poly, Cotton & Linen.</span>
-                    </h1>
-                    <p class="text-base sm:text-lg text-[#736B63] max-w-xl font-light leading-relaxed">
-                        Thoughtfully curated apparel tailored from breathable linens, combed cottons, and refined poly blends. Designed for effortless transitions from Colombo mornings to tropical evenings. Sizes XS to 3XL.
+
+                    <!-- Search Button -->
+                    <button id="hero-search-btn" class="w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 border border-white/20 flex items-center justify-center text-white backdrop-blur-md transition-all active:scale-95" title="Search catalog">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </button>
+
+                    <!-- Cart Trigger Button -->
+                    <button id="hero-cart-btn" class="w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 border border-white/20 flex items-center justify-center text-white backdrop-blur-md transition-all active:scale-95 relative" title="Shopping Bag">
+                        <i class="fa-solid fa-bag-shopping text-xs"></i>
+                        <span id="hero-cart-badge" class="absolute -top-1 -right-1 bg-white text-[#1A1A1A] text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold shadow-md">0</span>
+                    </button>
+
+                    <!-- Admin Portal Button -->
+                    <button id="hero-admin-btn" class="w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 border border-white/20 flex items-center justify-center text-white/80 hover:text-white backdrop-blur-md transition-all active:scale-95 hidden sm:flex" title="Admin Portal">
+                        <i class="fa-solid fa-lock text-xs"></i>
+                    </button>
+
+                    <!-- Mobile Menu Trigger -->
+                    <a href="#catalog" class="md:hidden w-10 h-10 rounded-full bg-black/30 hover:bg-black/50 border border-white/20 flex items-center justify-center text-white text-sm" title="Explore Collection">
+                        <i class="fa-solid fa-compass"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3-Column Hero Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-8 sm:pt-12">
+                
+                <!-- Left Column (4 cols): Carousel controls, Headline, Narrative, CTA, Socials -->
+                <div class="lg:col-span-4 space-y-6">
+                    <!-- Carousel Navigation Arrows -->
+                    <div class="flex items-center space-x-3">
+                        <button id="hero-arrow-prev" class="w-10 h-10 rounded-full bg-black/25 hover:bg-black/50 border border-white/20 flex items-center justify-center text-white transition-all transform active:scale-90 shadow-md" aria-label="Previous Garment">
+                            <i class="fa-solid fa-chevron-left text-xs"></i>
+                        </button>
+                        <button id="hero-arrow-next" class="w-10 h-10 rounded-full bg-black/25 hover:bg-black/50 border border-white/20 flex items-center justify-center text-white transition-all transform active:scale-90 shadow-md" aria-label="Next Garment">
+                            <i class="fa-solid fa-chevron-right text-xs"></i>
+                        </button>
+                        <span id="hero-item-counter" class="text-xs font-mono tracking-widest text-white/60 ml-2">01 / 03</span>
+                    </div>
+
+                    <!-- Punchy Headline -->
+                    <div>
+                        <h1 id="hero-headline" class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.08] tracking-tight">
+                            Made for Us<br>
+                            <span id="hero-subhead" class="font-normal italic text-amber-200">Without trying</span>
+                        </h1>
+                    </div>
+
+                    <!-- Empowering Narrative -->
+                    <p id="hero-description" class="text-white/85 text-sm sm:text-base font-light leading-relaxed max-w-md">
+                        It's not just about what you wear. It’s about stepping outside and instantly feeling confident, comfortable, and completely yourself. Handcrafted by women artisans in Sri Lanka with honest luxury pricing, this piece wraps you in effortless elegance.
                     </p>
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 pt-4">
-                        <a href="#catalog" class="bg-[#1A1A1A] text-white text-sm font-medium tracking-widest uppercase px-8 py-4 rounded-full text-center hover:bg-[#C5A880] transition-all shadow-sm">
-                            Shop the Collection
-                        </a>
-                        <a href="#story" class="border border-[#1A1A1A] text-[#1A1A1A] text-sm font-medium tracking-widest uppercase px-8 py-4 rounded-full text-center hover:bg-[#1A1A1A] hover:text-white transition-all">
-                            Our Story
-                        </a>
+
+                    <!-- Pill CTA -->
+                    <div class="pt-2">
+                        <button id="hero-cta-btn" class="group inline-flex items-center space-x-3 bg-white text-[#1A1A1A] font-bold text-xs sm:text-sm px-7 py-3.5 rounded-full hover:bg-amber-100 hover:shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300">
+                            <span id="hero-cta-text">Get the look</span>
+                            <i class="fa-solid fa-chevron-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </button>
                     </div>
-                    <!-- Brand Metrics -->
-                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-[#D5CCBE]/50">
-                        <div>
-                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">100%</p>
-                            <p class="text-xs text-[#736B63] tracking-wide mt-1">Female-Led Craftsmanship</p>
-                        </div>
-                        <div>
-                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">XS - 3XL</p>
-                            <p class="text-xs text-[#736B63] tracking-wide mt-1">Inclusive Sizing</p>
-                        </div>
-                        <div>
-                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">Rs. 4,500+</p>
-                            <p class="text-xs text-[#736B63] tracking-wide mt-1">Honest Luxury Pricing</p>
-                        </div>
+
+                    <!-- Social Icons Row & Motto -->
+                    <div class="flex items-center space-x-5 text-white/60 pt-6 sm:pt-10 text-sm">
+                        <a href="https://instagram.com" target="_blank" class="hover:text-white transition-colors" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="hover:text-white transition-colors" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://wa.me/94770000000" target="_blank" class="hover:text-white transition-colors" title="WhatsApp Concierge"><i class="fa-brands fa-whatsapp"></i></a>
+                        <span class="text-[11px] tracking-wider uppercase text-white/70 pl-3 border-l border-white/20 font-medium">Made for Us, by Us</span>
                     </div>
                 </div>
 
-                <!-- Right Editorial Image Grid -->
-                <div class="lg:col-span-5 relative">
-                    <div class="relative mx-auto max-w-md lg:max-w-none">
-                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-[#EAE5DC] relative group">
-                            <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800" alt="001studio versatile apparel" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/800x1000/EAE5DC/1A1A1A?text=001studio'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60"></div>
-                            <div class="absolute bottom-6 left-6 right-6 text-white">
-                                <span class="text-xs uppercase tracking-widest bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">New Drop 01</span>
-                                <h3 class="serif-heading text-xl font-medium mt-2">The Kurunegala Series</h3>
-                            </div>
+                <!-- Center Column (5 cols): Suspended Floating Levitation Garment & Motto -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center my-4 lg:my-0 py-2">
+                    <!-- Floating Garment Levitation Display -->
+                    <div id="hero-garment-wrapper" class="relative hero-garment-float w-64 sm:w-80 lg:w-[360px] aspect-square flex items-center justify-center transition-all duration-500 cursor-pointer" title="Featured 001studio Silhouette">
+                        <img id="hero-garment-img" src="images/hero_cape_blazer.jpg" alt="Featured 001studio Silhouette" class="w-full h-full object-cover rounded-3xl shadow-2xl border border-white/20 transition-all duration-500">
+                    </div>
+
+                    <!-- Soft Contact Elliptical Drop Shadow -->
+                    <div class="w-48 sm:w-64 h-5 bg-black/45 rounded-[50%] blur-md mt-6 hero-shadow-pulse"></div>
+
+                    <!-- Centered Sub-Motto Caption -->
+                    <div class="text-center mt-5">
+                        <p id="hero-garment-motto" class="text-xs sm:text-sm font-medium text-white/90 tracking-wider">
+                            Confidence,<br><span class="text-white/70 italic lowercase">tailored by women</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column (3 cols): Pricing, Size Selector & Mini Switcher Thumbnail -->
+                <div class="lg:col-span-3 flex flex-col justify-between h-full space-y-8 lg:space-y-12">
+                    
+                    <!-- Dynamic Price Display -->
+                    <div class="space-y-1 lg:text-right">
+                        <div id="hero-price" class="serif-heading text-4xl sm:text-5xl font-light text-white tracking-tight">
+                            Rs. 7,450
                         </div>
-                        <!-- Floating secondary accent image -->
-                        <div class="absolute -bottom-8 -left-8 w-40 h-48 rounded-2xl overflow-hidden shadow-xl hidden sm:block border-4 border-[#F9F7F5]">
-                            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=400" alt="Fabric detail" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x500/D5CCBE/1A1A1A?text=Fabric'">
+                        <div id="hero-strike-price" class="text-sm sm:text-base text-white/60 line-through font-light">
+                            Rs. 9,200
                         </div>
                     </div>
+
+                    <!-- Circular / Pill Size Selector -->
+                    <div class="space-y-2.5 lg:text-right">
+                        <p class="text-xs uppercase tracking-wider text-white/80 font-semibold">Choose your size:</p>
+                        <div id="hero-size-container" class="flex flex-wrap lg:justify-end gap-2">
+                            <!-- Populated with XS, S, M, L, XL, 2XL, 3XL buttons -->
+                        </div>
+                    </div>
+
+                    <!-- Interactive Bottom-Right Miniature Switcher Thumbnail (Pinterest Replica) -->
+                    <div class="flex lg:justify-end pt-2">
+                        <div id="hero-mini-thumb-btn" class="cursor-pointer group bg-black/35 hover:bg-black/55 backdrop-blur-md p-2.5 rounded-2xl border border-white/20 shadow-xl transition-all duration-300 hover:scale-105 flex items-center space-x-3 text-left max-w-[210px]" title="Click to Switch Silhouette">
+                            <div class="w-14 h-16 rounded-xl overflow-hidden bg-white/10 shrink-0 border border-white/10">
+                                <img id="hero-mini-thumb-img" src="images/hero_silk_slip_dress.jpg" alt="Next piece" class="w-full h-full object-cover">
+                            </div>
+                            <div class="pr-2">
+                                <span class="block text-[10px] uppercase tracking-wider text-amber-200 font-bold">Next Silhouette</span>
+                                <p id="hero-mini-thumb-title" class="text-xs font-semibold text-white truncate max-w-[100px]">Liquid Silk Slip</p>
+                                <span class="text-[10px] text-white/70 group-hover:text-white flex items-center space-x-1 mt-0.5">
+                                    <span>Switch look</span> <i class="fa-solid fa-arrow-right text-[8px]"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
+
         </div>
     </section>
 
@@ -207,11 +353,11 @@
                 <div class="lg:col-span-6 relative">
                     <div class="relative mx-auto max-w-md lg:max-w-none">
                         <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-[#EAE5DC] relative">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Women artisans at 001studio Kurunegala" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/800x1000/EAE5DC/1A1A1A?text=Women+Empowerment'">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Master women artisans at 001studio Sri Lanka" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/800x1000/EAE5DC/1A1A1A?text=Women+Empowerment'">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80"></div>
                             <div class="absolute bottom-6 left-6 right-6 text-white">
                                 <span class="text-xs uppercase tracking-widest bg-[#C5A880] px-3 py-1 rounded-full font-semibold">100% Female-Led & Crafted</span>
-                                <h3 class="serif-heading text-2xl font-light mt-2">Kurunegala Studio Artisans</h3>
+                                <h3 class="serif-heading text-2xl font-light mt-2">Master Women Artisans</h3>
                             </div>
                         </div>
                     </div>
@@ -233,7 +379,7 @@
                     </p>
 
                     <p class="text-sm text-[#736B63] font-light leading-relaxed pt-2">
-                        Founded as a female-owned brand, <strong class="text-[#1A1A1A] font-semibold">001studio</strong> goes beyond affordable luxury—it is a platform for female empowerment. Every single garment is manufactured, tailored, and quality-assured by a passionate collective of skilled women artisans in Kurunegala, Sri Lanka.
+                        Founded as a female-owned brand, <strong class="text-[#1A1A1A] font-semibold">001studio</strong> goes beyond affordable luxury—it is a platform for female empowerment. Every single garment is manufactured, tailored, and quality-assured by a passionate collective of skilled women artisans in Sri Lanka.
                     </p>
                     <p class="text-sm text-[#736B63] font-light leading-relaxed">
                         By fostering financial independence, safe working conditions, and creative leadership, our workshop ensures that when you wear 001studio, you are wearing the dedication, strength, and artistry of Sri Lankan women.
@@ -245,8 +391,8 @@
                             <p class="text-xs text-[#736B63] mt-1">Female-Owned & Operated</p>
                         </div>
                         <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC]">
-                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">Kurunegala</p>
-                            <p class="text-xs text-[#736B63] mt-1">Local Artisan Workshop</p>
+                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">Sri Lanka</p>
+                            <p class="text-xs text-[#736B63] mt-1">Local Artisan Atelier</p>
                         </div>
                     </div>
                 </div>
@@ -410,7 +556,7 @@
             <div class="md:w-1/2 p-6 sm:p-10 flex flex-col justify-between overflow-y-auto">
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">001studio Kurunegala Atelier</span>
+                        <span class="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">001studio Atelier Sri Lanka</span>
                         <span id="modal-price" class="serif-heading text-xl font-bold text-[#1A1A1A]"></span>
                     </div>
 
@@ -542,7 +688,7 @@
                             </h3>
                             <div>
                                 <label class="block text-[11px] uppercase tracking-wider text-[#736B63] mb-1">Street Address / House No. *</label>
-                                <textarea id="checkout-address" required rows="2" placeholder="e.g. No. 45/2, Temple Road, Kurunegala" class="w-full bg-white text-xs text-[#1A1A1A] px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]"></textarea>
+                                <textarea id="checkout-address" required rows="2" placeholder="e.g. No. 45/2, Galle Road, Colombo 03" class="w-full bg-white text-xs text-[#1A1A1A] px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]"></textarea>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
@@ -695,7 +841,7 @@
                 <i class="fa-solid fa-circle-check"></i>
             </div>
 
-            <span class="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">001studio Kurunegala Atelier</span>
+            <span class="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">001studio Atelier Sri Lanka</span>
             <h2 class="serif-heading text-2xl sm:text-3xl font-normal text-[#1A1A1A] mt-1 mb-2">Thank You for Your Order!</h2>
             <p class="text-xs text-[#736B63] leading-relaxed max-w-md mx-auto">
                 Your luxury garment order has been received and logged into our atelier dispatch queue.
@@ -1029,7 +1175,7 @@
                 <div class="space-y-6">
                     <span class="serif-heading text-3xl font-bold tracking-widest text-white">001<span class="text-[#C5A880] font-light">STUDIO</span></span>
                     <p class="text-xs text-[#D5CCBE] leading-relaxed">
-                        Affordable luxury fashion designed and crafted in Kurunegala, Sri Lanka. Versatile styles in premium linen, cotton, and poly fabrications. Inclusive sizing from XS to 3XL.
+                        Affordable luxury fashion designed and crafted by women artisans in Sri Lanka. Versatile styles in premium linen, cotton, and poly fabrications. Inclusive sizing from XS to 3XL.
                     </p>
                     <div class="flex space-x-4 text-lg">
                         <a href="#" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-instagram"></i></a>
@@ -1051,15 +1197,15 @@
 
                 <!-- Studio Location -->
                 <div class="space-y-4">
-                    <h4 class="serif-heading text-lg font-medium text-white">Kurunegala Atelier</h4>
+                    <h4 class="serif-heading text-lg font-medium text-white">Design Atelier</h4>
                     <ul class="space-y-2 text-xs text-[#D5CCBE]">
                         <li class="flex items-start space-x-2">
                             <i class="fa-solid fa-location-dot text-[#C5A880] mt-0.5"></i>
-                            <span>Main Street Atelier, Kurunegala 60000, Sri Lanka</span>
+                            <span>001studio Atelier, Sri Lanka</span>
                         </li>
                         <li class="flex items-center space-x-2">
                             <i class="fa-solid fa-phone text-[#C5A880]"></i>
-                            <span>+94 37 222 5501</span>
+                            <span>+94 77 000 0000</span>
                         </li>
                         <li class="flex items-center space-x-2">
                             <i class="fa-solid fa-envelope text-[#C5A880]"></i>
@@ -1238,7 +1384,7 @@
                     <div class="p-6 flex flex-col justify-between flex-1">
                         <div>
                             <div class="flex justify-between items-start mb-2">
-                                <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Kurunegala</span>
+                                <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Sri Lanka</span>
                                 <span class="serif-heading text-lg font-bold text-[#1A1A1A]">${formatPrice(product.priceLKR, product.priceUSD)}</span>
                             </div>
                             <h3 class="serif-heading text-xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#C5A880] transition-colors" data-id="${product.id}">${product.title}</h3>
@@ -1412,6 +1558,9 @@
             badge.textContent = totalCount;
             drawerCount.textContent = totalCount;
             subtotalEl.textContent = formatPrice(subtotalLKR, subtotalUSD);
+
+            const heroBadge = document.getElementById('hero-cart-badge');
+            if (heroBadge) heroBadge.textContent = totalCount;
         }
         window.renderCart = renderCart;
 
@@ -1439,11 +1588,125 @@
         }
         window.closeCartDrawer = closeCartDrawer;
 
+        // Pinterest-Inspired Hero Engine Data & Logic
+        const heroItems = [
+            {
+                id: 1,
+                title: "The Atelier Cape Silhouette",
+                headlineMain: "Made for Us",
+                headlineSub: "Without trying",
+                description: "It's not just about what you wear. It’s about stepping outside and instantly feeling confident, comfortable, and completely yourself. Handcrafted by women artisans in Sri Lanka with honest luxury pricing, this piece wraps you in effortless elegance.",
+                image: "images/hero_cape_blazer.jpg",
+                motto: "Confidence,<br><span class=\"text-white/70 italic lowercase\">tailored by women</span>",
+                priceLKR: 7450,
+                strikeLKR: 9200,
+                priceUSD: 24.50,
+                strikeUSD: 30.00,
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+                fabric: "Linen / Poly Blend"
+            },
+            {
+                id: 6,
+                title: "Evening Liquid Silk Slip Dress",
+                headlineMain: "Pure Radiance",
+                headlineSub: "Made for Us",
+                description: "Liquid silk drape engineered for tropical balmy nights. Tailored by women who know how an evening dress should feel: weightless, flattering, and undeniably powerful without needing permission.",
+                image: "images/hero_silk_slip_dress.jpg",
+                motto: "Grace & Power,<br><span class=\"text-white/70 italic lowercase\">crafted by Us</span>",
+                priceLKR: 8900,
+                strikeLKR: 11500,
+                priceUSD: 29.50,
+                strikeUSD: 38.00,
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+                fabric: "Poly-Satin"
+            },
+            {
+                id: 3,
+                title: "Tailored High-Waist Pleated Trouser",
+                headlineMain: "Quiet Authority",
+                headlineSub: "By Us",
+                description: "Architectural front pleats with all-day comfort drape. From boardroom leadership to evening dining, designed and structured by Sri Lankan artisans for women who move with quiet command.",
+                image: "images/hero_tailored_trouser.jpg",
+                motto: "Quiet Authority,<br><span class=\"text-white/70 italic lowercase\">sewn with pride</span>",
+                priceLKR: 8200,
+                strikeLKR: 10000,
+                priceUSD: 27.00,
+                strikeUSD: 33.00,
+                sizes: ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+                fabric: "Poly-Blend"
+            }
+        ];
+
+        let heroIndex = 0;
+        let heroSelectedSize = 'M';
+
+        function renderHero() {
+            const item = heroItems[heroIndex];
+            const nextItem = heroItems[(heroIndex + 1) % heroItems.length];
+
+            const counterEl = document.getElementById('hero-item-counter');
+            const headlineEl = document.getElementById('hero-headline');
+            const descEl = document.getElementById('hero-description');
+            const imgEl = document.getElementById('hero-garment-img');
+            const mottoEl = document.getElementById('hero-garment-motto');
+            const priceEl = document.getElementById('hero-price');
+            const strikeEl = document.getElementById('hero-strike-price');
+            const sizeContainer = document.getElementById('hero-size-container');
+            const thumbImg = document.getElementById('hero-mini-thumb-img');
+            const thumbTitle = document.getElementById('hero-mini-thumb-title');
+
+            if (counterEl) counterEl.textContent = `0${heroIndex + 1} / 0${heroItems.length}`;
+            if (headlineEl) {
+                headlineEl.innerHTML = `${item.headlineMain}<br><span class="font-normal italic text-amber-200">${item.headlineSub}</span>`;
+            }
+            if (descEl) descEl.textContent = item.description;
+            if (mottoEl) mottoEl.innerHTML = item.motto;
+
+            if (imgEl) {
+                imgEl.style.opacity = '0';
+                setTimeout(() => {
+                    imgEl.src = item.image;
+                    imgEl.alt = item.title;
+                    imgEl.style.opacity = '1';
+                }, 150);
+            }
+
+            if (priceEl) {
+                priceEl.textContent = currentCurrency === 'LKR' ? `Rs. ${item.priceLKR.toLocaleString()}` : `$${item.priceUSD.toFixed(2)}`;
+            }
+            if (strikeEl) {
+                strikeEl.textContent = currentCurrency === 'LKR' ? `Rs. ${item.strikeLKR.toLocaleString()}` : `$${item.strikeUSD.toFixed(2)}`;
+            }
+
+            if (sizeContainer) {
+                sizeContainer.innerHTML = '';
+                item.sizes.forEach(size => {
+                    const btn = document.createElement('button');
+                    btn.className = `hero-size-pill w-9 h-9 rounded-full text-xs font-bold flex items-center justify-center transition-all ${
+                        size === heroSelectedSize
+                            ? 'bg-white text-[#1A1A1A] shadow-xl scale-110 border-2 border-white'
+                            : 'bg-black/25 text-white/90 border border-white/20 hover:bg-white/20 hover:text-white'
+                    }`;
+                    btn.textContent = size;
+                    btn.setAttribute('aria-label', `Select size ${size}`);
+                    btn.addEventListener('click', () => {
+                        heroSelectedSize = size;
+                        renderHero();
+                    });
+                    sizeContainer.appendChild(btn);
+                });
+            }
+
+            if (thumbImg) thumbImg.src = nextItem.image;
+            if (thumbTitle) thumbTitle.textContent = nextItem.title;
+        }
+
         // Event Listeners Initialization
         window.addEventListener('DOMContentLoaded', () => {
-            // Render initial catalog & cart
+            // Render initial catalog, cart & Pinterest hero
             renderProducts('All');
             renderCart();
+            renderHero();
 
             // Initialize Checkout & Admin engines
             if (window.StudioCheckout) window.StudioCheckout.init();
@@ -1452,32 +1715,91 @@
             // Mobile menu toggle
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
 
             document.querySelectorAll('.mobile-link').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                link.addEventListener('click', () => mobileMenu && mobileMenu.classList.add('hidden'));
             });
 
             // Currency Selectors synchronization
             const currencySelector = document.getElementById('currency-selector');
             const mobileCurrencySelector = document.getElementById('mobile-currency-selector');
+            const heroCurrencySelector = document.getElementById('hero-currency-selector');
 
             function handleCurrencyChange(val) {
                 currentCurrency = val;
-                currencySelector.value = val;
-                mobileCurrencySelector.value = val;
+                if (currencySelector) currencySelector.value = val;
+                if (mobileCurrencySelector) mobileCurrencySelector.value = val;
+                if (heroCurrencySelector) heroCurrencySelector.value = val;
+
                 renderProducts(currentFilter);
                 renderCart();
+                renderHero();
+
                 if (selectedProductForModal) {
                     document.getElementById('modal-price').textContent = formatPrice(selectedProductForModal.priceLKR, selectedProductForModal.priceUSD);
                 }
                 showToast(`Currency switched to ${currentCurrency}`);
             }
 
-            currencySelector.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
-            mobileCurrencySelector.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
+            if (currencySelector) currencySelector.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
+            if (mobileCurrencySelector) mobileCurrencySelector.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
+            if (heroCurrencySelector) heroCurrencySelector.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
+
+            // Hero Interactive Controls (Pinterest replica)
+            document.getElementById('hero-arrow-prev')?.addEventListener('click', () => {
+                heroIndex = (heroIndex - 1 + heroItems.length) % heroItems.length;
+                renderHero();
+            });
+
+            document.getElementById('hero-arrow-next')?.addEventListener('click', () => {
+                heroIndex = (heroIndex + 1) % heroItems.length;
+                renderHero();
+            });
+
+            document.getElementById('hero-mini-thumb-btn')?.addEventListener('click', () => {
+                heroIndex = (heroIndex + 1) % heroItems.length;
+                renderHero();
+            });
+
+            document.getElementById('hero-cta-btn')?.addEventListener('click', () => {
+                const activePiece = heroItems[heroIndex];
+                const storeProducts = window.StudioStore ? window.StudioStore.getProducts() : products;
+                const matched = storeProducts.find(p => p.id === activePiece.id) || activePiece;
+                if (window.StudioStore) {
+                    window.StudioStore.addToCart(matched, heroSelectedSize, 1);
+                } else {
+                    cart.push({ ...matched, size: heroSelectedSize, quantity: 1 });
+                }
+                renderCart();
+                openCartDrawer();
+                showToast(`Added ${activePiece.title} (${heroSelectedSize}) to bag!`);
+            });
+
+            document.getElementById('hero-cart-btn')?.addEventListener('click', openCartDrawer);
+            document.getElementById('hero-search-btn')?.addEventListener('click', () => {
+                document.getElementById('search-trigger')?.click();
+            });
+            document.getElementById('hero-admin-btn')?.addEventListener('click', () => {
+                if (window.StudioAdmin) window.StudioAdmin.open();
+            });
+
+            // Sticky Navigation Bar on Scroll
+            window.addEventListener('scroll', () => {
+                const stickyHeader = document.getElementById('sticky-header');
+                if (!stickyHeader) return;
+                if (window.scrollY > 160) {
+                    stickyHeader.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                    stickyHeader.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                } else {
+                    stickyHeader.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                    stickyHeader.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                }
+            });
 
             // Filter Tabs Logic
             const filterBtns = document.querySelectorAll('.filter-btn');
@@ -1601,7 +1923,7 @@
                                 <div class="p-6 flex flex-col justify-between flex-1">
                                     <div>
                                         <div class="flex justify-between items-start mb-2">
-                                            <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Kurunegala</span>
+                                            <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Sri Lanka</span>
                                             <span class="serif-heading text-lg font-bold text-[#1A1A1A]">${formatPrice(product.priceLKR, product.priceUSD)}</span>
                                         </div>
                                         <h3 class="serif-heading text-xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#C5A880] transition-colors" data-id="${product.id}">${product.title}</h3>
