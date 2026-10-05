@@ -298,6 +298,39 @@
         .hero-mini-card:hover img {
             transform: scale(1.08);
         }
+
+        /* 3D Item Tilt & Interactive Physics for Product & Catalog Items */
+        .item-tilt-card {
+            position: relative;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            will-change: transform, box-shadow;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
+        }
+        .item-tilt-card:hover {
+            border-color: rgba(197, 168, 128, 0.65);
+            box-shadow: 0 24px 50px -12px rgba(197, 168, 128, 0.38), 0 12px 28px -8px rgba(26, 26, 26, 0.08);
+        }
+        .item-tilt-glare {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            mix-blend-mode: overlay;
+            z-index: 10;
+        }
+        .item-tilt-card:hover .item-tilt-glare {
+            opacity: 1;
+        }
+        .item-float-badge {
+            transform: translateZ(24px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .item-tilt-card:hover .item-float-badge {
+            transform: translateZ(32px) translateY(-2px);
+        }
     </style>
 </head>
 <body class="bg-[#F9F7F5] text-[#1A1A1A] antialiased selection:bg-[#C5A880] selection:text-white">
@@ -1567,6 +1600,58 @@
         }
         window.formatPrice = formatPrice;
 
+        // 3D Item Tilt Engine with Smooth Spring Physics & Specular Glare
+        function attachItemTilt(element, maxTilt = 7) {
+            if (!element || element.dataset.tiltAttached) return;
+            element.dataset.tiltAttached = 'true';
+            element.classList.add('item-tilt-card');
+
+            // Subtle specular glare layer
+            let glare = element.querySelector('.item-tilt-glare');
+            if (!glare) {
+                glare = document.createElement('div');
+                glare.className = 'item-tilt-glare';
+                element.appendChild(glare);
+            }
+
+            let isHovered = false;
+
+            element.addEventListener('mouseenter', () => {
+                isHovered = true;
+                element.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease, border-color 0.3s ease';
+            });
+
+            element.addEventListener('mousemove', (e) => {
+                if (!isHovered) return;
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const percentX = (x / rect.width) * 2 - 1; // -1 to 1
+                const percentY = (y / rect.height) * 2 - 1; // -1 to 1
+
+                const rotateX = (-percentY * maxTilt).toFixed(2);
+                const rotateY = (percentX * maxTilt).toFixed(2);
+                const shadowX = (-percentX * 10).toFixed(1);
+                const shadowY = (-percentY * 8 + 18).toFixed(1);
+
+                element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.025, 1.025, 1.025) translateY(-6px)`;
+                element.style.boxShadow = `${shadowX}px ${shadowY}px 38px -10px rgba(197, 168, 128, 0.42), 0 10px 25px -8px rgba(26, 26, 26, 0.08)`;
+
+                if (glare) {
+                    glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 65%)`;
+                }
+            });
+
+            element.addEventListener('mouseleave', () => {
+                isHovered = false;
+                element.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.3s ease';
+                element.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) translateY(0px)';
+                element.style.boxShadow = '';
+            });
+        }
+        window.attachItemTilt = attachItemTilt;
+
         // Render Product Catalog
         function renderProducts(filter = 'All') {
             products = window.StudioStore ? window.StudioStore.getProducts() : products;
@@ -1577,13 +1662,13 @@
 
             filtered.forEach(product => {
                 const card = document.createElement('div');
-                card.className = 'group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all hover:shadow-xl';
+                card.className = 'item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all';
                 card.innerHTML = `
                     <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
                         <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                        <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider">${product.fabric}</span>
-                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                            <button class="w-full bg-white/90 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-widest py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider shadow-sm">${product.fabric}</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-widest py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">
                                 Quick View
                             </button>
                         </div>
@@ -1605,6 +1690,7 @@
                     </div>
                 `;
                 grid.appendChild(card);
+                attachItemTilt(card, 8);
             });
 
             // Bind click events to product triggers
@@ -2028,6 +2114,11 @@
             initHeroParallax();
             startHeroAutoCycle();
 
+            // Attach 3D tilt to fabric filter cards, hero thumbnail, and hero garment
+            document.querySelectorAll('.fabric-filter-card').forEach(el => attachItemTilt(el, 6));
+            attachItemTilt(document.getElementById('hero-mini-thumb-btn'), 6);
+            attachItemTilt(document.getElementById('hero-garment-wrapper'), 7);
+
             // Initialize Checkout & Admin engines
             if (window.StudioCheckout) window.StudioCheckout.init();
             if (window.StudioAdmin) window.StudioAdmin.init();
@@ -2247,11 +2338,11 @@
                         grid.innerHTML = '';
                         found.forEach(product => {
                             const card = document.createElement('div');
-                            card.className = 'group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all hover:shadow-xl';
+                            card.className = 'item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all';
                             card.innerHTML = `
                                 <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
                                     <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                                    <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider">${product.fabric}</span>
+                                    <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider shadow-sm">${product.fabric}</span>
                                 </div>
                                 <div class="p-6 flex flex-col justify-between flex-1">
                                     <div>
@@ -2270,6 +2361,7 @@
                                 </div>
                             `;
                             grid.appendChild(card);
+                            attachItemTilt(card, 8);
                         });
                         document.querySelectorAll('.product-click').forEach(el => {
                             el.addEventListener('click', (ev) => {
