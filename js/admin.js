@@ -59,7 +59,7 @@ window.StudioAdmin = (function () {
     // Render Metrics
     function renderDashboardMetrics() {
         const orders = window.StudioStore.getOrders();
-        
+
         const totalOrders = orders.length;
         const pendingSlips = orders.filter(o => o.status.includes('Awaiting Slip') || o.paymentStatus.includes('Verification')).length;
         const pendingCod = orders.filter(o => o.paymentMethod === 'COD' && !o.status.includes('Delivered') && !o.status.includes('Dispatched')).length;
@@ -235,7 +235,7 @@ window.StudioAdmin = (function () {
         products.forEach(p => {
             const tr = document.createElement('tr');
             tr.className = 'border-b border-[#EAE5DC] text-xs hover:bg-[#F9F7F5]';
-            
+
             const inventory = p.inventory || {};
             let sizeInputsHtml = '';
             ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'].forEach(sz => {
