@@ -273,6 +273,65 @@ window.StudioStore = (function () {
         return null;
     }
 
+    // Product Full CRUD Operations
+    function createProduct(productData) {
+        const products = initProducts();
+        const maxId = products.reduce((max, p) => Math.max(max, typeof p.id === 'number' ? p.id : 0), 0);
+        const newId = maxId + 1;
+
+        const newProduct = {
+            id: newId,
+            title: productData.title || "Untitled Garment",
+            fabric: productData.fabric || "Linen",
+            priceLKR: parseFloat(productData.priceLKR) || 0,
+            priceUSD: parseFloat(productData.priceUSD) || parseFloat(((productData.priceLKR || 0) / 300).toFixed(2)),
+            image: productData.image || "https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio",
+            description: productData.description || "Handcrafted by women artisans in Sri Lanka.",
+            handFeel: productData.handFeel || "Breathable, lightweight tropical drape.",
+            sizes: productData.sizes && productData.sizes.length > 0 ? productData.sizes : ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+            inventory: productData.inventory || { XS: 10, S: 10, M: 10, L: 10, XL: 10, "2XL": 5, "3XL": 5 },
+            createdAt: new Date().toISOString()
+        };
+
+        products.unshift(newProduct);
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+        return newProduct;
+    }
+
+    function updateProduct(productId, productData) {
+        const products = initProducts();
+        const index = products.findIndex(p => p.id === productId);
+        if (index === -1) return null;
+
+        const current = products[index];
+        const updated = {
+            ...current,
+            ...productData,
+            id: current.id,
+            priceLKR: parseFloat(productData.priceLKR !== undefined ? productData.priceLKR : current.priceLKR),
+            priceUSD: parseFloat(productData.priceUSD !== undefined ? productData.priceUSD : current.priceUSD),
+            updatedAt: new Date().toISOString()
+        };
+
+        products[index] = updated;
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+        return updated;
+    }
+
+    function deleteProduct(productId) {
+        let products = initProducts();
+        const beforeCount = products.length;
+        products = products.filter(p => p.id !== productId);
+        if (products.length === beforeCount) return false;
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+        return true;
+    }
+
+    function resetDefaultProducts() {
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(defaultProducts));
+        return defaultProducts;
+    }
+
     // Settings Operations
     function getSettings() {
         return initSettings();
@@ -283,8 +342,40 @@ window.StudioStore = (function () {
         return newSettings;
     }
 
+    // 1-Click Store Backup & Restore
+    function exportBackup() {
+        return {
+            version: "1.0",
+            exportedAt: new Date().toISOString(),
+            store: "001studio",
+            products: initProducts(),
+            orders: getOrders(),
+            settings: getSettings()
+        };
+    }
+
+    function importBackup(backupData) {
+        if (!backupData || typeof backupData !== 'object') {
+            throw new Error("Invalid backup data format.");
+        }
+        if (Array.isArray(backupData.products)) {
+            localStorage.setItem(PRODUCTS_KEY, JSON.stringify(backupData.products));
+        }
+        if (Array.isArray(backupData.orders)) {
+            saveOrders(backupData.orders);
+        }
+        if (backupData.settings && typeof backupData.settings === 'object') {
+            saveSettings(backupData.settings);
+        }
+        return true;
+    }
+
     return {
         getProducts: initProducts,
+        createProduct,
+        updateProduct,
+        deleteProduct,
+        resetDefaultProducts,
         updateProductPrice,
         updateProductStock,
         getCart,
@@ -296,6 +387,8 @@ window.StudioStore = (function () {
         createOrder,
         updateOrderStatus,
         getSettings,
-        saveSettings
+        saveSettings,
+        exportBackup,
+        importBackup
     };
 })();

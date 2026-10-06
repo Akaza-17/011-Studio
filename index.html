@@ -1194,12 +1194,16 @@
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Customer Orders</h3>
                         
-                        <!-- Order Filters -->
-                        <div class="flex items-center space-x-2 text-xs">
+                        <!-- Order Filters & CSV Export -->
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
                             <button class="order-filter-btn px-3 py-1 rounded-full bg-[#1A1A1A] text-white" data-filter="ALL">All Orders</button>
                             <button class="order-filter-btn px-3 py-1 rounded-full bg-white text-[#736B63] border border-[#D5CCBE]" data-filter="BANK_TRANSFER">Bank Slips</button>
                             <button class="order-filter-btn px-3 py-1 rounded-full bg-white text-[#736B63] border border-[#D5CCBE]" data-filter="COD">Cash on Delivery</button>
                             <button class="order-filter-btn px-3 py-1 rounded-full bg-white text-[#736B63] border border-[#D5CCBE]" data-filter="PENDING">Pending</button>
+                            <button id="admin-export-csv-btn" class="ml-auto px-3.5 py-1 rounded-full bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition-colors shadow-sm flex items-center space-x-1" title="Download Courier Dispatch Sheet">
+                                <i class="fa-solid fa-file-csv text-xs"></i>
+                                <span>Export Courier CSV</span>
+                            </button>
                         </div>
                     </div>
 
@@ -1224,19 +1228,41 @@
                     </div>
                 </div>
 
-                <!-- Tab 2: Inventory & Pricing Management -->
+                <!-- Tab 2: Inventory & Garment Catalog Management -->
                 <div id="admin-tab-inventory" class="admin-tab-view hidden space-y-4">
-                    <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Garment Stock & Pricing Control</h3>
-                    <p class="text-xs text-[#736B63]">Edit real-time prices (LKR) and inventory quantities for sizes XS to 3XL.</p>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Garment Catalog & Stock Control</h3>
+                            <p class="text-xs text-[#736B63]">Add, edit, or delete garments, update real-time pricing, and manage inventory.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button id="admin-add-product-btn" class="bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center space-x-1.5 cursor-pointer">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>Add New Garment</span>
+                            </button>
+                            <button id="admin-export-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Backup Store Catalog & Orders">
+                                <i class="fa-solid fa-download text-xs text-[#C5A880]"></i>
+                                <span>Export Backup</span>
+                            </button>
+                            <button id="admin-import-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Restore Store from Backup">
+                                <i class="fa-solid fa-upload text-xs text-[#736B63]"></i>
+                                <span>Restore</span>
+                            </button>
+                            <input type="file" id="admin-backup-file-input" accept=".json" class="hidden">
+                            <button id="admin-reset-catalog-btn" class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer" title="Reset catalog to initial demo garments">
+                                Reset Demo
+                            </button>
+                        </div>
+                    </div>
 
                     <div class="bg-white rounded-2xl border border-[#EAE5DC] overflow-x-auto shadow-sm">
                         <table class="w-full text-left border-collapse min-w-[850px]">
                             <thead>
                                 <tr class="bg-[#F4F1EA] text-[10px] uppercase tracking-wider text-[#736B63] border-b border-[#EAE5DC]">
                                     <th class="py-3 px-4">Garment</th>
-                                    <th class="py-3 px-4">Price (LKR)</th>
-                                    <th class="py-3 px-4">Stock By Size (XS - 3XL)</th>
-                                    <th class="py-3 px-4 text-right">Action</th>
+                                    <th class="py-3 px-4">Price</th>
+                                    <th class="py-3 px-4">Stock Breakdown (XS - 3XL)</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="admin-inventory-tbody">
@@ -1403,6 +1429,125 @@
                 </div>
             </div>
 
+        </div>
+    </div>
+
+    <!-- Admin Product Add / Edit Modal -->
+    <div id="admin-product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden p-4">
+        <div class="bg-[#F9F7F5] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 border border-[#EAE5DC] max-h-[90vh] overflow-y-auto space-y-6">
+            
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-4 border-b border-[#EAE5DC]">
+                <div>
+                    <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Garment Catalog Studio</span>
+                    <h3 id="admin-prod-modal-title" class="serif-heading text-xl font-bold text-[#1A1A1A]">Add New Garment</h3>
+                </div>
+                <button id="admin-prod-close-btn" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <form id="admin-product-form" class="space-y-4">
+                <input type="hidden" id="prod-form-id" value="">
+
+                <!-- Title & Fabric -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Garment Title / Name *</label>
+                        <input type="text" id="prod-form-title" required placeholder="e.g. Ella Breeze Cotton Oversized Shirt" class="w-full bg-white text-xs px-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Fabric Category *</label>
+                        <select id="prod-form-fabric" required class="w-full bg-white text-xs px-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none cursor-pointer">
+                            <option value="Linen">Linen</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Poly">Poly Blend</option>
+                            <option value="Satin">Liquid Satin</option>
+                            <option value="Silk">Silk</option>
+                            <option value="Viscose">Viscose</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Pricing (LKR & USD) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Price (LKR) *</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-xs text-[#736B63] font-semibold">Rs.</span>
+                            <input type="number" id="prod-form-price-lkr" required min="100" step="50" placeholder="7450" class="w-full bg-white text-xs pl-10 pr-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-[11px] text-[#736B63] uppercase font-semibold">Price (USD)</label>
+                            <button type="button" id="prod-auto-calc-usd" class="text-[10px] text-[#C5A880] hover:text-[#1A1A1A] font-semibold cursor-pointer">Auto calculate (~300 LKR/$)</button>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute left-3 top-2.5 text-xs text-[#736B63] font-semibold">$</span>
+                            <input type="number" id="prod-form-price-usd" min="1" step="0.5" placeholder="24.50" class="w-full bg-white text-xs pl-8 pr-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Garment Image (URL or Local File Picker) -->
+                <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-3">
+                    <label class="block text-[11px] text-[#736B63] uppercase font-semibold">Garment Photography *</label>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
+                        <!-- Preview Box -->
+                        <div class="w-28 h-36 rounded-xl overflow-hidden bg-[#F4F1EA] border border-[#D5CCBE] flex items-center justify-center relative mx-auto sm:mx-0 shrink-0">
+                            <img id="prod-form-img-preview" src="https://placehold.co/600x800/EAE5DC/1A1A1A?text=Preview" alt="Garment Preview" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Source Inputs -->
+                        <div class="sm:col-span-2 space-y-2">
+                            <div>
+                                <span class="text-[10px] text-[#736B63] uppercase block mb-1">Option 1: Upload from Device</span>
+                                <input type="file" id="prod-form-file-input" accept="image/*" class="w-full text-xs text-[#736B63] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#1A1A1A] file:text-white hover:file:bg-[#C5A880] cursor-pointer">
+                            </div>
+                            <div class="pt-1">
+                                <span class="text-[10px] text-[#736B63] uppercase block mb-1">Option 2: Paste Web Image URL</span>
+                                <input type="url" id="prod-form-img-url" placeholder="https://images.unsplash.com/..." class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description & Hand Feel -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Product Story & Fit Description</label>
+                        <textarea id="prod-form-desc" rows="3" placeholder="An effortlessly chic silhouette tailored from..." class="w-full bg-white text-xs p-3 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none resize-none"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Fabric Hand-Feel Notes</label>
+                        <textarea id="prod-form-handfeel" rows="3" placeholder="Substantial flax weight with a softened touch..." class="w-full bg-white text-xs p-3 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none resize-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Sizes & Inventory Stock Matrix -->
+                <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold">Stock Quantity Per Size (XS - 3XL)</label>
+                        <span class="text-[10px] text-[#736B63] italic">Enter numbers for inventory</span>
+                    </div>
+                    <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 text-center" id="prod-form-stock-grid">
+                        <!-- Populated dynamically with XS through 3XL inputs -->
+                    </div>
+                </div>
+
+                <!-- Form Action Buttons -->
+                <div class="flex items-center justify-end space-x-3 pt-3 border-t border-[#EAE5DC]">
+                    <button type="button" id="admin-prod-cancel-btn" class="px-5 py-2.5 rounded-full text-xs font-semibold text-[#736B63] hover:text-[#1A1A1A] border border-[#D5CCBE] bg-white transition-colors cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" class="px-7 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#1A1A1A] hover:bg-[#C5A880] hover:text-[#1A1A1A] transition-all shadow-md cursor-pointer">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Save Garment
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1701,6 +1846,7 @@
                 });
             });
         }
+        window.renderProducts = renderProducts;
 
         // Open Product Modal
         function openProductModal(id) {
