@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
     <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -28,7 +28,9 @@
                     },
                     fontFamily: {
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif']
+                        serif: ['"Playfair Display"', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        hero: ['"Cormorant Garamond"', 'serif']
                     }
                 }
             }
@@ -43,6 +45,16 @@
         }
         .serif-heading {
             font-family: 'Playfair Display', serif;
+        }
+        /* Cormorant Garamond Luxury Hero Typography */
+        .font-hero,
+        .font-cormorant,
+        #hero-floating-card .serif-heading,
+        #hero-headline,
+        #hero-headline span,
+        #hero-price,
+        #hero-garment-motto {
+            font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif !important;
         }
         ::-webkit-scrollbar {
             width: 6px;
@@ -518,7 +530,7 @@
 
                     <!-- Punchy Headline -->
                     <div>
-                        <h1 id="hero-headline" class="serif-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#1A1A1A] leading-[1.15] tracking-tight">
+                        <h1 id="hero-headline" class="font-hero serif-heading text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#1A1A1A] leading-[1.08] tracking-tight">
                             Made for Us<br>
                             <span id="hero-subhead" class="font-normal italic text-[#9E8058]">Without trying</span>
                         </h1>
@@ -576,8 +588,8 @@
 
                     <!-- Centered Sub-Motto Caption -->
                     <div class="text-center mt-3">
-                        <p id="hero-garment-motto" class="text-xs sm:text-sm font-medium text-[#736B63] tracking-wider">
-                            Confidence,<br><span class="text-[#9E8058] italic font-serif">tailored by women</span>
+                        <p id="hero-garment-motto" class="font-hero text-sm sm:text-base font-medium text-[#736B63] tracking-wider">
+                            Confidence,<br><span class="text-[#9E8058] italic font-hero">tailored by women</span>
                         </p>
                     </div>
                 </div>
@@ -587,7 +599,7 @@
                     
                     <!-- Dynamic Price Display -->
                     <div class="space-y-1 lg:text-right">
-                        <div id="hero-price" class="serif-heading text-4xl sm:text-5xl font-light text-[#1A1A1A] tracking-tight">
+                        <div id="hero-price" class="font-hero serif-heading text-5xl sm:text-6xl font-light text-[#1A1A1A] tracking-tight">
                             Rs. 7,450
                         </div>
                         <div id="hero-strike-price" class="text-xs sm:text-sm text-[#8C827A] line-through font-light">
@@ -2157,7 +2169,7 @@
                 headlineSub: "Without trying",
                 description: "It's not just about what you wear. It’s about stepping outside and instantly feeling confident, comfortable, and completely yourself. Handcrafted by women artisans in Sri Lanka with honest luxury pricing, this piece wraps you in effortless elegance.",
                 image: "images/hero_cape_blazer.jpg",
-                motto: "Confidence,<br><span class=\"text-[#9E8058] italic font-serif\">tailored by women</span>",
+                motto: "Confidence,<br><span class=\"text-[#9E8058] italic font-hero\">tailored by women</span>",
                 priceLKR: 7450,
                 strikeLKR: 9200,
                 priceUSD: 24.50,
@@ -2172,7 +2184,7 @@
                 headlineSub: "Made for Us",
                 description: "Liquid silk drape engineered for tropical balmy nights. Tailored by women who know how an evening dress should feel: weightless, flattering, and undeniably powerful without needing permission.",
                 image: "images/hero_silk_slip_dress.jpg",
-                motto: "Grace & Power,<br><span class=\"text-[#9E8058] italic font-serif\">crafted by Us</span>",
+                motto: "Grace & Power,<br><span class=\"text-[#9E8058] italic font-hero\">crafted by Us</span>",
                 priceLKR: 8900,
                 strikeLKR: 11500,
                 priceUSD: 29.50,
@@ -2187,7 +2199,7 @@
                 headlineSub: "By Us",
                 description: "Architectural front pleats with all-day comfort drape. From boardroom leadership to evening dining, designed and structured by Sri Lankan artisans for women who move with quiet command.",
                 image: "images/hero_tailored_trouser.jpg",
-                motto: "Quiet Authority,<br><span class=\"text-[#9E8058] italic font-serif\">sewn with pride</span>",
+                motto: "Quiet Authority,<br><span class=\"text-[#9E8058] italic font-hero\">sewn with pride</span>",
                 priceLKR: 8200,
                 strikeLKR: 10000,
                 priceUSD: 27.00,
