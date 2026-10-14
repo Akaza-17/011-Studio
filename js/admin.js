@@ -13,6 +13,12 @@ window.StudioAdmin = (function () {
     function init() {
         setupEventListeners();
 
+        // Restore active session if already authenticated in this tab
+        if (sessionStorage.getItem('001_admin_authenticated') === 'true') {
+            isAuthenticated = true;
+            document.body.classList.add('admin-mode-active');
+        }
+
         // Listen for live cloud product updates
         window.addEventListener('studio:products-updated', () => {
             if (isAuthenticated) {
@@ -27,6 +33,8 @@ window.StudioAdmin = (function () {
             const fallback = prompt("Enter 001studio Admin Passkey:");
             if (fallback === (window.STUDIO_CONFIG?.adminPasskey || 'Studio001@')) {
                 isAuthenticated = true;
+                sessionStorage.setItem('001_admin_authenticated', 'true');
+                document.body.classList.add('admin-mode-active');
                 openAdminModal();
             }
             return;
@@ -54,6 +62,8 @@ window.StudioAdmin = (function () {
 
         if (passkey === correctPasskey) {
             isAuthenticated = true;
+            sessionStorage.setItem('001_admin_authenticated', 'true');
+            document.body.classList.add('admin-mode-active');
             closeLoginModal();
             window.showToast?.("Admin Access Granted", "success");
             openAdminModal();
@@ -485,6 +495,8 @@ window.StudioAdmin = (function () {
         document.getElementById('admin-close')?.addEventListener('click', closeAdminModal);
         document.getElementById('admin-lock-btn')?.addEventListener('click', () => {
             isAuthenticated = false;
+            sessionStorage.removeItem('001_admin_authenticated');
+            document.body.classList.remove('admin-mode-active');
             closeAdminModal();
             window.showToast?.("Admin Portal Locked", "info");
         });

@@ -2392,29 +2392,35 @@
 
             // Owner-Only Admin Portal Visibility Management
             function setupOwnerAdminMode() {
+                // Purge legacy persistent localStorage so regular site visits NEVER show admin buttons
+                try {
+                    localStorage.removeItem('001_admin_mode');
+                } catch (err) {}
+
                 const params = new URLSearchParams(window.location.search);
                 const adminParam = params.get('admin');
                 const adminHash = window.location.hash.toLowerCase() === '#admin';
-                const storedAdminMode = localStorage.getItem('001_admin_mode') === 'true';
+                const isAuthenticated = sessionStorage.getItem('001_admin_authenticated') === 'true';
 
                 // Explicitly disable/hide admin mode if visiting with ?admin=false or ?admin=0 or ?admin=hide
                 if (adminParam === 'false' || adminParam === '0' || adminParam === 'hide') {
-                    localStorage.removeItem('001_admin_mode');
+                    sessionStorage.removeItem('001_admin_authenticated');
                     document.body.classList.remove('admin-mode-active');
                     return;
                 }
 
-                // If URL has ?admin=1 or #admin or owner already activated on this device
-                if (adminParam === '1' || adminParam === 'true' || adminHash || storedAdminMode) {
+                // Show admin portal buttons ONLY if explicitly requested (?admin=1, #admin) or authenticated in this session
+                if (adminParam === '1' || adminParam === 'true' || adminHash || isAuthenticated) {
                     document.body.classList.add('admin-mode-active');
-                    localStorage.setItem('001_admin_mode', 'true');
 
-                    // If directly requested in URL or hash, prompt login
-                    if (adminParam === '1' || adminParam === 'true' || adminHash) {
+                    // If directly requested in URL or hash and not yet authenticated, prompt password modal immediately
+                    if ((adminParam === '1' || adminParam === 'true' || adminHash) && !isAuthenticated) {
                         setTimeout(() => {
                             if (window.StudioAdmin) window.StudioAdmin.open();
-                        }, 500);
+                        }, 400);
                     }
+                } else {
+                    document.body.classList.remove('admin-mode-active');
                 }
 
                 // Secret Owner Gesture: Triple-click on the "001STUDIO" logo
@@ -2428,7 +2434,6 @@
                             e.preventDefault();
                             logoClicks = 0;
                             document.body.classList.add('admin-mode-active');
-                            localStorage.setItem('001_admin_mode', 'true');
                             if (window.showToast) window.showToast('Store Owner Admin Mode Unlocked', 'success');
                             if (window.StudioAdmin) window.StudioAdmin.open();
                         } else {
@@ -2445,7 +2450,6 @@
                         (e.altKey && (e.key === 'a' || e.key === 'A'))) {
                         e.preventDefault();
                         document.body.classList.add('admin-mode-active');
-                        localStorage.setItem('001_admin_mode', 'true');
                         if (window.showToast) window.showToast('Store Owner Admin Mode Unlocked', 'info');
                         if (window.StudioAdmin) window.StudioAdmin.open();
                     }
