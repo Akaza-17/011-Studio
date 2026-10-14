@@ -8,7 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
     <!-- FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -27,34 +27,40 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        serif: ['"Playfair Display"', 'serif'],
-                        cormorant: ['"Cormorant Garamond"', 'serif'],
-                        hero: ['"Cormorant Garamond"', 'serif']
+                        sans: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        hero: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        body: ['"Cormorant Garamond"', 'Georgia', 'serif']
                     }
                 }
             }
         }
     </script>
     <style>
+        html, body, button, input, select, textarea, p, span, a, h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
         body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Cormorant Garamond', Georgia, serif;
             background-color: #F9F7F5;
             color: #1A1A1A;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            font-size: 18px;
+            line-height: 1.6;
         }
-        .serif-heading {
-            font-family: 'Playfair Display', serif;
-        }
-        /* Cormorant Garamond Luxury Hero Typography */
-        .font-hero,
+        /* Cormorant Garamond Luxury Editorial Typography System */
+        .serif-heading,
+        h1, h2, h3, h4, h5, h6,
+        .font-serif,
         .font-cormorant,
-        #hero-floating-card .serif-heading,
-        #hero-headline,
-        #hero-headline span,
-        #hero-price,
-        #hero-garment-motto {
-            font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif !important;
+        .font-hero,
+        .font-display {
+            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            letter-spacing: -0.015em;
         }
         ::-webkit-scrollbar {
             width: 6px;
@@ -377,18 +383,18 @@
 
             <!-- Brand Logo -->
             <a href="#home" class="flex items-center space-x-2">
-                <span class="serif-heading text-2xl sm:text-3xl font-bold tracking-widest text-[#1A1A1A]">001<span class="text-[#C5A880] font-light">STUDIO</span></span>
+                <span class="serif-heading text-2xl sm:text-3xl font-semibold tracking-[0.2em] text-[#1A1A1A]">001<span class="font-cormorant font-normal tracking-[0.25em] text-[#9E8058]">STUDIO</span></span>
             </a>
 
             <!-- Desktop Nav Links -->
-            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+            <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold uppercase tracking-[0.16em]">
                 <a href="#catalog" class="text-[#1A1A1A] hover:text-[#C5A880] transition-colors py-2 border-b-2 border-[#1A1A1A]">Collection</a>
                 <a href="#story" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Our Story</a>
                 <a href="#fabrics" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Fabrics</a>
                 <a href="#contact" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Contact</a>
             </nav>
 
-            <!-- Right Actions: Currency, Search, WhatsApp, Admin, Cart -->
+            <!-- Right Actions: Currency, Search, WhatsApp, Admin -->
             <div class="flex items-center space-x-3 sm:space-x-4">
                 <!-- Currency Selector -->
                 <div class="relative hidden sm:block">
@@ -412,12 +418,6 @@
                 <button id="nav-admin-btn" class="admin-only-btn text-xs bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white border border-[#D5CCBE] px-3 py-1.5 rounded-full transition-all flex items-center space-x-1.5 font-bold cursor-pointer" title="Store Manager Portal">
                     <i class="fa-solid fa-lock text-[10px]"></i>
                     <span class="hidden sm:inline">Admin</span>
-                </button>
-
-                <!-- Cart Drawer Trigger (Optional) -->
-                <button id="cart-trigger" class="relative text-base text-[#1A1A1A] hover:text-[#C5A880] transition-colors p-1" title="Shopping Bag">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-[#1A1A1A] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
                 </button>
             </div>
         </div>
@@ -463,7 +463,7 @@
                 
                 <!-- Left: Logo -->
                 <a href="#home" class="flex items-center space-x-2 text-[#1A1A1A] group">
-                    <span class="serif-heading text-xl sm:text-2xl font-bold tracking-[0.25em]">001<span class="font-sans font-light tracking-[0.2em] text-[#9E8058]">STUDIO</span></span>
+                    <span class="serif-heading text-xl sm:text-2xl font-bold tracking-[0.25em]">001<span class="font-cormorant font-normal tracking-[0.25em] text-[#9E8058]">STUDIO</span></span>
                 </a>
 
                 <!-- Center: Floating Pill Capsule Menu -->
@@ -492,12 +492,6 @@
                     <!-- Hero WhatsApp Concierge Button -->
                     <button id="hero-whatsapp-btn" class="w-10 h-10 rounded-full bg-[#EAE5DC]/60 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#D5CCBE] flex items-center justify-center transition-all active:scale-95 shadow-sm cursor-pointer" title="Chat on WhatsApp">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
-                    </button>
-
-                    <!-- Cart Trigger Button -->
-                    <button id="hero-cart-btn" class="w-10 h-10 rounded-full bg-[#F4F1EA] hover:bg-white border border-[#D5CCBE] flex items-center justify-center text-[#1A1A1A] transition-all active:scale-95 relative shadow-sm cursor-pointer" title="Shopping Bag">
-                        <i class="fa-solid fa-bag-shopping text-xs"></i>
-                        <span id="hero-cart-badge" class="absolute -top-1 -right-1 bg-[#1A1A1A] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold shadow-md">0</span>
                     </button>
 
                     <!-- Admin Portal Button (Owner Only) -->
@@ -849,29 +843,29 @@
             <!-- Modal Details Column -->
             <div class="md:w-1/2 p-6 sm:p-10 flex flex-col justify-between overflow-y-auto">
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">001studio Atelier Sri Lanka</span>
-                        <span id="modal-price" class="serif-heading text-xl font-bold text-[#1A1A1A]"></span>
+                    <div class="flex items-baseline justify-between">
+                        <span class="text-xs uppercase tracking-[0.25em] text-[#9E8058] font-medium">001studio Atelier Sri Lanka</span>
+                        <span id="modal-price" class="serif-heading text-2xl sm:text-3xl font-light text-[#1A1A1A]"></span>
                     </div>
 
-                    <h2 id="modal-title" class="serif-heading text-2xl sm:text-3xl font-normal text-[#1A1A1A]"></h2>
+                    <h2 id="modal-title" class="serif-heading text-3xl sm:text-4xl font-normal text-[#1A1A1A] leading-tight"></h2>
 
-                    <p id="modal-desc" class="text-sm text-[#736B63] font-light leading-relaxed"></p>
+                    <p id="modal-desc" class="text-base sm:text-lg text-[#59524B] font-light leading-relaxed"></p>
 
                     <!-- Hand Feel / Material Highlights -->
                     <div class="bg-[#F4F1EA] p-4 rounded-2xl border border-[#EAE5DC] space-y-2">
-                        <div class="flex items-center space-x-2 text-xs font-semibold text-[#1A1A1A]">
+                        <div class="flex items-center space-x-2 text-xs font-semibold text-[#1A1A1A] uppercase tracking-wider">
                             <i class="fa-solid fa-feather text-[#C5A880]"></i>
                             <span>Hand-Feel & Texture</span>
                         </div>
-                        <p id="modal-handfeel" class="text-xs text-[#736B63] leading-relaxed"></p>
+                        <p id="modal-handfeel" class="text-sm text-[#736B63] leading-relaxed italic"></p>
                     </div>
 
                     <!-- Size Selector (XS to 3XL) -->
                     <div class="space-y-2 pt-2">
                         <div class="flex justify-between items-center text-xs font-semibold text-[#1A1A1A]">
-                            <span>Select Size (XS - 3XL)</span>
-                            <span class="text-[#736B63] cursor-pointer hover:underline text-[11px]">Size Guide</span>
+                            <span class="uppercase tracking-wider">Select Size (XS - 3XL)</span>
+                            <span class="text-[#736B63] cursor-pointer hover:underline text-xs">Size Guide</span>
                         </div>
                         <div id="modal-sizes" class="flex flex-wrap gap-2">
                             <!-- Size buttons generated dynamically -->
@@ -881,11 +875,11 @@
 
                 <!-- Direct WhatsApp Order Action -->
                 <div class="pt-6 mt-6 border-t border-[#EAE5DC] space-y-3">
-                    <button id="modal-whatsapp-order" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white text-xs font-bold tracking-widest uppercase py-4 rounded-full transition-all shadow-lg flex items-center justify-center space-x-2.5 cursor-pointer group">
+                    <button id="modal-whatsapp-order" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase py-4 rounded-full transition-all shadow-lg flex items-center justify-center space-x-3 cursor-pointer group">
                         <i class="fa-brands fa-whatsapp text-xl text-[#25D366] group-hover:text-white transition-colors"></i>
                         <span class="group-hover:text-white">Inquire / Order on WhatsApp</span>
                     </button>
-                    <p class="text-[11px] text-[#736B63] text-center flex items-center justify-center space-x-1.5">
+                    <p class="text-xs text-[#736B63] text-center flex items-center justify-center space-x-1.5">
                         <i class="fa-solid fa-bolt text-[#C5A880]"></i>
                         <span>Direct WhatsApp Concierge &bull; Instant Support &bull; Delivery Across Sri Lanka</span>
                     </p>
@@ -895,312 +889,6 @@
         </div>
     </div>
 
-    <!-- Slide-Out Shopping Bag Drawer -->
-    <div id="cart-drawer" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
-        <div id="cart-drawer-panel" class="absolute top-0 right-0 h-full w-full max-w-md bg-[#F9F7F5] shadow-2xl flex flex-col transform translate-x-full transition-transform duration-300">
-            
-            <!-- Drawer Header -->
-            <div class="p-6 border-b border-[#EAE5DC] flex items-center justify-between">
-                <div class="flex items-center space-x-2">
-                    <span class="serif-heading text-xl font-medium text-[#1A1A1A]">Shopping Bag</span>
-                    <span id="cart-drawer-count" class="bg-[#EAE5DC] text-[#1A1A1A] text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
-                </div>
-                <button id="cart-close" class="text-lg text-[#1A1A1A] hover:text-[#C5A880] p-1">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Drawer Items Container -->
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <!-- Cart items populated dynamically -->
-            </div>
-
-            <!-- Drawer Footer / Checkout -->
-            <div class="p-6 border-t border-[#EAE5DC] bg-[#F4F1EA] space-y-4">
-                <div class="flex justify-between items-center text-sm font-medium text-[#736B63]">
-                    <span>Subtotal</span>
-                    <span id="cart-subtotal" class="serif-heading text-xl font-bold text-[#1A1A1A]">Rs. 0</span>
-                </div>
-                <p class="text-[11px] text-[#736B63] italic text-center">Taxes & island-wide shipping calculated at checkout.</p>
-                <button id="checkout-btn" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white text-xs font-bold tracking-widest uppercase py-4 rounded-full transition-all shadow-md text-center flex items-center justify-center space-x-2 cursor-pointer group">
-                    <i class="fa-brands fa-whatsapp text-lg text-[#25D366] group-hover:text-white transition-colors"></i>
-                    <span>Order Bag on WhatsApp</span>
-                </button>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Interactive Checkout Modal -->
-    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 p-4 overflow-y-auto">
-        <div class="checkout-panel bg-[#F9F7F5] w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 max-h-[92vh] flex flex-col border border-[#EAE5DC]">
-            
-            <!-- Modal Header -->
-            <div class="p-6 border-b border-[#EAE5DC] flex items-center justify-between bg-white/70 backdrop-blur-md">
-                <div class="flex items-center space-x-3">
-                    <span class="serif-heading text-xl font-bold tracking-wider text-[#1A1A1A]">001<span class="text-[#C5A880] font-light">CHECKOUT</span></span>
-                    <span class="text-[11px] text-[#736B63] hidden sm:inline">&bull; Sri Lanka Express Courier Delivery</span>
-                </div>
-                <button id="checkout-close" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
-            </div>
-
-            <!-- Modal Content (2 Columns on Desktop) -->
-            <div class="flex-1 overflow-y-auto p-6 md:p-8">
-                <form id="checkout-form" class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    
-                    <!-- Left Column: Delivery & Payment Details -->
-                    <div class="lg:col-span-7 space-y-6">
-                        
-                        <!-- Contact Information -->
-                        <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC] space-y-4">
-                            <h3 class="serif-heading text-base font-semibold text-[#1A1A1A] flex items-center space-x-2">
-                                <i class="fa-solid fa-user text-[#C5A880] text-sm"></i>
-                                <span>1. Contact & Customer Details</span>
-                            </h3>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] uppercase tracking-wider text-[#736B63] mb-1">Full Name *</label>
-                                    <input type="text" id="checkout-name" required placeholder="e.g. Kasun Perera" class="w-full bg-white text-xs text-[#1A1A1A] px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] uppercase tracking-wider text-[#736B63] mb-1">Email (For Receipt) *</label>
-                                    <input type="email" id="checkout-email" required placeholder="kasun@example.com" class="w-full bg-white text-xs text-[#1A1A1A] px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]">
-                                </div>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] uppercase tracking-wider text-[#736B63] mb-1">Mobile Number (Courier SMS & Call) *</label>
-                                <div class="relative">
-                                    <span class="absolute left-3 top-2.5 text-xs text-[#736B63] font-medium">+94</span>
-                                    <input type="tel" id="checkout-phone" required placeholder="77 123 4567" class="w-full bg-white text-xs text-[#1A1A1A] pl-12 pr-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]">
-                                </div>
-                                <p class="text-[10px] text-[#736B63] mt-1">Our courier will call this number prior to doorstep delivery.</p>
-                            </div>
-                        </div>
-
-                        <!-- Delivery Address & District -->
-                        <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC] space-y-4">
-                            <h3 class="serif-heading text-base font-semibold text-[#1A1A1A] flex items-center space-x-2">
-                                <i class="fa-solid fa-location-dot text-[#C5A880] text-sm"></i>
-                                <span>2. Delivery Address</span>
-                            </h3>
-                            <div>
-                                <label class="block text-[11px] uppercase tracking-wider text-[#736B63] mb-1">Street Address / House No. *</label>
-                                <textarea id="checkout-address" required rows="2" placeholder="e.g. No. 45/2, Galle Road, Colombo 03" class="w-full bg-white text-xs text-[#1A1A1A] px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]"></textarea>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-[11px] uppercase tracking-wider text-[#736B63] mb-1">Delivery District *</label>
-                                    <select id="checkout-district" required class="w-full bg-white text-xs text-[#1A1A1A] px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A] cursor-pointer">
-                                        <!-- Populated via checkout.js -->
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] uppercase tracking-wider text-[#736B63] mb-1">Delivery Instructions (Optional)</label>
-                                    <input type="text" id="checkout-notes" placeholder="e.g. Leave with security" class="w-full bg-white text-xs text-[#1A1A1A] px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]">
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Payment Method Selection -->
-                        <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC] space-y-4">
-                            <h3 class="serif-heading text-base font-semibold text-[#1A1A1A] flex items-center space-x-2">
-                                <i class="fa-solid fa-credit-card text-[#C5A880] text-sm"></i>
-                                <span>3. Payment Method</span>
-                            </h3>
-
-                            <div class="space-y-3">
-                                <!-- Cash on Delivery -->
-                                <label class="flex items-start p-4 bg-white rounded-2xl border border-[#D5CCBE] cursor-pointer hover:border-[#1A1A1A] transition-colors">
-                                    <input type="radio" name="payment-method" value="COD" checked class="mt-1 text-[#1A1A1A] focus:ring-[#1A1A1A]">
-                                    <div class="ml-3 flex-1">
-                                        <div class="flex items-center justify-between">
-                                            <span class="text-xs font-bold text-[#1A1A1A]">Cash on Delivery (COD)</span>
-                                            <span class="text-[10px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full">Most Popular</span>
-                                        </div>
-                                        <p class="text-[11px] text-[#736B63] mt-0.5">Pay with cash directly to the courier agent when your package arrives at your doorstep.</p>
-                                    </div>
-                                </label>
-
-                                <!-- Direct Bank Transfer -->
-                                <label class="flex items-start p-4 bg-white rounded-2xl border border-[#D5CCBE] cursor-pointer hover:border-[#1A1A1A] transition-colors">
-                                    <input type="radio" name="payment-method" value="BANK_TRANSFER" class="mt-1 text-[#1A1A1A] focus:ring-[#1A1A1A]">
-                                    <div class="ml-3 flex-1">
-                                        <div class="flex items-center justify-between">
-                                            <span class="text-xs font-bold text-[#1A1A1A]">Direct Bank Transfer / Online Banking</span>
-                                            <span class="text-[10px] bg-[#EAE5DC] text-[#1A1A1A] font-semibold px-2 py-0.5 rounded-full">Deposit & Upload Slip</span>
-                                        </div>
-                                        <p class="text-[11px] text-[#736B63] mt-0.5">Transfer via Commercial Bank, Sampath Vishwa, BOC, or CDM machine and attach receipt.</p>
-                                    </div>
-                                </label>
-                            </div>
-
-                            <!-- Expandable Bank Transfer Details -->
-                            <div id="bank-transfer-section" class="hidden space-y-3 pt-2">
-                                <div id="checkout-bank-details">
-                                    <!-- Rendered dynamically from config/settings -->
-                                </div>
-
-                                <div class="bg-white p-4 rounded-2xl border border-[#D5CCBE] space-y-3">
-                                    <label class="block text-[11px] uppercase tracking-wider font-semibold text-[#1A1A1A]">
-                                        <i class="fa-solid fa-cloud-arrow-up mr-1 text-[#C5A880]"></i> Upload Payment Receipt / Slip
-                                    </label>
-                                    <input type="file" id="bank-slip-input" accept="image/*,.pdf" class="block w-full text-xs text-[#736B63] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#1A1A1A] file:text-white hover:file:bg-[#C5A880] cursor-pointer">
-                                    
-                                    <!-- Slip Image Preview -->
-                                    <div id="bank-slip-preview" class="hidden relative inline-block border border-[#D5CCBE] rounded-xl overflow-hidden mt-2">
-                                        <img id="bank-slip-preview-img" src="" class="h-24 object-cover" alt="Slip Preview">
-                                        <button type="button" id="remove-slip-btn" class="absolute top-1 right-1 bg-black/70 hover:bg-black text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
-                                            <i class="fa-solid fa-xmark"></i>
-                                        </button>
-                                    </div>
-
-                                    <div>
-                                        <label class="block text-[10px] uppercase tracking-wider text-[#736B63] mb-1">Or Transaction Reference Number</label>
-                                        <input type="text" id="bank-ref-no" placeholder="e.g. FT260982348" class="w-full bg-[#F9F7F5] text-xs text-[#1A1A1A] px-3.5 py-2 rounded-xl border border-[#D5CCBE] focus:outline-none focus:border-[#1A1A1A]">
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Right Column: Order Summary & Place Order -->
-                    <div class="lg:col-span-5 space-y-6">
-                        <div class="bg-[#F4F1EA] p-6 rounded-3xl border border-[#EAE5DC] space-y-5 sticky top-0">
-                            <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A] pb-3 border-b border-[#EAE5DC]">Order Summary</h3>
-                            
-                            <!-- Items List -->
-                            <div id="checkout-summary-items" class="max-h-60 overflow-y-auto space-y-1 pr-1">
-                                <!-- Populated dynamically -->
-                            </div>
-
-                            <!-- Cost Breakdown -->
-                            <div class="pt-3 border-t border-[#EAE5DC] space-y-2 text-xs">
-                                <div class="flex justify-between text-[#736B63]">
-                                    <span>Bag Subtotal</span>
-                                    <span id="checkout-summary-subtotal" class="font-semibold text-[#1A1A1A]">Rs. 0</span>
-                                </div>
-                                <div class="flex justify-between text-[#736B63] items-center">
-                                    <span>Island-Wide Courier</span>
-                                    <span id="checkout-summary-shipping" class="font-semibold text-[#1A1A1A]">Rs. 350</span>
-                                </div>
-                                <div class="pt-3 border-t border-[#EAE5DC] flex justify-between items-center text-sm">
-                                    <span class="font-bold text-[#1A1A1A]">Total to Pay</span>
-                                    <span id="checkout-summary-total" class="serif-heading text-2xl font-bold text-[#1A1A1A]">Rs. 0</span>
-                                </div>
-                            </div>
-
-                            <!-- Trust Badges -->
-                            <div class="bg-white/80 p-3.5 rounded-2xl border border-[#EAE5DC] space-y-2 text-[11px] text-[#736B63]">
-                                <div class="flex items-center space-x-2">
-                                    <i class="fa-solid fa-shield-halved text-[#C5A880]"></i>
-                                    <span>Verified Sri Lankan Luxury Garments</span>
-                                </div>
-                                <div class="flex items-center space-x-2">
-                                    <i class="fa-solid fa-arrows-rotate text-[#C5A880]"></i>
-                                    <span>7-Day Free Size Exchange Policy</span>
-                                </div>
-                                <div class="flex items-center space-x-2">
-                                    <i class="fa-solid fa-truck-fast text-[#C5A880]"></i>
-                                    <span>Dispatched in 24-48 Hours with SMS Tracking</span>
-                                </div>
-                            </div>
-
-                            <!-- Submit Action -->
-                            <button type="submit" id="checkout-submit-btn" class="w-full bg-[#1A1A1A] hover:bg-[#C5A880] text-white text-xs font-semibold tracking-widest uppercase py-4 rounded-full transition-colors shadow-lg flex items-center justify-center space-x-2">
-                                <i class="fa-solid fa-lock text-xs"></i>
-                                <span id="checkout-submit-btn-text">Place Order (Cash on Delivery)</span>
-                            </button>
-
-                            <button type="button" id="checkout-cancel-btn" class="w-full text-center text-xs text-[#736B63] hover:text-[#1A1A1A] font-medium transition-colors">
-                                &larr; Return to Shopping Bag
-                            </button>
-                        </div>
-                    </div>
-
-                </form>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Order Confirmation / Success Modal -->
-    <div id="order-success-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 p-4">
-        <div class="success-panel bg-[#F9F7F5] w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 p-6 sm:p-10 border border-[#EAE5DC] text-center">
-            
-            <button id="success-close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center">
-                <i class="fa-solid fa-xmark text-sm"></i>
-            </button>
-
-            <!-- Success Icon -->
-            <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mb-4">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-
-            <span class="text-xs uppercase tracking-widest text-[#C5A880] font-semibold">001studio Atelier Sri Lanka</span>
-            <h2 class="serif-heading text-2xl sm:text-3xl font-normal text-[#1A1A1A] mt-1 mb-2">Thank You for Your Order!</h2>
-            <p class="text-xs text-[#736B63] leading-relaxed max-w-md mx-auto">
-                Your luxury garment order has been received and logged into our atelier dispatch queue.
-            </p>
-
-            <!-- Order Reference Card -->
-            <div class="my-6 bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC] text-left space-y-3 text-xs">
-                <div class="flex items-center justify-between pb-3 border-b border-[#EAE5DC]">
-                    <div>
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Order Reference</span>
-                        <strong id="success-order-number" class="text-sm font-mono font-bold text-[#1A1A1A]">#001-LK-00000</strong>
-                    </div>
-                    <div id="success-status-badge">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 text-[#736B63]">
-                    <div>
-                        <span class="text-[10px] uppercase block">Customer</span>
-                        <strong id="success-customer-name" class="text-[#1A1A1A]"></strong>
-                    </div>
-                    <div>
-                        <span class="text-[10px] uppercase block">Contact Phone</span>
-                        <strong id="success-customer-phone" class="text-[#1A1A1A]"></strong>
-                    </div>
-                    <div class="col-span-2">
-                        <span class="text-[10px] uppercase block">Delivery Address</span>
-                        <strong id="success-delivery-address" class="text-[#1A1A1A]"></strong>
-                    </div>
-                    <div>
-                        <span class="text-[10px] uppercase block">Payment Method</span>
-                        <strong id="success-payment-method" class="text-[#1A1A1A]"></strong>
-                    </div>
-                    <div>
-                        <span class="text-[10px] uppercase block">Total Amount</span>
-                        <strong id="success-order-total" class="text-[#1A1A1A] font-bold text-sm"></strong>
-                    </div>
-                </div>
-            </div>
-
-            <!-- WhatsApp Direct Confirmation Link -->
-            <div class="space-y-3">
-                <a id="success-whatsapp-btn" href="#" target="_blank" class="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white py-3.5 px-6 rounded-full font-semibold text-xs tracking-wider flex items-center justify-center space-x-2 transition-colors shadow-md">
-                    <i class="fa-brands fa-whatsapp text-base"></i>
-                    <span>Confirm Order via WhatsApp Concierge</span>
-                </a>
-
-                <div class="flex space-x-3">
-                    <button id="success-print-btn" class="flex-1 bg-white hover:bg-[#EAE5DC] text-[#1A1A1A] py-3 rounded-full text-xs font-semibold border border-[#D5CCBE] transition-colors">
-                        <i class="fa-solid fa-print mr-1"></i> Print Receipt
-                    </button>
-                    <button id="success-continue-btn" class="flex-1 bg-[#1A1A1A] hover:bg-[#C5A880] text-white py-3 rounded-full text-xs font-semibold transition-colors">
-                        Continue Shopping
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </div>
 
     <!-- Admin Passkey Login Modal -->
     <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 p-4">
@@ -1752,7 +1440,6 @@
     <!-- Core Modules -->
     <script src="js/config.js"></script>
     <script src="js/store.js"></script>
-    <script src="js/checkout.js"></script>
     <script src="js/admin.js"></script>
 
     <!-- Application JavaScript -->
@@ -1830,7 +1517,6 @@
         // Global State
         let currentCurrency = 'LKR';
         let currentFilter = 'All';
-        let cart = window.StudioStore ? window.StudioStore.getCart() : [];
         let selectedProductForModal = null;
         let selectedSizeForModal = 'M';
 
@@ -1931,25 +1617,25 @@
                 card.innerHTML = `
                     <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
                         <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider shadow-sm">${product.fabric}</span>
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">${product.fabric}</span>
                         <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-widest py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">
                                 Quick View
                             </button>
                         </div>
                     </div>
                     <div class="p-6 flex flex-col justify-between flex-1">
                         <div>
-                            <div class="flex justify-between items-start mb-2">
-                                <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Sri Lanka</span>
-                                <span class="serif-heading text-lg font-bold text-[#1A1A1A]">${formatPrice(product.priceLKR, product.priceUSD)}</span>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">${formatPrice(product.priceLKR, product.priceUSD)}</span>
                             </div>
-                            <h3 class="serif-heading text-xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#C5A880] transition-colors" data-id="${product.id}">${product.title}</h3>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="${product.id}">${product.title}</h3>
                         </div>
-                        <div class="pt-4 mt-4 border-t border-[#EAE5DC] flex items-center justify-between">
-                            <span class="text-[11px] text-[#736B63]">Sizes: XS - 3XL</span>
-                            <button class="whatsapp-direct-btn text-xs font-bold uppercase tracking-wider text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-1.5 cursor-pointer py-1 px-2.5 rounded-lg hover:bg-emerald-50" data-id="${product.id}" title="Order on WhatsApp">
-                                <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i>
+                        <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="${product.id}" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
                                 <span>Order on WhatsApp</span>
                             </button>
                         </div>
@@ -2032,132 +1718,12 @@
             }, 300);
         }
 
-        // Render Cart Drawer
-        function renderCart() {
-            cart = window.StudioStore ? window.StudioStore.getCart() : cart;
-            const container = document.getElementById('cart-items-container');
-            const badge = document.getElementById('cart-badge');
-            const drawerCount = document.getElementById('cart-drawer-count');
-            const subtotalEl = document.getElementById('cart-subtotal');
-
-            container.innerHTML = '';
-            let totalCount = 0;
-            let subtotalLKR = 0;
-            let subtotalUSD = 0;
-
-            if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-16 space-y-4">
-                        <div class="w-16 h-16 mx-auto rounded-full bg-[#EAE5DC] flex items-center justify-center text-[#736B63] text-xl">
-                            <i class="fa-solid fa-bag-shopping"></i>
-                        </div>
-                        <p class="serif-heading text-lg text-[#1A1A1A]">Your shopping bag is empty</p>
-                        <p class="text-xs text-[#736B63]">Explore our versatile collection and add your favorite pieces.</p>
-                    </div>
-                `;
-            } else {
-                cart.forEach((item, index) => {
-                    totalCount += item.quantity;
-                    subtotalLKR += item.priceLKR * item.quantity;
-                    subtotalUSD += item.priceUSD * item.quantity;
-
-                    const itemEl = document.createElement('div');
-                    itemEl.className = 'flex items-center space-x-4 bg-[#F4F1EA] p-4 rounded-2xl border border-[#EAE5DC]';
-                    itemEl.innerHTML = `
-                        <img src="${item.image}" alt="${item.title}" class="w-16 h-20 object-cover rounded-xl bg-[#EAE5DC]">
-                        <div class="flex-1">
-                            <h4 class="serif-heading text-sm font-medium text-[#1A1A1A]">${item.title}</h4>
-                            <p class="text-[11px] text-[#736B63] mt-0.5">Size: <span class="font-semibold text-[#1A1A1A]">${item.size}</span> | Fabric: <span class="font-semibold text-[#1A1A1A]">${item.fabric}</span></p>
-                            <div class="flex items-center justify-between mt-3">
-                                <span class="text-xs font-bold text-[#1A1A1A]">${formatPrice(item.priceLKR, item.priceUSD)}</span>
-                                <div class="flex items-center space-x-2 bg-white px-2 py-1 rounded-lg border border-[#D5CCBE]">
-                                    <button class="decrease-qty text-xs text-[#736B63] hover:text-[#1A1A1A] px-1" data-index="${index}">-</button>
-                                    <span class="text-xs font-semibold text-[#1A1A1A]">${item.quantity}</span>
-                                    <button class="increase-qty text-xs text-[#736B63] hover:text-[#1A1A1A] px-1" data-index="${index}">+</button>
-                                </div>
-                            </div>
-                        </div>
-                        <button class="remove-item text-[#736B63] hover:text-red-600 text-sm p-2" data-index="${index}">
-                            <i class="fa-solid fa-trash-can"></i>
-                        </button>
-                    `;
-                    container.appendChild(itemEl);
-                });
-
-                // Bind quantity and remove events
-                container.querySelectorAll('.decrease-qty').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const idx = parseInt(e.target.getAttribute('data-index'));
-                        if (window.StudioStore) {
-                            window.StudioStore.updateCartItemQuantity(idx, cart[idx].quantity - 1);
-                        } else {
-                            if (cart[idx].quantity > 1) {
-                                cart[idx].quantity--;
-                            } else {
-                                cart.splice(idx, 1);
-                            }
-                        }
-                        renderCart();
-                    });
-                });
-
-                container.querySelectorAll('.increase-qty').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const idx = parseInt(e.target.getAttribute('data-index'));
-                        if (window.StudioStore) {
-                            window.StudioStore.updateCartItemQuantity(idx, cart[idx].quantity + 1);
-                        } else {
-                            cart[idx].quantity++;
-                        }
-                        renderCart();
-                    });
-                });
-
-                container.querySelectorAll('.remove-item').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const idx = parseInt(e.currentTarget.getAttribute('data-index'));
-                        if (window.StudioStore) {
-                            window.StudioStore.removeCartItem(idx);
-                        } else {
-                            cart.splice(idx, 1);
-                        }
-                        renderCart();
-                        showToast('Item removed from bag', 'info');
-                    });
-                });
-            }
-
-            badge.textContent = totalCount;
-            drawerCount.textContent = totalCount;
-            subtotalEl.textContent = formatPrice(subtotalLKR, subtotalUSD);
-
-            const heroBadge = document.getElementById('hero-cart-badge');
-            if (heroBadge) heroBadge.textContent = totalCount;
-        }
+        // Shopping bag disabled (Direct WhatsApp Concierge ordering)
+        function renderCart() {}
+        function openCartDrawer() {}
+        function closeCartDrawer() {}
         window.renderCart = renderCart;
-
-        // Open Cart Drawer
-        function openCartDrawer() {
-            const drawer = document.getElementById('cart-drawer');
-            const panel = document.getElementById('cart-drawer-panel');
-            drawer.classList.remove('hidden');
-            setTimeout(() => {
-                drawer.classList.remove('opacity-0');
-                panel.classList.remove('translate-x-full');
-            }, 10);
-        }
         window.openCartDrawer = openCartDrawer;
-
-        // Close Cart Drawer
-        function closeCartDrawer() {
-            const drawer = document.getElementById('cart-drawer');
-            const panel = document.getElementById('cart-drawer-panel');
-            drawer.classList.add('opacity-0');
-            panel.classList.add('translate-x-full');
-            setTimeout(() => {
-                drawer.classList.add('hidden');
-            }, 300);
-        }
         window.closeCartDrawer = closeCartDrawer;
 
         // Pinterest-Inspired Hero Engine Data & Logic (Harmonized with 001studio)
@@ -2386,9 +1952,8 @@
 
         // Event Listeners Initialization
         window.addEventListener('DOMContentLoaded', () => {
-            // Render initial catalog, cart & Pinterest hero
+            // Render initial catalog & Pinterest hero
             renderProducts('All');
-            renderCart();
             renderHero();
             initHeroParallax();
             startHeroAutoCycle();
@@ -2398,8 +1963,7 @@
             attachItemTilt(document.getElementById('hero-mini-thumb-btn'), 6);
             attachItemTilt(document.getElementById('hero-garment-wrapper'), 7);
 
-            // Initialize Checkout & Admin engines
-            if (window.StudioCheckout) window.StudioCheckout.init();
+            // Initialize Admin engine
             if (window.StudioAdmin) window.StudioAdmin.init();
 
             // Owner-Only Admin Portal Visibility Management
@@ -2495,7 +2059,6 @@
                 if (heroCurrencySelector) heroCurrencySelector.value = val;
 
                 renderProducts(currentFilter);
-                renderCart();
                 renderHero();
 
                 if (selectedProductForModal) {
@@ -2546,7 +2109,6 @@
                 }
             });
 
-            document.getElementById('hero-cart-btn')?.addEventListener('click', openCartDrawer);
             document.getElementById('hero-whatsapp-btn')?.addEventListener('click', () => {
                 window.StudioStore?.openGeneralWhatsAppChat();
             });
@@ -2649,47 +2211,6 @@
                 window.StudioAdmin?.open();
             });
 
-            // Cart Drawer Triggers
-            document.getElementById('cart-trigger').addEventListener('click', openCartDrawer);
-            document.getElementById('cart-close').addEventListener('click', closeCartDrawer);
-            document.getElementById('cart-drawer').addEventListener('click', (e) => {
-                if (e.target.id === 'cart-drawer') closeCartDrawer();
-            });
-
-            // Checkout: Send Entire Bag to WhatsApp
-            document.getElementById('checkout-btn')?.addEventListener('click', () => {
-                const currentBag = window.StudioStore ? window.StudioStore.getCart() : cart;
-                if (!currentBag || currentBag.length === 0) {
-                    showToast('Your shopping bag is empty!', 'error');
-                    return;
-                }
-                const settings = window.StudioStore.getSettings();
-                const rawPhone = settings.whatsappNumber || window.STUDIO_CONFIG?.whatsappNumber || "94770000000";
-                const phone = rawPhone.replace(/[^0-9]/g, '');
-
-                let totalLKR = 0;
-                let totalUSD = 0;
-                const itemsList = currentBag.map((item, idx) => {
-                    totalLKR += (item.priceLKR * item.quantity);
-                    totalUSD += (item.priceUSD * item.quantity);
-                    return `${idx + 1}. *${item.title}* (${item.size}) - Qty: ${item.quantity} [Rs. ${(item.priceLKR * item.quantity).toLocaleString()}]`;
-                }).join('\n');
-
-                const totalFormatted = currentCurrency === 'LKR' ? `Rs. ${totalLKR.toLocaleString()}` : `$${totalUSD.toFixed(2)}`;
-
-                const message = 
-`Hello 001studio! ✨
-I would like to purchase the following pieces from my shopping bag:
-
-${itemsList}
-
-💰 *Estimated Bag Total*: ${totalFormatted}
-
-Could you please confirm garment availability and guide me through payment & courier dispatch? Thank you!`;
-
-                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
-                closeCartDrawer();
-            });
 
             // Newsletter Form Submission
             document.getElementById('newsletter-form').addEventListener('submit', (e) => {
@@ -2717,19 +2238,19 @@ Could you please confirm garment availability and guide me through payment & cou
                             card.innerHTML = `
                                 <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
                                     <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                                    <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-[10px] font-semibold uppercase px-3 py-1 rounded-full tracking-wider shadow-sm">${product.fabric}</span>
+                                    <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">${product.fabric}</span>
                                 </div>
                                 <div class="p-6 flex flex-col justify-between flex-1">
                                     <div>
-                                        <div class="flex justify-between items-start mb-2">
-                                            <span class="text-[11px] text-[#736B63] uppercase tracking-wider">001studio Sri Lanka</span>
-                                            <span class="serif-heading text-lg font-bold text-[#1A1A1A]">${formatPrice(product.priceLKR, product.priceUSD)}</span>
+                                        <div class="flex justify-between items-baseline mb-2">
+                                            <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                            <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">${formatPrice(product.priceLKR, product.priceUSD)}</span>
                                         </div>
-                                        <h3 class="serif-heading text-xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#C5A880] transition-colors" data-id="${product.id}">${product.title}</h3>
+                                        <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="${product.id}">${product.title}</h3>
                                     </div>
-                                    <div class="pt-4 mt-4 border-t border-[#EAE5DC] flex items-center justify-between">
-                                        <span class="text-[11px] text-[#736B63]">Sizes: XS - 3XL</span>
-                                        <button class="text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#C5A880] transition-colors product-click flex items-center space-x-1" data-id="${product.id}">
+                                    <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                                        <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                                        <button class="text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#9E8058] transition-colors product-click flex items-center space-x-1" data-id="${product.id}">
                                             <span>View Details</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                         </button>
                                     </div>
