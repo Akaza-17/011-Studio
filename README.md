@@ -1,104 +1,140 @@
-# 001studio | Affordable Luxury Fashion Sri Lanka
+# 001studio | Product Showcase & WhatsApp Commerce
 
-A luxury minimalist e-commerce storefront for Sri Lankan fashion, featuring **Cash on Delivery (COD)**, **Direct Bank Deposit (Slip Upload)**, an automated **Order Fulfillment & Admin Dashboard**, and Sri Lankan district-based courier fee calculation.
-
----
-
-## Key Features
-
-1. **Luxury Fashion Catalog**: Responsive showcase with fabric filters (Linen, Cotton, Poly), size picker (XS to 3XL), multi-currency toggle (LKR & USD), and modal quick view.
-2. **Persistent Shopping Bag**: Retains chosen items across page reloads via `localStorage`.
-3. **Sri Lanka Express Checkout**:
-   - **District Selector**: All 25 Sri Lankan districts with automated courier delivery tiers (Western Province Rs. 350, Local Rs. 350, Outstation Rs. 450, Free over Rs. 15,000).
-   - **Cash on Delivery (COD)**: Doorstep cash settlement with courier.
-   - **Direct Bank Transfer**: Displays atelier bank account details, allows file upload of payment receipt/slip with instant image preview, or manual reference number entry.
-4. **Order Confirmation & WhatsApp Concierge**:
-   - Unique Sri Lanka order number (e.g. `#001-LK-84920`).
-   - 1-click **WhatsApp Confirmation** link pre-filled with order details.
-   - Instant printable receipt / packing invoice.
-5. **Store Admin Dashboard (Zero-Code Store Management)**:
-   - Accessible via the **Admin** link in the footer or the lock button in the hero section (Default passkey: `001admin`).
-   - **Full Visual Garment CRUD**:
-     - **Add New Garment**: Add new pieces with Title, Fabric category, LKR & auto-calculated USD pricing, product description, and size stock matrix (XS–3XL).
-     - **Dual Image Upload**: Upload photos directly from your phone/computer or paste a web URL with live preview.
-     - **Edit Garment**: Update any garment's pricing, photos, or story anytime via the modal dialog.
-     - **Delete Garment**: 1-click garment removal with confirmation dialog.
-     - **Inline Stock & Price Editor**: Tweak stock quantities and prices directly in the inventory table.
-   - **Data Safeguards**:
-     - **1-Click Backup Export**: Download a full JSON backup file of all garments, orders, and store settings.
-     - **1-Click Backup Restore**: Upload a backup JSON file to restore the entire store in seconds.
-     - **Reset Demo**: Restore initial factory demo garments with a single click.
-   - **Order Fulfillment & Courier Dispatch**:
-     - **Orders Tab**: View orders, review high-res bank slips, approve payments, and assign courier tracking numbers.
-     - **Export Courier CSV**: Download a courier manifest CSV (compatible with Domex, Prompt, Pronto, Certis) with customer names, delivery addresses, phone numbers, and COD amounts.
-   - **Settings Tab**: Update bank account information, WhatsApp concierge number, and courier rates directly from the browser UI without touching code.
-6. **Dual-Mode Data Layer**:
-   - **Mode 1 (Instant Local)**: Operates out of the box using browser storage with zero external dependencies.
-   - **Mode 2 (Cloud Production)**: Connects to a free **Supabase** PostgreSQL cloud database using `supabase_schema.sql`.
+A luxury product showcase website tailored for Sri Lankan fashion, designed to showcase garments to customers and direct them straight to a **WhatsApp chat** to inquire and make purchases. Includes a built-in, non-technical **Visual Admin Portal** backed by a **free Supabase cloud database** and pre-configured for **1-click Netlify deployment**.
 
 ---
 
-## Project Structure
+## 🚀 Why Netlify (and Why Not Shopify)
 
-```text
-├── index.html              # Main storefront, modals, and responsive UI
-├── vercel.json             # Vercel deployment configuration & security headers
-├── supabase_schema.sql     # PostgreSQL schema with Row-Level Security (RLS)
-├── js/
-│   ├── config.js           # Districts, shipping tiers, default bank details, Supabase keys
-│   ├── store.js            # State store (Products, Bag, Orders, Inventory, Settings)
-│   ├── checkout.js         # District calculator, slip uploader, order placement
-│   └── admin.js            # Password-protected admin dashboard & slip reviewer
-└── README.md               # Documentation & deployment guide
-```
+| Feature | **Netlify (Recommended & Configured)** | **Shopify** |
+| :--- | :--- | :--- |
+| **Hosting Cost** | **$0 / month** (100% Free Forever tier) | **$39+ / month** minimum subscription |
+| **Direct WhatsApp Purchase** | **Native 1-click WhatsApp checkout** pre-filled with garment, price & size | Forces traditional cart & credit card gateway |
+| **Code Compatibility** | Deploys this custom HTML/JS/CSS site immediately | Requires rewriting entire site into Shopify Liquid templates |
+| **Deployment Time** | **30 seconds** (Drag & Drop or Git connect) | Multi-day store setup & theme configuration |
+| **Catalog Management** | Visual Admin portal on your site + free Supabase cloud sync | Shopify Admin dashboard |
+| **Custom Domain & SSL** | Free automatic SSL (`yourbrand.netlify.app` or custom domain) | Paid domain configuration |
 
----
-
-##  How to Run Locally
-
-You can run this project locally in any of the following ways:
-
-### Option 1: Direct File Open
-Double-click [index.html](file:///c:/wamp64/www/001/001/index.html) in your browser.
-
-### Option 2: Local HTTP Server (Node.js)
-```bash
-npx http-server -p 8080
-```
-Then visit `http://localhost:8080`.
-
-### Option 3: Local WAMP Server
-Since the files are located in `c:\wamp64\www\001\001`, start WAMP and visit:
-```text
-http://localhost/001/001/
-```
+> **Summary:** Netlify is the clear winner for this showcase. It is 100% free, fast, global, and doesn't charge you $40/month just to show products and redirect inquiries to WhatsApp!
 
 ---
 
-## Deploy to Vercel ($0 Hosting Cost)
+## ⚡ How to Deploy on Netlify in 1 Minute
 
-1. Commit and push your changes to GitHub:
+### Method A: Drag & Drop (Zero Code, 30 Seconds)
+1. Go to **[app.netlify.com/drop](https://app.netlify.com/drop)** and log in with your email or GitHub.
+2. Open your computer file explorer to `c:\wamp64\www\001\001`.
+3. Drag the entire project folder directly into the Netlify drop box.
+4. Your website is **instantly live** with a free SSL link (e.g. `https://001studio-showcase.netlify.app`)!
+
+### Method B: Connect GitHub Repository (Automatic Updates on Git Push)
+1. Commit and push your code to GitHub:
    ```bash
    git add .
-   git commit -m "feat: complete e-commerce checkout and admin portal"
+   git commit -m "feat: product showcase with whatsapp ordering and supabase cloud sync"
    git push origin main
    ```
-2. Go to [vercel.com](https://vercel.com) and log in with your GitHub account.
-3. Click **Add New Project** and select `Akaza-17/001`.
-4. Leave all build settings as default and click **Deploy**.
-5. Your storefront will be live on a fast, global CDN with free SSL (e.g. `001-two.vercel.app`), and will auto-deploy on every future git push!
+2. Log into **[netlify.com](https://www.netlify.com)** and click **Add New Site -> Import an existing project**.
+3. Select **GitHub** and pick the repository `Akaza-17/001`.
+4. The pre-configured [netlify.toml](file:///c:/wamp64/www/001/001/netlify.toml) will automatically configure all build and header settings.
+5. Click **Deploy 001studio**. Any future git push will automatically update your live site!
 
 ---
 
-## Connect Free Cloud Database (Supabase)
+## 🛍️ How Customers Purchase via WhatsApp
 
-1. Create a free account at [supabase.com](https://supabase.com) and create a project.
-2. In the Supabase Dashboard, go to **SQL Editor** and paste the contents of [supabase_schema.sql](file:///c:/wamp64/www/001/001/supabase_schema.sql). Click **Run**.
-3. In **Settings -> API**, copy your **Project URL** and **anon public key**.
-4. Paste them into `js/config.js`:
-   ```javascript
-   supabase: {
-       url: "https://your-project.supabase.co",
-       anonKey: "your-anon-public-key"
-   }
-   ```
+1. **On Product Cards**: Every garment in the catalog has a direct **"Order on WhatsApp"** button.
+2. **On Quick View Modal**: Customers can inspect photos, read the fabric story, select their size (`XS` to `3XL`), and tap **"Inquire / Order on WhatsApp"**.
+3. **On Hero Capsule**: The featured silhouette banner has an instant **"Order on WhatsApp"** button.
+4. **Floating Concierge**: A floating WhatsApp button in the bottom-right corner allows visitors to chat with you anytime from anywhere on the page.
+
+### Sample Pre-filled WhatsApp Message
+When a customer clicks the WhatsApp button, their WhatsApp app automatically opens with this message ready to send:
+
+```text
+Hello 001studio! ✨
+I would like to inquire / purchase this garment:
+
+👗 *Garment*: Colombo Minimalist Linen Shift Dress
+🏷️ *Price*: Rs. 7,450
+📏 *Size*: M
+🧵 *Fabric*: Linen
+🔗 *Website*: https://your-site.netlify.app
+
+Could you please confirm availability and guide me through the next steps? Thank you!
+```
+
+---
+
+## 🛠️ Non-Technical Store Management (Garment CRUD)
+
+Anyone can add, edit, or delete garments directly through the website without touching any code:
+
+1. Click the **Admin** button in the top navigation bar or the footer.
+2. Enter the passkey: `001admin` (or your custom passkey).
+3. The **Garments & Showcase** tab opens automatically:
+   - **Add New Garment**: Click **"+ Add New Garment"**.
+     - Title, Fabric category (Linen, Cotton, Poly, Silk, etc.)
+     - Price in LKR (USD is calculated automatically)
+     - Upload a photo directly from your phone/PC **OR** paste an image URL with live preview
+     - Description and fabric hand-feel
+     - Click **Save Garment**
+   - **Edit Garment**: Click **"Edit"** on any garment row to adjust pricing, photos, or descriptions.
+   - **Quick Price & Stock Update**: Directly type new prices or stock quantities into the table cells and click **"Save"**.
+   - **Delete Garment**: Click **"Delete"** with a confirmation prompt.
+   - **Search Filter**: Type any keyword into the admin search bar to find garments instantly.
+   - **1-Click Backup Export**: Download a full JSON backup file of your product catalog anytime.
+
+---
+
+## ☁️ Free Cloud Database Setup (Supabase Real-Time Sync)
+
+By default, the website saves changes locally. Connecting a **free Supabase database** ensures that when you add or edit garments on your phone or PC, **every customer visiting your website worldwide sees the changes in real time**:
+
+1. Create a free account at **[supabase.com](https://supabase.com)** and create a new project (e.g. `001studio`).
+2. In the Supabase sidebar, click **SQL Editor**.
+3. Copy the entire contents of [supabase_schema.sql](file:///c:/wamp64/www/001/001/supabase_schema.sql) and paste them into the SQL Editor. Click **Run**.
+4. In your Supabase Dashboard, go to **Project Settings -> API**:
+   - Copy **Project URL** (e.g. `https://xyzcompany.supabase.co`)
+   - Copy **anon / public key** (`eyJhbGci...`)
+5. Open your website -> Click **Admin** (`001admin`) -> Click **"WhatsApp & Cloud Sync"** tab:
+   - Paste your **WhatsApp phone number** (e.g. `94771234567`)
+   - Paste your **Supabase URL** and **Anon Key**
+   - Click **"Test Connection"** to verify
+   - Click **"Save Configuration"**
+6. That's it! The status badge will switch to:  
+   `🟢 Supabase Cloud Active (Real-time Multi-device Sync)`
+
+---
+
+## 📁 Project Structure
+
+```text
+├── index.html              # Main storefront, WhatsApp ordering, and Admin modal
+├── netlify.toml            # Netlify deployment configuration & security headers
+├── vercel.json             # Vercel deployment configuration (alternative)
+├── supabase_schema.sql     # PostgreSQL schema with Row-Level Security for products
+├── js/
+│   ├── config.js           # Brand info, default WhatsApp number, and fallback config
+│   ├── store.js            # State store, Supabase cloud sync, and WhatsApp URL builders
+│   ├── admin.js            # In-page passkey login, visual CRUD, and cloud settings
+│   └── checkout.js         # Optional bag checkout logic
+├── images/                 # Local garment photography
+└── README.md               # Complete documentation & deployment guide
+```
+
+---
+
+## 💻 Local Development
+
+Run the site locally using any web server:
+```bash
+# Option 1: Direct file open
+Double click index.html
+
+# Option 2: Local Node HTTP server
+npx http-server -p 8080
+
+# Option 3: Local WAMP Server
+http://localhost/001/001/
+```

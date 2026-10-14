@@ -1,0 +1,19 @@
+# Netlify Configuration for 001studio Showcase
+[build]
+  publish = "."
+
+# Production Headers & Security Policies
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Access-Control-Allow-Origin = "*"
+
+# Redirect all routing gracefully to index.html if needed
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -359,8 +359,8 @@
                 <a href="#contact" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Contact</a>
             </nav>
 
-            <!-- Right Actions: Currency, Search, Cart -->
-            <div class="flex items-center space-x-5 sm:space-x-6">
+            <!-- Right Actions: Currency, Search, WhatsApp, Admin, Cart -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
                 <!-- Currency Selector -->
                 <div class="relative hidden sm:block">
                     <select id="currency-selector" class="bg-transparent text-xs font-semibold tracking-wider text-[#1A1A1A] border border-[#D5CCBE] rounded-full py-1.5 px-3 focus:outline-none focus:border-[#1A1A1A] cursor-pointer" aria-label="Select Currency">
@@ -369,13 +369,24 @@
                     </select>
                 </div>
 
+                <!-- Direct WhatsApp Concierge Button -->
+                <button id="nav-whatsapp-btn" class="w-9 h-9 rounded-full bg-[#EAE5DC]/60 hover:bg-[#25D366] text-[#25D366] hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm" title="Chat with 001studio on WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                </button>
+
                 <!-- Search Trigger -->
-                <button id="search-trigger" class="text-lg text-[#1A1A1A] hover:text-[#C5A880] transition-colors" title="Search catalog">
+                <button id="search-trigger" class="text-base text-[#1A1A1A] hover:text-[#C5A880] transition-colors p-1" title="Search catalog">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
 
-                <!-- Cart Drawer Trigger -->
-                <button id="cart-trigger" class="relative text-lg text-[#1A1A1A] hover:text-[#C5A880] transition-colors p-1" title="Shopping Bag">
+                <!-- Admin Access Button -->
+                <button id="nav-admin-btn" class="text-xs bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white border border-[#D5CCBE] px-3 py-1.5 rounded-full transition-all flex items-center space-x-1.5 font-bold cursor-pointer" title="Store Manager Portal">
+                    <i class="fa-solid fa-lock text-[10px]"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+
+                <!-- Cart Drawer Trigger (Optional) -->
+                <button id="cart-trigger" class="relative text-base text-[#1A1A1A] hover:text-[#C5A880] transition-colors p-1" title="Shopping Bag">
                     <i class="fa-solid fa-bag-shopping"></i>
                     <span id="cart-badge" class="absolute -top-1 -right-1 bg-[#1A1A1A] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
                 </button>
@@ -389,6 +400,14 @@
                 <a href="#story" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Our Story</a>
                 <a href="#fabrics" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Fabrics</a>
                 <a href="#contact" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Contact</a>
+                <button id="mobile-whatsapp-btn" class="mobile-link text-left text-emerald-700 hover:text-emerald-900 font-bold flex items-center space-x-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>Chat on WhatsApp</span>
+                </button>
+                <button id="mobile-admin-btn" class="mobile-link text-left text-[#736B63] hover:text-[#1A1A1A] font-semibold flex items-center space-x-2">
+                    <i class="fa-solid fa-lock text-sm"></i>
+                    <span>Store Admin Portal</span>
+                </button>
                 <div class="pt-4 border-t border-[#EAE5DC] flex items-center justify-between">
                     <span class="text-xs text-[#736B63]">Select Currency</span>
                     <select id="mobile-currency-selector" class="bg-transparent text-xs font-semibold text-[#1A1A1A] border border-[#D5CCBE] rounded-full py-1 px-3" aria-label="Select Currency Mobile">
@@ -441,6 +460,11 @@
                         <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     </button>
 
+                    <!-- Hero WhatsApp Concierge Button -->
+                    <button id="hero-whatsapp-btn" class="w-10 h-10 rounded-full bg-[#EAE5DC]/60 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#D5CCBE] flex items-center justify-center transition-all active:scale-95 shadow-sm cursor-pointer" title="Chat on WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                    </button>
+
                     <!-- Cart Trigger Button -->
                     <button id="hero-cart-btn" class="w-10 h-10 rounded-full bg-[#F4F1EA] hover:bg-white border border-[#D5CCBE] flex items-center justify-center text-[#1A1A1A] transition-all active:scale-95 relative shadow-sm cursor-pointer" title="Shopping Bag">
                         <i class="fa-solid fa-bag-shopping text-xs"></i>
@@ -490,9 +514,10 @@
 
                     <!-- Pill CTA -->
                     <div class="pt-2">
-                        <button id="hero-cta-btn" class="btn-shimmer group inline-flex items-center space-x-3 bg-[#1A1A1A] text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-full hover:bg-[#C5A880] hover:text-[#1A1A1A] transition-all shadow-xl active:scale-95 cursor-pointer">
-                            <span id="hero-cta-text">Get the look</span>
-                            <i class="fa-solid fa-chevron-right text-xs transition-transform group-hover:translate-x-1.5"></i>
+                        <button id="hero-cta-btn" class="btn-shimmer group inline-flex items-center space-x-3 bg-[#1A1A1A] hover:bg-[#25D366] text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-full transition-all shadow-xl active:scale-95 cursor-pointer">
+                            <i class="fa-brands fa-whatsapp text-lg text-[#25D366] group-hover:text-white transition-colors"></i>
+                            <span id="hero-cta-text">Order on WhatsApp</span>
+                            <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1.5"></i>
                         </button>
                     </div>
 
@@ -825,12 +850,16 @@
                     </div>
                 </div>
 
-                <!-- Add to Bag Action -->
-                <div class="pt-8 mt-6 border-t border-[#EAE5DC]">
-                    <button id="modal-add-to-bag" class="w-full bg-[#1A1A1A] text-white text-xs font-semibold tracking-widest uppercase py-4 rounded-full hover:bg-[#C5A880] transition-colors shadow-sm flex items-center justify-center space-x-2">
-                        <i class="fa-solid fa-bag-shopping"></i>
-                        <span>Add to Shopping Bag</span>
+                <!-- Direct WhatsApp Order Action -->
+                <div class="pt-6 mt-6 border-t border-[#EAE5DC] space-y-3">
+                    <button id="modal-whatsapp-order" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white text-xs font-bold tracking-widest uppercase py-4 rounded-full transition-all shadow-lg flex items-center justify-center space-x-2.5 cursor-pointer group">
+                        <i class="fa-brands fa-whatsapp text-xl text-[#25D366] group-hover:text-white transition-colors"></i>
+                        <span class="group-hover:text-white">Inquire / Order on WhatsApp</span>
                     </button>
+                    <p class="text-[11px] text-[#736B63] text-center flex items-center justify-center space-x-1.5">
+                        <i class="fa-solid fa-bolt text-[#C5A880]"></i>
+                        <span>Direct WhatsApp Concierge &bull; Instant Support &bull; Delivery Across Sri Lanka</span>
+                    </p>
                 </div>
             </div>
 
@@ -864,8 +893,9 @@
                     <span id="cart-subtotal" class="serif-heading text-xl font-bold text-[#1A1A1A]">Rs. 0</span>
                 </div>
                 <p class="text-[11px] text-[#736B63] italic text-center">Taxes & island-wide shipping calculated at checkout.</p>
-                <button id="checkout-btn" class="w-full bg-[#1A1A1A] text-white text-xs font-semibold tracking-widest uppercase py-4 rounded-full hover:bg-[#C5A880] transition-colors shadow-sm text-center">
-                    Proceed to Secure Checkout
+                <button id="checkout-btn" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white text-xs font-bold tracking-widest uppercase py-4 rounded-full transition-all shadow-md text-center flex items-center justify-center space-x-2 cursor-pointer group">
+                    <i class="fa-brands fa-whatsapp text-lg text-[#25D366] group-hover:text-white transition-colors"></i>
+                    <span>Order Bag on WhatsApp</span>
                 </button>
             </div>
 
@@ -1143,6 +1173,30 @@
         </div>
     </div>
 
+    <!-- Admin Passkey Login Modal -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="bg-[#F9F7F5] w-full max-w-sm rounded-3xl p-6 sm:p-8 border border-[#EAE5DC] shadow-2xl relative text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#C5A880]/15 flex items-center justify-center text-[#C5A880] mx-auto text-xl shadow-inner">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h3 class="serif-heading text-xl font-bold text-[#1A1A1A]">Store Manager Access</h3>
+                <p class="text-xs text-[#736B63] mt-1">Enter passkey to manage garments & showcase settings.</p>
+            </div>
+            <div class="pt-2">
+                <input type="password" id="admin-passkey-input" placeholder="Passkey (Default: 001admin)" class="w-full text-center tracking-widest text-sm bg-white border border-[#D5CCBE] rounded-xl py-3 outline-none focus:border-[#1A1A1A] font-semibold text-[#1A1A1A]">
+            </div>
+            <div class="flex items-center space-x-2 pt-2">
+                <button type="button" id="admin-login-cancel-btn" class="flex-1 bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#736B63] py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer">
+                    Cancel
+                </button>
+                <button type="button" id="admin-login-submit-btn" class="flex-1 bg-[#1A1A1A] hover:bg-[#C5A880] text-white py-2.5 rounded-full text-xs font-bold transition-colors shadow-md cursor-pointer">
+                    Unlock Portal
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Store Administration Portal Modal -->
     <div id="admin-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 p-4">
         <div class="admin-panel bg-[#F9F7F5] w-full max-w-6xl rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 max-h-[94vh] flex flex-col border border-[#EAE5DC]">
@@ -1156,12 +1210,12 @@
 
                 <!-- Admin Navigation Tabs -->
                 <div class="hidden sm:flex items-center space-x-2 bg-[#F4F1EA] p-1 rounded-full border border-[#EAE5DC] text-xs font-semibold">
-                    <button class="admin-tab-btn px-4 py-1.5 rounded-full bg-[#1A1A1A] text-white transition-all" data-tab="orders">Orders & Fulfillment</button>
-                    <button class="admin-tab-btn px-4 py-1.5 rounded-full text-[#736B63] hover:text-[#1A1A1A] transition-all" data-tab="inventory">Inventory & Pricing</button>
-                    <button class="admin-tab-btn px-4 py-1.5 rounded-full text-[#736B63] hover:text-[#1A1A1A] transition-all" data-tab="settings">Bank & Shipping</button>
+                    <button class="admin-tab-btn px-4 py-1.5 rounded-full bg-[#1A1A1A] text-white transition-all cursor-pointer" data-tab="inventory">Garments & Showcase</button>
+                    <button class="admin-tab-btn px-4 py-1.5 rounded-full text-[#736B63] hover:text-[#1A1A1A] transition-all cursor-pointer" data-tab="settings">WhatsApp & Cloud Sync</button>
+                    <button class="admin-tab-btn px-4 py-1.5 rounded-full text-[#736B63] hover:text-[#1A1A1A] transition-all cursor-pointer" data-tab="orders">Customer Orders</button>
                 </div>
 
-                <button id="admin-close" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center">
+                <button id="admin-close" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
@@ -1171,80 +1225,41 @@
 
                 <!-- Metric Cards -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC]">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Total Orders</span>
+                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
+                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">Catalog Pieces</span>
                         <strong id="metric-total-orders" class="serif-heading text-2xl font-bold text-[#1A1A1A]">0</strong>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC]">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Pending Slips</span>
-                        <strong id="metric-pending-slips" class="serif-heading text-2xl font-bold text-amber-600">0</strong>
+                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
+                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">Data Storage</span>
+                        <strong id="metric-pending-slips" class="serif-heading text-base font-bold text-emerald-700">Checking...</strong>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC]">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Pending COD</span>
-                        <strong id="metric-pending-cod" class="serif-heading text-2xl font-bold text-blue-600">0</strong>
+                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
+                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">WhatsApp Concierge</span>
+                        <strong id="metric-pending-cod" class="serif-heading text-base font-bold text-[#1A1A1A]">94770000000</strong>
                     </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC]">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Total Sales (LKR)</span>
-                        <strong id="metric-total-sales" class="serif-heading text-2xl font-bold text-emerald-700">Rs. 0</strong>
-                    </div>
-                </div>
-
-                <!-- Tab 1: Orders Management -->
-                <div id="admin-tab-orders" class="admin-tab-view space-y-4">
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Customer Orders</h3>
-                        
-                        <!-- Order Filters & CSV Export -->
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <button class="order-filter-btn px-3 py-1 rounded-full bg-[#1A1A1A] text-white" data-filter="ALL">All Orders</button>
-                            <button class="order-filter-btn px-3 py-1 rounded-full bg-white text-[#736B63] border border-[#D5CCBE]" data-filter="BANK_TRANSFER">Bank Slips</button>
-                            <button class="order-filter-btn px-3 py-1 rounded-full bg-white text-[#736B63] border border-[#D5CCBE]" data-filter="COD">Cash on Delivery</button>
-                            <button class="order-filter-btn px-3 py-1 rounded-full bg-white text-[#736B63] border border-[#D5CCBE]" data-filter="PENDING">Pending</button>
-                            <button id="admin-export-csv-btn" class="ml-auto px-3.5 py-1 rounded-full bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition-colors shadow-sm flex items-center space-x-1" title="Download Courier Dispatch Sheet">
-                                <i class="fa-solid fa-file-csv text-xs"></i>
-                                <span>Export Courier CSV</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Orders Table -->
-                    <div class="bg-white rounded-2xl border border-[#EAE5DC] overflow-x-auto shadow-sm">
-                        <table class="w-full text-left border-collapse min-w-[700px]">
-                            <thead>
-                                <tr class="bg-[#F4F1EA] text-[10px] uppercase tracking-wider text-[#736B63] border-b border-[#EAE5DC]">
-                                    <th class="py-3 px-4">Order #</th>
-                                    <th class="py-3 px-4">Date</th>
-                                    <th class="py-3 px-4">Customer</th>
-                                    <th class="py-3 px-4">Payment</th>
-                                    <th class="py-3 px-4">Total</th>
-                                    <th class="py-3 px-4">Status</th>
-                                    <th class="py-3 px-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-orders-tbody">
-                                <!-- Populated dynamically -->
-                            </tbody>
-                        </table>
+                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
+                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">Total Stock Units</span>
+                        <strong id="metric-total-sales" class="serif-heading text-2xl font-bold text-[#1A1A1A]">0 Units</strong>
                     </div>
                 </div>
 
-                <!-- Tab 2: Inventory & Garment Catalog Management -->
-                <div id="admin-tab-inventory" class="admin-tab-view hidden space-y-4">
+                <!-- Tab 1: Inventory & Garment Catalog Management (Default Active) -->
+                <div id="admin-tab-inventory" class="admin-tab-view space-y-4">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                         <div>
-                            <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Garment Catalog & Stock Control</h3>
-                            <p class="text-xs text-[#736B63]">Add, edit, or delete garments, update real-time pricing, and manage inventory.</p>
+                            <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Garment Showcase Catalog & Pricing</h3>
+                            <p class="text-xs text-[#736B63]">Add, edit, or delete garments, upload photos, and update prices in real time.</p>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button id="admin-add-product-btn" class="bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center space-x-1.5 cursor-pointer">
                                 <i class="fa-solid fa-plus text-xs"></i>
                                 <span>Add New Garment</span>
                             </button>
-                            <button id="admin-export-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Backup Store Catalog & Orders">
+                            <button id="admin-export-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Download Backup JSON">
                                 <i class="fa-solid fa-download text-xs text-[#C5A880]"></i>
-                                <span>Export Backup</span>
+                                <span>Export JSON</span>
                             </button>
-                            <button id="admin-import-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Restore Store from Backup">
+                            <button id="admin-import-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Restore Catalog from JSON">
                                 <i class="fa-solid fa-upload text-xs text-[#736B63]"></i>
                                 <span>Restore</span>
                             </button>
@@ -1253,6 +1268,12 @@
                                 Reset Demo
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Fast Search Filter Bar -->
+                    <div class="flex items-center space-x-3 bg-white p-2.5 rounded-2xl border border-[#EAE5DC] shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass text-[#736B63] ml-2 text-xs"></i>
+                        <input type="text" id="admin-inventory-search" placeholder="Type here to quickly find any garment by title or fabric category..." class="w-full text-xs bg-transparent outline-none text-[#1A1A1A] placeholder-[#736B63]">
                     </div>
 
                     <div class="bg-white rounded-2xl border border-[#EAE5DC] overflow-x-auto shadow-sm">
@@ -1272,66 +1293,121 @@
                     </div>
                 </div>
 
-                <!-- Tab 3: Store Settings (Bank & Shipping) -->
+                <!-- Tab 2: WhatsApp & Cloud Sync Settings -->
                 <div id="admin-tab-settings" class="admin-tab-view hidden space-y-6">
-                    <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Store Payment & Logistics Settings</h3>
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">WhatsApp Destination & Free Cloud Sync</h3>
+                            <p class="text-xs text-[#736B63]">Configure where customers' WhatsApp orders arrive, and connect free Supabase cloud for real-time multi-device sync.</p>
+                        </div>
+                        <div id="admin-cloud-sync-badge">
+                            <!-- Cloud status pill rendered by JS -->
+                        </div>
+                    </div>
 
                     <form id="admin-settings-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         
-                        <!-- Bank Account Settings -->
-                        <div class="bg-white p-5 rounded-2xl border border-[#EAE5DC] space-y-4">
-                            <h4 class="font-bold text-xs uppercase tracking-wider text-[#1A1A1A] flex items-center space-x-2">
-                                <i class="fa-solid fa-building-columns text-[#C5A880]"></i>
-                                <span>Bank Account (Displayed on Checkout)</span>
-                            </h4>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">Bank Name</label>
-                                <input type="text" id="setting-bank-name" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
+                        <!-- WhatsApp Settings -->
+                        <div class="bg-white p-6 rounded-2xl border border-[#EAE5DC] space-y-4 shadow-sm flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-xs uppercase tracking-wider text-[#1A1A1A] flex items-center space-x-2">
+                                    <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
+                                    <span>WhatsApp Inquiries Destination</span>
+                                </h4>
+                                <p class="text-xs text-[#736B63] leading-relaxed">
+                                    When customers click <strong>"Order on WhatsApp"</strong> on any product, their WhatsApp application opens a chat with this phone number with a pre-filled message.
+                                </p>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-[#1A1A1A] uppercase mb-1">WhatsApp Phone Number</label>
+                                    <input type="text" id="setting-whatsapp" placeholder="e.g. 94771234567" class="w-full bg-[#F9F7F5] text-xs px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-mono">
+                                    <span class="text-[10px] text-[#736B63] block mt-1">Format: Country code without '+' (Sri Lanka: 9477XXXXXXX)</span>
+                                </div>
+                                <div class="bg-[#F4F1EA] p-3 rounded-xl border border-[#EAE5DC] flex items-center justify-between">
+                                    <span class="text-[11px] text-[#736B63]">Direct Link Preview:</span>
+                                    <a id="admin-whatsapp-preview" href="https://wa.me/94770000000" target="_blank" class="text-xs font-bold text-emerald-700 hover:underline flex items-center space-x-1">
+                                        <span>wa.me/94770000000</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                    </a>
+                                </div>
                             </div>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">Account Name</label>
-                                <input type="text" id="setting-account-name" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">Account Number</label>
-                                <input type="text" id="setting-account-number" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">Branch</label>
-                                <input type="text" id="setting-branch" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                            </div>
-                        </div>
-
-                        <!-- Shipping Rates Settings -->
-                        <div class="bg-white p-5 rounded-2xl border border-[#EAE5DC] space-y-4">
-                            <h4 class="font-bold text-xs uppercase tracking-wider text-[#1A1A1A] flex items-center space-x-2">
-                                <i class="fa-solid fa-truck text-[#C5A880]"></i>
-                                <span>Courier Delivery Rates & Contact</span>
-                            </h4>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">WhatsApp Concierge Phone (e.g. 94770000000)</label>
-                                <input type="text" id="setting-whatsapp" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">Western Province Shipping Fee (Rs.)</label>
-                                <input type="number" id="setting-ship-western" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">Outstation Shipping Fee (Rs.)</label>
-                                <input type="number" id="setting-ship-outstation" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-[#736B63] uppercase mb-1">Free Shipping Threshold (Rs.)</label>
-                                <input type="number" id="setting-ship-free" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                            </div>
-                            <div class="pt-2">
-                                <button type="submit" class="w-full bg-[#1A1A1A] hover:bg-[#C5A880] text-white py-3 rounded-full text-xs font-semibold tracking-wider uppercase transition-colors">
-                                    Save Store Settings
+                            <div class="pt-4 border-t border-[#EAE5DC]">
+                                <button type="submit" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white py-3 rounded-full text-xs font-bold tracking-wider uppercase transition-colors shadow-md cursor-pointer">
+                                    Save Configuration
                                 </button>
                             </div>
                         </div>
 
+                        <!-- Supabase Cloud Sync Settings -->
+                        <div class="bg-white p-6 rounded-2xl border border-[#EAE5DC] space-y-4 shadow-sm flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-xs uppercase tracking-wider text-[#1A1A1A] flex items-center space-x-2">
+                                    <i class="fa-solid fa-cloud text-[#C5A880]"></i>
+                                    <span>Supabase Cloud Database (Free)</span>
+                                </h4>
+                                <p class="text-xs text-[#736B63] leading-relaxed">
+                                    Connect your free <strong>Supabase</strong> project so whenever you add, edit, or delete garments, the changes show live for <strong>every customer visiting your website worldwide</strong>!
+                                </p>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-[#1A1A1A] uppercase mb-1">Supabase Project URL</label>
+                                    <input type="text" id="setting-supabase-url" placeholder="https://yourproject.supabase.co" class="w-full bg-[#F9F7F5] text-xs px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-[#1A1A1A] uppercase mb-1">Supabase Anon Public Key</label>
+                                    <input type="text" id="setting-supabase-key" placeholder="eyJhbGciOi..." class="w-full bg-[#F9F7F5] text-xs px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-mono">
+                                </div>
+                                <div class="flex items-center gap-2 pt-1">
+                                    <button type="button" id="admin-test-supabase-btn" class="flex-1 bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+                                        <i class="fa-solid fa-bolt text-[#C5A880]"></i>
+                                        <span>Test Connection</span>
+                                    </button>
+                                    <button type="button" id="admin-sync-cloud-btn" class="flex-1 bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] border border-[#D5CCBE] py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center space-x-1 cursor-pointer">
+                                        <i class="fa-solid fa-arrows-rotate text-[#736B63]"></i>
+                                        <span>Sync Cloud Catalog</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-[11px] text-[#736B63] pt-2 border-t border-[#EAE5DC]">
+                                <span>Tip: Read the 2-minute guide in <code class="text-[#1A1A1A] bg-[#F4F1EA] px-1 py-0.5 rounded">README.md</code> to paste <code class="text-[#1A1A1A] bg-[#F4F1EA] px-1 py-0.5 rounded">supabase_schema.sql</code> into your free Supabase SQL editor.</span>
+                            </div>
+                        </div>
+
                     </form>
+                </div>
+
+                <!-- Tab 3: Customer Orders / Inquiries History -->
+                <div id="admin-tab-orders" class="admin-tab-view hidden space-y-4">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Customer Orders & WhatsApp Log</h3>
+                        
+                        <!-- Order Filters & CSV Export -->
+                        <div class="flex flex-wrap items-center gap-2 text-xs">
+                            <button class="order-filter-btn px-3 py-1 rounded-full bg-[#1A1A1A] text-white" data-filter="ALL">All Orders</button>
+                            <button id="admin-export-csv-btn" class="ml-auto px-3.5 py-1 rounded-full bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition-colors shadow-sm flex items-center space-x-1" title="Download Courier Dispatch Sheet">
+                                <i class="fa-solid fa-file-csv text-xs"></i>
+                                <span>Export CSV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Orders Table -->
+                    <div class="bg-white rounded-2xl border border-[#EAE5DC] overflow-x-auto shadow-sm">
+                        <table class="w-full text-left border-collapse min-w-[700px]">
+                            <thead>
+                                <tr class="bg-[#F4F1EA] text-[10px] uppercase tracking-wider text-[#736B63] border-b border-[#EAE5DC]">
+                                    <th class="py-3 px-4">Order #</th>
+                                    <th class="py-3 px-4">Date</th>
+                                    <th class="py-3 px-4">Customer</th>
+                                    <th class="py-3 px-4">Channel</th>
+                                    <th class="py-3 px-4">Amount</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
             </div>
@@ -1629,7 +1705,16 @@
         </div>
     </footer>
 
-    <!-- E-Commerce Core Modules -->
+    <!-- Floating WhatsApp Concierge Button -->
+    <a id="floating-whatsapp-btn" href="javascript:void(0)" class="fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#20ba5a] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl transition-all transform hover:scale-110 active:scale-95 group cursor-pointer" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="absolute right-16 bg-[#1A1A1A] text-white text-xs font-semibold py-1.5 px-3 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">Chat with us on WhatsApp</span>
+    </a>
+
+    <!-- Supabase Cloud Database Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Core Modules -->
     <script src="js/config.js"></script>
     <script src="js/store.js"></script>
     <script src="js/checkout.js"></script>
@@ -1828,8 +1913,9 @@
                         </div>
                         <div class="pt-4 mt-4 border-t border-[#EAE5DC] flex items-center justify-between">
                             <span class="text-[11px] text-[#736B63]">Sizes: XS - 3XL</span>
-                            <button class="text-xs font-semibold uppercase tracking-wider text-[#1A1A1A] hover:text-[#C5A880] transition-colors product-click flex items-center space-x-1" data-id="${product.id}">
-                                <span>View Details</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            <button class="whatsapp-direct-btn text-xs font-bold uppercase tracking-wider text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-1.5 cursor-pointer py-1 px-2.5 rounded-lg hover:bg-emerald-50" data-id="${product.id}" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i>
+                                <span>Order on WhatsApp</span>
                             </button>
                         </div>
                     </div>
@@ -1838,11 +1924,23 @@
                 attachItemTilt(card, 8);
             });
 
-            // Bind click events to product triggers
+            // Bind click events to product modal triggers
             document.querySelectorAll('.product-click').forEach(el => {
                 el.addEventListener('click', (e) => {
                     const id = parseInt(e.currentTarget.getAttribute('data-id'));
                     openProductModal(id);
+                });
+            });
+
+            // Bind direct WhatsApp order buttons
+            document.querySelectorAll('.whatsapp-direct-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(e.currentTarget.getAttribute('data-id'), 10);
+                    const prod = products.find(p => p.id === id);
+                    if (prod && window.StudioStore) {
+                        window.StudioStore.openWhatsAppForProduct(prod, 'M');
+                    }
                 });
             });
         }
@@ -2341,16 +2439,14 @@
                 const storeProducts = window.StudioStore ? window.StudioStore.getProducts() : products;
                 const matched = storeProducts.find(p => p.id === activePiece.id) || activePiece;
                 if (window.StudioStore) {
-                    window.StudioStore.addToCart(matched, heroSelectedSize, 1);
-                } else {
-                    cart.push({ ...matched, size: heroSelectedSize, quantity: 1 });
+                    window.StudioStore.openWhatsAppForProduct(matched, heroSelectedSize);
                 }
-                renderCart();
-                openCartDrawer();
-                showToast(`Added ${activePiece.title} (${heroSelectedSize}) to bag!`);
             });
 
             document.getElementById('hero-cart-btn')?.addEventListener('click', openCartDrawer);
+            document.getElementById('hero-whatsapp-btn')?.addEventListener('click', () => {
+                window.StudioStore?.openGeneralWhatsAppChat();
+            });
             document.getElementById('hero-search-btn')?.addEventListener('click', () => {
                 document.getElementById('search-trigger')?.click();
             });
@@ -2417,30 +2513,37 @@
                 if (e.target.id === 'product-modal') closeProductModal();
             });
 
-            // Add to Bag from Modal
-            document.getElementById('modal-add-to-bag').addEventListener('click', () => {
+            // Inquire / Order on WhatsApp from Modal
+            document.getElementById('modal-whatsapp-order')?.addEventListener('click', () => {
                 if (!selectedProductForModal) return;
-
                 if (window.StudioStore) {
-                    window.StudioStore.addToCart(selectedProductForModal, selectedSizeForModal, 1);
-                    cart = window.StudioStore.getCart();
-                } else {
-                    const existingItem = cart.find(item => item.id === selectedProductForModal.id && item.size === selectedSizeForModal);
-                    if (existingItem) {
-                        existingItem.quantity++;
-                    } else {
-                        cart.push({
-                            ...selectedProductForModal,
-                            size: selectedSizeForModal,
-                            quantity: 1
-                        });
-                    }
+                    window.StudioStore.openWhatsAppForProduct(selectedProductForModal, selectedSizeForModal);
                 }
+            });
 
-                renderCart();
-                closeProductModal();
-                openCartDrawer();
-                showToast(`Added ${selectedProductForModal.title} (${selectedSizeForModal}) to bag`);
+            // Listen for Cloud Products Update (Supabase Real-Time Sync)
+            window.addEventListener('studio:products-updated', (e) => {
+                products = e.detail || (window.StudioStore ? window.StudioStore.getProducts() : products);
+                renderProducts(currentFilter);
+            });
+
+            // Global WhatsApp Concierge Triggers
+            document.getElementById('floating-whatsapp-btn')?.addEventListener('click', () => {
+                window.StudioStore?.openGeneralWhatsAppChat();
+            });
+            document.getElementById('nav-whatsapp-btn')?.addEventListener('click', () => {
+                window.StudioStore?.openGeneralWhatsAppChat();
+            });
+            document.getElementById('mobile-whatsapp-btn')?.addEventListener('click', () => {
+                window.StudioStore?.openGeneralWhatsAppChat();
+            });
+
+            // Admin Buttons in Navigation
+            document.getElementById('nav-admin-btn')?.addEventListener('click', () => {
+                window.StudioAdmin?.open();
+            });
+            document.getElementById('mobile-admin-btn')?.addEventListener('click', () => {
+                window.StudioAdmin?.open();
             });
 
             // Cart Drawer Triggers
@@ -2450,16 +2553,39 @@
                 if (e.target.id === 'cart-drawer') closeCartDrawer();
             });
 
-            // Real Sri Lanka Checkout Trigger
-            document.getElementById('checkout-btn').addEventListener('click', () => {
+            // Checkout: Send Entire Bag to WhatsApp
+            document.getElementById('checkout-btn')?.addEventListener('click', () => {
                 const currentBag = window.StudioStore ? window.StudioStore.getCart() : cart;
                 if (!currentBag || currentBag.length === 0) {
                     showToast('Your shopping bag is empty!', 'error');
                     return;
                 }
-                if (window.StudioCheckout) {
-                    window.StudioCheckout.openCheckout();
-                }
+                const settings = window.StudioStore.getSettings();
+                const rawPhone = settings.whatsappNumber || window.STUDIO_CONFIG?.whatsappNumber || "94770000000";
+                const phone = rawPhone.replace(/[^0-9]/g, '');
+
+                let totalLKR = 0;
+                let totalUSD = 0;
+                const itemsList = currentBag.map((item, idx) => {
+                    totalLKR += (item.priceLKR * item.quantity);
+                    totalUSD += (item.priceUSD * item.quantity);
+                    return `${idx + 1}. *${item.title}* (${item.size}) - Qty: ${item.quantity} [Rs. ${(item.priceLKR * item.quantity).toLocaleString()}]`;
+                }).join('\n');
+
+                const totalFormatted = currentCurrency === 'LKR' ? `Rs. ${totalLKR.toLocaleString()}` : `$${totalUSD.toFixed(2)}`;
+
+                const message = 
+`Hello 001studio! ✨
+I would like to purchase the following pieces from my shopping bag:
+
+${itemsList}
+
+💰 *Estimated Bag Total*: ${totalFormatted}
+
+Could you please confirm garment availability and guide me through payment & courier dispatch? Thank you!`;
+
+                window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+                closeCartDrawer();
             });
 
             // Newsletter Form Submission

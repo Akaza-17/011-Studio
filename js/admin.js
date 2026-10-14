@@ -1,16 +1,69 @@
 /**
  * 001studio | Admin Management Portal
- * Order Fulfillment, Bank Slip Reviewer, Inventory & Settings Management.
- * Includes complete visual CRUD for garments, image uploads, 1-click backup/restore, and courier CSV export.
+ * Visual Garment CRUD, Supabase Cloud Synchronization & Settings Management.
+ * Tailored for Netlify Showcase & WhatsApp Concierge commerce.
  */
 
 window.StudioAdmin = (function () {
     let isAuthenticated = false;
     let selectedOrderForModal = null;
     let currentUploadedImageDataUrl = null;
+    let inventorySearchQuery = '';
 
     function init() {
         setupEventListeners();
+
+        // Listen for live cloud product updates
+        window.addEventListener('studio:products-updated', () => {
+            if (isAuthenticated) {
+                renderInventoryTable();
+            }
+        });
+    }
+
+    function openLoginModal() {
+        const modal = document.getElementById('admin-login-modal');
+        if (!modal) {
+            const fallback = prompt("Enter 001studio Admin Passkey (Default: 001admin):");
+            if (fallback === (window.STUDIO_CONFIG?.adminPasskey || '001admin')) {
+                isAuthenticated = true;
+                openAdminModal();
+            }
+            return;
+        }
+        const input = document.getElementById('admin-passkey-input');
+        if (input) input.value = '';
+        modal.classList.remove('hidden');
+        setTimeout(() => {
+            modal.classList.remove('opacity-0');
+            input?.focus();
+        }, 10);
+    }
+
+    function closeLoginModal() {
+        const modal = document.getElementById('admin-login-modal');
+        if (!modal) return;
+        modal.classList.add('opacity-0');
+        setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function verifyPasskey() {
+        const input = document.getElementById('admin-passkey-input');
+        const passkey = input ? input.value.trim() : '';
+        const correctPasskey = window.STUDIO_CONFIG?.adminPasskey || '001admin';
+
+        if (passkey === correctPasskey) {
+            isAuthenticated = true;
+            closeLoginModal();
+            window.showToast?.("Admin Access Granted", "success");
+            openAdminModal();
+        } else {
+            window.showToast?.("Invalid passkey. Access denied.", "error");
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+        }
     }
 
     // Authenticate Admin with Passkey
@@ -19,33 +72,38 @@ window.StudioAdmin = (function () {
             openAdminModal();
             return;
         }
-
-        const passkey = prompt("Enter 001studio Admin Passkey (Default: 001admin):");
-        if (!passkey) return;
-
-        if (passkey === window.STUDIO_CONFIG.adminPasskey) {
-            isAuthenticated = true;
-            window.showToast?.("Admin Access Granted", "success");
-            openAdminModal();
-        } else {
-            window.showToast?.("Invalid passkey. Access denied.", "error");
-        }
+        openLoginModal();
     }
 
-    // Open Admin Modal
+    // Open Admin Modal (Default to Garments Catalog)
     function openAdminModal() {
         const modal = document.getElementById('admin-modal');
         if (!modal) return;
 
         renderDashboardMetrics();
-        renderOrdersList('ALL');
         renderInventoryTable();
         renderSettingsForm();
+        renderOrdersList('ALL');
+
+        // Set default active tab to Inventory (Garments)
+        const tabs = document.querySelectorAll('.admin-tab-btn');
+        tabs.forEach(t => {
+            if (t.getAttribute('data-tab') === 'inventory') {
+                t.classList.remove('bg-[#F4F1EA]', 'text-[#736B63]');
+                t.classList.add('bg-[#1A1A1A]', 'text-white');
+            } else {
+                t.classList.remove('bg-[#1A1A1A]', 'text-white');
+                t.classList.add('bg-[#F4F1EA]', 'text-[#736B63]');
+            }
+        });
+
+        document.querySelectorAll('.admin-tab-view').forEach(v => v.classList.add('hidden'));
+        document.getElementById('admin-tab-inventory')?.classList.remove('hidden');
 
         modal.classList.remove('hidden');
         setTimeout(() => {
             modal.classList.remove('opacity-0');
-            modal.querySelector('.admin-panel').classList.remove('scale-95');
+            modal.querySelector('.admin-panel')?.classList.remove('scale-95');
         }, 10);
     }
 
@@ -53,7 +111,7 @@ window.StudioAdmin = (function () {
         const modal = document.getElementById('admin-modal');
         if (!modal) return;
         modal.classList.add('opacity-0');
-        modal.querySelector('.admin-panel').classList.add('scale-95');
+        modal.querySelector('.admin-panel')?.classList.add('scale-95');
         setTimeout(() => {
             modal.classList.add('hidden');
         }, 300);
@@ -61,190 +119,59 @@ window.StudioAdmin = (function () {
 
     // Render Metrics
     function renderDashboardMetrics() {
+        const products = window.StudioStore.getProducts();
         const orders = window.StudioStore.getOrders();
+        const isCloud = window.StudioStore.isCloudConnected();
 
-        const totalOrders = orders.length;
-        const pendingSlips = orders.filter(o => o.status.includes('Awaiting Slip') || o.paymentStatus.includes('Verification')).length;
-        const pendingCod = orders.filter(o => o.paymentMethod === 'COD' && !o.status.includes('Delivered') && !o.status.includes('Dispatched')).length;
-        const totalSalesLKR = orders.reduce((sum, o) => sum + (o.totalAmountLKR || 0), 0);
-
-        const elTotal = document.getElementById('metric-total-orders');
-        const elSlips = document.getElementById('metric-pending-slips');
-        const elCod = document.getElementById('metric-pending-cod');
+        const elTotalProd = document.getElementById('metric-total-orders'); // Reused / updated
+        const elSyncStatus = document.getElementById('metric-pending-slips');
+        const elWhatsapp = document.getElementById('metric-pending-cod');
         const elSales = document.getElementById('metric-total-sales');
 
-        if (elTotal) elTotal.textContent = totalOrders;
-        if (elSlips) elSlips.textContent = pendingSlips;
-        if (elCod) elCod.textContent = pendingCod;
-        if (elSales) elSales.textContent = `Rs. ${totalSalesLKR.toLocaleString()}`;
+        const settings = window.StudioStore.getSettings();
+
+        if (elTotalProd) elTotalProd.textContent = products.length;
+        if (elSyncStatus) {
+            elSyncStatus.textContent = isCloud ? "Supabase Cloud" : "Local Storage";
+            elSyncStatus.className = `serif-heading text-lg font-bold ${isCloud ? 'text-emerald-700' : 'text-amber-600'}`;
+        }
+        if (elWhatsapp) {
+            elWhatsapp.textContent = settings.whatsappNumber ? `+${settings.whatsappNumber.replace(/[^0-9]/g, '')}` : "Not Set";
+            elWhatsapp.className = "serif-heading text-base font-bold text-[#1A1A1A]";
+        }
+        if (elSales) {
+            const totalStock = products.reduce((sum, p) => {
+                const inv = p.inventory || {};
+                return sum + Object.values(inv).reduce((a, b) => a + (Number(b) || 0), 0);
+            }, 0);
+            elSales.textContent = `${totalStock} Units`;
+        }
     }
 
-    // Render Orders Table
-    function renderOrdersList(filter = 'ALL') {
-        const orders = window.StudioStore.getOrders();
-        const tbody = document.getElementById('admin-orders-tbody');
-        if (!tbody) return;
-
-        tbody.innerHTML = '';
-
-        let filtered = orders;
-        if (filter === 'BANK_TRANSFER') {
-            filtered = orders.filter(o => o.paymentMethod === 'BANK_TRANSFER');
-        } else if (filter === 'COD') {
-            filtered = orders.filter(o => o.paymentMethod === 'COD');
-        } else if (filter === 'PENDING') {
-            filtered = orders.filter(o => o.status.includes('Awaiting') || o.status.includes('Confirmed (COD)'));
-        }
-
-        if (filtered.length === 0) {
-            tbody.innerHTML = `
-                <tr>
-                    <td colspan="7" class="text-center py-8 text-xs text-[#736B63]">
-                        No orders found in this category. Place a test order through the storefront!
-                    </td>
-                </tr>
-            `;
-            return;
-        }
-
-        filtered.forEach(order => {
-            const tr = document.createElement('tr');
-            tr.className = 'border-b border-[#EAE5DC] hover:bg-[#F9F7F5] transition-colors text-xs';
-
-            // Status Badge styling
-            let statusBadge = '';
-            if (order.status.includes('Awaiting Slip')) {
-                statusBadge = '<span class="bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full text-[10px] font-semibold">Slip Verification Needed</span>';
-            } else if (order.status.includes('Confirmed (COD)')) {
-                statusBadge = '<span class="bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full text-[10px] font-semibold">COD Confirmed</span>';
-            } else if (order.status.includes('Dispatched')) {
-                statusBadge = '<span class="bg-purple-100 text-purple-800 px-2.5 py-1 rounded-full text-[10px] font-semibold">Dispatched</span>';
-            } else if (order.status.includes('Paid') || order.status.includes('Delivered')) {
-                statusBadge = '<span class="bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full text-[10px] font-semibold">Delivered / Paid</span>';
-            } else {
-                statusBadge = `<span class="bg-gray-100 text-gray-800 px-2.5 py-1 rounded-full text-[10px] font-semibold">${order.status}</span>`;
-            }
-
-            const formattedDate = new Date(order.createdAt).toLocaleDateString('en-GB', {
-                day: 'numeric',
-                month: 'short',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-
-            tr.innerHTML = `
-                <td class="py-3 px-4 font-mono font-bold text-[#1A1A1A]">${order.orderNumber}</td>
-                <td class="py-3 px-4 text-[#736B63] whitespace-nowrap">${formattedDate}</td>
-                <td class="py-3 px-4">
-                    <strong class="text-[#1A1A1A] block">${order.customerName}</strong>
-                    <span class="text-[10px] text-[#736B63]">${order.customerPhone} &bull; ${order.district}</span>
-                </td>
-                <td class="py-3 px-4">
-                    <span class="font-medium text-[#1A1A1A]">${order.paymentMethod === 'COD' ? 'Cash on Delivery' : 'Bank Transfer'}</span>
-                    ${order.bankSlipUrl ? '<span class="ml-1 text-[#C5A880] text-[10px] font-bold"><i class="fa-solid fa-paperclip"></i> Slip Attached</span>' : ''}
-                </td>
-                <td class="py-3 px-4 font-bold text-[#1A1A1A]">Rs. ${order.totalAmountLKR.toLocaleString()}</td>
-                <td class="py-3 px-4">${statusBadge}</td>
-                <td class="py-3 px-4 text-right">
-                    <button class="view-order-btn bg-[#1A1A1A] hover:bg-[#C5A880] text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg transition-colors cursor-pointer" data-id="${order.id}">
-                        Manage
-                    </button>
-                </td>
-            `;
-            tbody.appendChild(tr);
-        });
-
-        // Bind Manage buttons
-        tbody.querySelectorAll('.view-order-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const orderId = e.currentTarget.getAttribute('data-id');
-                openOrderDetailModal(orderId);
-            });
-        });
-    }
-
-    // Open Single Order Detail Modal (Review slip, change status, input courier tracking)
-    function openOrderDetailModal(orderId) {
-        const orders = window.StudioStore.getOrders();
-        const order = orders.find(o => o.id === orderId);
-        if (!order) return;
-
-        selectedOrderForModal = order;
-        const modal = document.getElementById('admin-order-detail-modal');
-
-        document.getElementById('detail-order-number').textContent = order.orderNumber;
-        document.getElementById('detail-customer-name').textContent = order.customerName;
-        document.getElementById('detail-customer-email').textContent = order.customerEmail;
-        document.getElementById('detail-customer-phone').textContent = order.customerPhone;
-        document.getElementById('detail-delivery-address').textContent = `${order.deliveryAddress}, ${order.district}`;
-        document.getElementById('detail-order-notes').textContent = order.deliveryNotes || 'None';
-        document.getElementById('detail-payment-method').textContent = order.paymentMethod === 'COD' ? 'Cash on Delivery (COD)' : 'Direct Bank Transfer';
-        document.getElementById('detail-current-status').textContent = order.status;
-        document.getElementById('detail-courier-input').value = order.courierTrackingNo || '';
-
-        // Render item list
-        const itemsList = document.getElementById('detail-items-list');
-        itemsList.innerHTML = '';
-        order.items.forEach(it => {
-            const div = document.createElement('div');
-            div.className = 'flex items-center justify-between py-2 border-b border-[#EAE5DC] text-xs';
-            div.innerHTML = `
-                <div class="flex items-center space-x-3">
-                    <img src="${it.image}" alt="${it.title}" class="w-10 h-12 object-cover rounded-lg bg-[#EAE5DC]" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                    <div>
-                        <strong class="text-[#1A1A1A]">${it.title}</strong>
-                        <p class="text-[10px] text-[#736B63]">Size: ${it.size} | Qty: ${it.quantity}</p>
-                    </div>
-                </div>
-                <strong class="text-[#1A1A1A]">Rs. ${(it.priceLKR * it.quantity).toLocaleString()}</strong>
-            `;
-            itemsList.appendChild(div);
-        });
-
-        // Totals
-        document.getElementById('detail-subtotal').textContent = `Rs. ${order.subtotalLKR.toLocaleString()}`;
-        document.getElementById('detail-shipping').textContent = `Rs. ${order.shippingFeeLKR.toLocaleString()}`;
-        document.getElementById('detail-total').textContent = `Rs. ${order.totalAmountLKR.toLocaleString()}`;
-
-        // Bank Slip Preview
-        const slipContainer = document.getElementById('detail-slip-container');
-        const slipImg = document.getElementById('detail-slip-img');
-        const bankRefSpan = document.getElementById('detail-bank-ref');
-
-        if (order.bankReferenceNo) {
-            bankRefSpan.textContent = `Reference: ${order.bankReferenceNo}`;
-            bankRefSpan.classList.remove('hidden');
-        } else {
-            bankRefSpan.classList.add('hidden');
-        }
-
-        if (order.bankSlipUrl) {
-            slipImg.src = order.bankSlipUrl;
-            slipContainer.classList.remove('hidden');
-        } else {
-            slipContainer.classList.add('hidden');
-        }
-
-        modal.classList.remove('hidden');
-    }
-
-    function closeOrderDetailModal() {
-        document.getElementById('admin-order-detail-modal')?.classList.add('hidden');
-    }
-
-    // Render Inventory Table with Full Visual CRUD & Quick Inline Controls
+    // Render Inventory Table with Full Visual CRUD & Quick Controls
     function renderInventoryTable() {
-        const products = window.StudioStore.getProducts();
+        const allProducts = window.StudioStore.getProducts();
         const tbody = document.getElementById('admin-inventory-tbody');
         if (!tbody) return;
 
         tbody.innerHTML = '';
 
+        let products = allProducts;
+        if (inventorySearchQuery) {
+            const q = inventorySearchQuery.toLowerCase();
+            products = allProducts.filter(p => 
+                (p.title && p.title.toLowerCase().includes(q)) || 
+                (p.fabric && p.fabric.toLowerCase().includes(q))
+            );
+        }
+
         if (products.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="4" class="text-center py-10 text-xs text-[#736B63]">
-                        No garments in catalog. Click <strong>"+ Add New Garment"</strong> above or <strong>"Reset Demo"</strong>.
+                    <td colspan="4" class="py-12 text-center text-[#736B63]">
+                        <i class="fa-solid fa-shirt text-3xl mb-3 text-[#D5CCBE] block"></i>
+                        <p class="font-semibold text-sm">No garments found in store catalog.</p>
+                        <p class="text-xs mt-1">Click "+ Add New Garment" above to introduce your first piece.</p>
                     </td>
                 </tr>
             `;
@@ -272,18 +199,22 @@ window.StudioAdmin = (function () {
             tr.innerHTML = `
                 <td class="py-3 px-4">
                     <div class="flex items-center space-x-3">
-                        <img src="${p.image}" class="w-10 h-12 object-cover rounded-lg bg-[#EAE5DC] shrink-0" alt="${p.title}" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <img src="${p.image}" class="w-10 h-12 object-cover rounded-lg bg-[#EAE5DC] shrink-0 shadow-sm" alt="${p.title}" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
                         <div>
-                            <strong class="text-[#1A1A1A] block">${p.title}</strong>
-                            <span class="text-[10px] text-[#736B63]">${p.fabric} &bull; ID #${p.id}</span>
+                            <strong class="text-[#1A1A1A] block text-sm">${p.title}</strong>
+                            <div class="flex items-center space-x-2 mt-0.5">
+                                <span class="bg-[#EAE5DC] text-[#1A1A1A] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${p.fabric}</span>
+                                <span class="text-[10px] text-[#736B63]">ID #${p.id}</span>
+                            </div>
                         </div>
                     </div>
                 </td>
                 <td class="py-3 px-4 whitespace-nowrap">
                     <div class="flex items-center space-x-1">
                         <span class="text-[10px] text-[#736B63]">Rs.</span>
-                        <input type="number" value="${p.priceLKR}" class="price-input w-20 bg-white border border-[#D5CCBE] rounded px-1.5 py-0.5 text-xs font-bold focus:border-[#1A1A1A] outline-none" data-prod-id="${p.id}">
+                        <input type="number" value="${p.priceLKR}" class="price-input w-24 bg-white border border-[#D5CCBE] rounded px-2 py-1 text-xs font-bold focus:border-[#1A1A1A] outline-none" data-prod-id="${p.id}">
                     </div>
+                    <span class="text-[10px] text-[#736B63] block mt-1">($${p.priceUSD ? p.priceUSD.toFixed(2) : ((p.priceLKR || 0)/300).toFixed(2)})</span>
                 </td>
                 <td class="py-3 px-4">
                     <div class="flex items-center space-x-2 overflow-x-auto py-1">
@@ -292,7 +223,7 @@ window.StudioAdmin = (function () {
                 </td>
                 <td class="py-3 px-4 text-right whitespace-nowrap">
                     <div class="flex items-center justify-end space-x-1.5">
-                        <button class="save-prod-btn bg-[#1A1A1A] hover:bg-[#C5A880] text-white px-2.5 py-1.5 rounded-lg transition-colors text-[10px] font-semibold flex items-center space-x-1 cursor-pointer" data-prod-id="${p.id}" title="Save inline stock & price changes">
+                        <button class="save-prod-btn bg-[#1A1A1A] hover:bg-[#C5A880] text-white px-2.5 py-1.5 rounded-lg transition-colors text-[10px] font-semibold flex items-center space-x-1 cursor-pointer" data-prod-id="${p.id}" title="Save quick price & stock changes">
                             <i class="fa-solid fa-check text-[10px]"></i>
                             <span>Save</span>
                         </button>
@@ -312,20 +243,24 @@ window.StudioAdmin = (function () {
 
         // Bind quick Save buttons (inline price and stock)
         tbody.querySelectorAll('.save-prod-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener('click', async (e) => {
                 const prodId = parseInt(e.currentTarget.getAttribute('data-prod-id'), 10);
                 const row = e.currentTarget.closest('tr');
-                const newPrice = row.querySelector('.price-input').value;
+                const newPrice = parseFloat(row.querySelector('.price-input').value) || 0;
 
-                window.StudioStore.updateProductPrice(prodId, newPrice, Math.round(newPrice / 300));
-
+                const inventory = {};
                 row.querySelectorAll('.stock-input').forEach(inp => {
                     const sz = inp.getAttribute('data-size');
-                    const val = inp.value;
-                    window.StudioStore.updateProductStock(prodId, sz, val);
+                    inventory[sz] = parseInt(inp.value, 10) || 0;
                 });
 
-                window.showToast?.(`Updated pricing and stock for Garment #${prodId}`, 'success');
+                await window.StudioStore.updateProduct(prodId, {
+                    priceLKR: newPrice,
+                    priceUSD: parseFloat((newPrice / 300).toFixed(2)),
+                    inventory
+                });
+
+                window.showToast?.(`Garment #${prodId} updated and synced!`, 'success');
                 if (typeof window.renderProducts === 'function') {
                     window.renderProducts();
                 }
@@ -342,14 +277,15 @@ window.StudioAdmin = (function () {
 
         // Bind Delete buttons (confirm and delete)
         tbody.querySelectorAll('.delete-prod-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+            btn.addEventListener('click', async (e) => {
                 const prodId = parseInt(e.currentTarget.getAttribute('data-prod-id'), 10);
                 const prod = window.StudioStore.getProducts().find(p => p.id === prodId);
                 const title = prod ? prod.title : `Garment #${prodId}`;
-                if (confirm(`Are you sure you want to remove "${title}" from the store catalog?`)) {
-                    window.StudioStore.deleteProduct(prodId);
-                    window.showToast?.(`"${title}" has been removed.`, 'success');
+                if (confirm(`Are you sure you want to remove "${title}" from your showcase catalog?`)) {
+                    await window.StudioStore.deleteProduct(prodId);
+                    window.showToast?.(`"${title}" was removed.`, 'success');
                     renderInventoryTable();
+                    renderDashboardMetrics();
                     if (typeof window.renderProducts === 'function') {
                         window.renderProducts();
                     }
@@ -417,7 +353,7 @@ window.StudioAdmin = (function () {
                 `;
             });
         } else {
-            modalTitle.textContent = 'Add New Garment';
+            modalTitle.textContent = 'Add New Garment to Showcase';
             formId.value = '';
             formTitle.value = '';
             formFabric.value = 'Linen';
@@ -425,8 +361,8 @@ window.StudioAdmin = (function () {
             formPriceUsd.value = '';
             formImgUrl.value = '';
             formImgPreview.src = 'https://placehold.co/600x800/EAE5DC/1A1A1A?text=Preview';
-            formDesc.value = '';
-            formHandfeel.value = '';
+            formDesc.value = 'Handcrafted by women artisans in Sri Lanka.';
+            formHandfeel.value = 'Breathable, lightweight tropical drape.';
 
             stockGrid.innerHTML = '';
             allSizes.forEach(sz => {
@@ -449,34 +385,129 @@ window.StudioAdmin = (function () {
         if (modal) modal.classList.add('hidden');
     }
 
-    // Render Store Settings Form
+    // Render Store & Cloud Settings Form
     function renderSettingsForm() {
         const settings = window.StudioStore.getSettings();
-        const bank = settings.bankDetails || window.STUDIO_CONFIG.bankDetails;
-        const shipping = settings.shipping || window.STUDIO_CONFIG.shipping;
+        const isCloud = window.StudioStore.isCloudConnected();
 
-        document.getElementById('setting-bank-name').value = bank.bankName;
-        document.getElementById('setting-account-name').value = bank.accountName;
-        document.getElementById('setting-account-number').value = bank.accountNumber;
-        document.getElementById('setting-branch').value = bank.branch;
-        document.getElementById('setting-whatsapp').value = settings.whatsappNumber || window.STUDIO_CONFIG.whatsappNumber;
-        document.getElementById('setting-ship-western').value = shipping.westernProvinceRate;
-        document.getElementById('setting-ship-outstation').value = shipping.outstationRate;
-        document.getElementById('setting-ship-free').value = shipping.freeShippingThreshold;
+        const whatsappInp = document.getElementById('setting-whatsapp');
+        if (whatsappInp) {
+            whatsappInp.value = settings.whatsappNumber || window.STUDIO_CONFIG?.whatsappNumber || "94770000000";
+        }
+
+        const supabaseUrlInp = document.getElementById('setting-supabase-url');
+        if (supabaseUrlInp) {
+            supabaseUrlInp.value = settings.supabaseUrl || window.STUDIO_CONFIG?.supabase?.url || "";
+        }
+
+        const supabaseKeyInp = document.getElementById('setting-supabase-key');
+        if (supabaseKeyInp) {
+            supabaseKeyInp.value = settings.supabaseAnonKey || window.STUDIO_CONFIG?.supabase?.anonKey || "";
+        }
+
+        const cloudBadge = document.getElementById('admin-cloud-sync-badge');
+        if (cloudBadge) {
+            if (isCloud) {
+                cloudBadge.innerHTML = `
+                    <span class="inline-flex items-center space-x-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>🟢 Supabase Cloud Active (Real-time Multi-device Sync)</span>
+                    </span>
+                `;
+            } else {
+                cloudBadge.innerHTML = `
+                    <span class="inline-flex items-center space-x-1.5 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                        <span>🟡 Local Storage Mode (Connect Supabase below for global sync)</span>
+                    </span>
+                `;
+            }
+        }
+
+        // WhatsApp preview link
+        const whatsappPreview = document.getElementById('admin-whatsapp-preview');
+        if (whatsappPreview && settings.whatsappNumber) {
+            const clean = settings.whatsappNumber.replace(/[^0-9]/g, '');
+            whatsappPreview.href = `https://wa.me/${clean}`;
+            whatsappPreview.textContent = `wa.me/${clean}`;
+        }
+    }
+
+    // Orders Rendering (History / Inquiries)
+    function renderOrdersList(filter = 'ALL') {
+        const orders = window.StudioStore.getOrders();
+        const tbody = document.getElementById('admin-orders-tbody');
+        if (!tbody) return;
+
+        tbody.innerHTML = '';
+
+        if (orders.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="py-12 text-center text-[#736B63]">
+                        <i class="fa-solid fa-clock-rotate-left text-3xl mb-3 text-[#D5CCBE] block"></i>
+                        <p class="font-semibold text-sm">No recorded inquiry orders yet.</p>
+                        <p class="text-xs mt-1">Direct WhatsApp inquiries open directly in your WhatsApp phone application.</p>
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        orders.forEach(o => {
+            const tr = document.createElement('tr');
+            tr.className = 'border-b border-[#EAE5DC] text-xs hover:bg-[#F9F7F5] transition-colors';
+            tr.innerHTML = `
+                <td class="py-3 px-4 font-mono font-bold text-[#1A1A1A]">${o.orderNumber || o.id}</td>
+                <td class="py-3 px-4 text-[#736B63]">${new Date(o.createdAt).toLocaleDateString()}</td>
+                <td class="py-3 px-4 font-semibold text-[#1A1A1A]">${o.customerName || 'WhatsApp Customer'}</td>
+                <td class="py-3 px-4 text-[#736B63]">${o.paymentMethod || 'WhatsApp'}</td>
+                <td class="py-3 px-4 font-bold text-[#1A1A1A]">Rs. ${(o.totalAmountLKR || 0).toLocaleString()}</td>
+                <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-bold">${o.status || 'Received'}</span></td>
+                <td class="py-3 px-4 text-right">
+                    <a href="https://wa.me/${(o.customerPhone || '').replace(/[^0-9]/g, '')}" target="_blank" class="text-emerald-700 hover:text-emerald-900 font-bold flex items-center justify-end space-x-1">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Reply</span>
+                    </a>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
     }
 
     // Setup Admin Event Listeners
     function setupEventListeners() {
-        // Trigger from footer or navigation
+        // Triggers to open Admin
         document.getElementById('admin-portal-trigger')?.addEventListener('click', authenticate);
+        document.getElementById('nav-admin-btn')?.addEventListener('click', authenticate);
+        document.getElementById('mobile-admin-btn')?.addEventListener('click', authenticate);
+        document.getElementById('hero-admin-btn')?.addEventListener('click', authenticate);
         document.getElementById('admin-close')?.addEventListener('click', closeAdminModal);
-        document.getElementById('detail-close-btn')?.addEventListener('click', closeOrderDetailModal);
+
+        // Passkey Login Modal Listeners
+        document.getElementById('admin-login-submit-btn')?.addEventListener('click', verifyPasskey);
+        document.getElementById('admin-login-cancel-btn')?.addEventListener('click', closeLoginModal);
+        document.getElementById('admin-passkey-input')?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                verifyPasskey();
+            }
+        });
+        document.getElementById('admin-login-modal')?.addEventListener('click', (e) => {
+            if (e.target.id === 'admin-login-modal') closeLoginModal();
+        });
 
         // Product Modal Triggers
         document.getElementById('admin-prod-close-btn')?.addEventListener('click', closeProductFormModal);
         document.getElementById('admin-prod-cancel-btn')?.addEventListener('click', closeProductFormModal);
         document.getElementById('admin-add-product-btn')?.addEventListener('click', () => {
             openProductFormModal(null);
+        });
+
+        // Fast Admin Inventory Search Filter
+        document.getElementById('admin-inventory-search')?.addEventListener('input', (e) => {
+            inventorySearchQuery = e.target.value.trim();
+            renderInventoryTable();
         });
 
         // Auto calculate USD
@@ -521,8 +552,14 @@ window.StudioAdmin = (function () {
         });
 
         // Product Form Submit (Add or Edit)
-        document.getElementById('admin-product-form')?.addEventListener('submit', (e) => {
+        document.getElementById('admin-product-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Saving...';
+            }
+
             const idVal = document.getElementById('prod-form-id').value;
             const title = document.getElementById('prod-form-title').value.trim();
             const fabric = document.getElementById('prod-form-fabric').value;
@@ -535,7 +572,6 @@ window.StudioAdmin = (function () {
             const urlVal = document.getElementById('prod-form-img-url').value.trim();
             let image = currentUploadedImageDataUrl || urlVal;
             if (!image) {
-                // If editing, preserve existing image
                 if (idVal) {
                     const existing = window.StudioStore.getProducts().find(p => p.id === parseInt(idVal, 10));
                     image = existing ? existing.image : 'https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio';
@@ -547,7 +583,6 @@ window.StudioAdmin = (function () {
             const description = document.getElementById('prod-form-desc').value.trim() || 'Handcrafted by women artisans in Sri Lanka.';
             const handFeel = document.getElementById('prod-form-handfeel').value.trim() || 'Breathable, lightweight tropical drape.';
 
-            // Collect size inventory
             const inventory = {};
             const availableSizes = [];
             document.querySelectorAll('#prod-form-stock-grid .modal-stock-input').forEach(inp => {
@@ -569,16 +604,26 @@ window.StudioAdmin = (function () {
                 inventory
             };
 
-            if (idVal) {
-                window.StudioStore.updateProduct(parseInt(idVal, 10), productData);
-                window.showToast?.(`Garment "${title}" updated successfully!`, 'success');
-            } else {
-                window.StudioStore.createProduct(productData);
-                window.showToast?.(`Garment "${title}" added to store!`, 'success');
+            try {
+                if (idVal) {
+                    await window.StudioStore.updateProduct(parseInt(idVal, 10), productData);
+                    window.showToast?.(`Garment "${title}" updated successfully!`, 'success');
+                } else {
+                    await window.StudioStore.createProduct(productData);
+                    window.showToast?.(`Garment "${title}" added to your catalog!`, 'success');
+                }
+            } catch (err) {
+                window.showToast?.(`Error saving garment: ${err.message}`, 'error');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'Save Garment';
+                }
             }
 
             closeProductFormModal();
             renderInventoryTable();
+            renderDashboardMetrics();
             if (typeof window.renderProducts === 'function') {
                 window.renderProducts();
             }
@@ -591,11 +636,11 @@ window.StudioAdmin = (function () {
             const downloadAnchor = document.createElement('a');
             const dateStr = new Date().toISOString().slice(0, 10);
             downloadAnchor.setAttribute("href", jsonStr);
-            downloadAnchor.setAttribute("download", `001studio-backup-${dateStr}.json`);
+            downloadAnchor.setAttribute("download", `001studio-products-backup-${dateStr}.json`);
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
-            window.showToast?.('Store backup downloaded successfully!', 'success');
+            window.showToast?.('Products backup JSON downloaded!', 'success');
         });
 
         // 1-Click Backup Restore
@@ -612,9 +657,8 @@ window.StudioAdmin = (function () {
                 try {
                     const data = JSON.parse(evt.target.result);
                     window.StudioStore.importBackup(data);
-                    window.showToast?.('Store catalog and orders restored successfully!', 'success');
+                    window.showToast?.('Garments and settings restored successfully!', 'success');
                     renderDashboardMetrics();
-                    renderOrdersList();
                     renderInventoryTable();
                     renderSettingsForm();
                     if (typeof window.renderProducts === 'function') {
@@ -630,78 +674,18 @@ window.StudioAdmin = (function () {
 
         // Reset Demo Catalog
         document.getElementById('admin-reset-catalog-btn')?.addEventListener('click', () => {
-            if (confirm("Reset catalog back to initial factory demo garments? Any custom garments will be removed.")) {
+            if (confirm("Reset catalog back to initial factory demo garments?")) {
                 window.StudioStore.resetDefaultProducts();
                 window.showToast?.('Catalog reset to factory demo garments.', 'success');
                 renderInventoryTable();
+                renderDashboardMetrics();
                 if (typeof window.renderProducts === 'function') {
                     window.renderProducts();
                 }
             }
         });
 
-        // Export Courier CSV
-        document.getElementById('admin-export-csv-btn')?.addEventListener('click', () => {
-            const orders = window.StudioStore.getOrders();
-            if (orders.length === 0) {
-                window.showToast?.('No orders to export yet. Place a test order first!', 'info');
-                return;
-            }
-
-            const headers = [
-                "Order Number",
-                "Order Date",
-                "Customer Name",
-                "Phone Number",
-                "Email",
-                "Delivery Address",
-                "District",
-                "Payment Method",
-                "Items Ordered",
-                "Total Amount (LKR)",
-                "Order Status",
-                "Courier Tracking Code"
-            ];
-
-            const csvRows = [headers.join(",")];
-
-            orders.forEach(o => {
-                const itemsSummary = (o.items || [])
-                    .map(it => `${it.title} (${it.size} x${it.quantity})`)
-                    .join(" | ")
-                    .replace(/"/g, '""');
-
-                const cleanAddress = (o.deliveryAddress || "").replace(/"/g, '""').replace(/\r?\n/g, ' ');
-
-                const row = [
-                    `"${o.orderNumber || ''}"`,
-                    `"${new Date(o.createdAt).toLocaleDateString('en-GB')}"`,
-                    `"${(o.customerName || '').replace(/"/g, '""')}"`,
-                    `"${o.customerPhone || ''}"`,
-                    `"${o.customerEmail || ''}"`,
-                    `"${cleanAddress}"`,
-                    `"${o.district || ''}"`,
-                    `"${o.paymentMethod || ''}"`,
-                    `"${itemsSummary}"`,
-                    `${o.totalAmountLKR || 0}`,
-                    `"${o.status || ''}"`,
-                    `"${o.courierTrackingNo || ''}"`
-                ];
-                csvRows.push(row.join(","));
-            });
-
-            const csvString = "data:text/csv;charset=utf-8," + encodeURIComponent(csvRows.join("\n"));
-            const downloadAnchor = document.createElement('a');
-            const dateStr = new Date().toISOString().slice(0, 10);
-            downloadAnchor.setAttribute("href", csvString);
-            downloadAnchor.setAttribute("download", `001studio-courier-manifest-${dateStr}.csv`);
-            document.body.appendChild(downloadAnchor);
-            downloadAnchor.click();
-            downloadAnchor.remove();
-            window.showToast?.(`Exported ${orders.length} order(s) for courier dispatch!`, 'success');
-        });
-
-        // Admin Navigation Tabs (Orders, Inventory, Settings)
+        // Admin Navigation Tabs (Inventory, Settings, Orders)
         const tabs = document.querySelectorAll('.admin-tab-btn');
         tabs.forEach(tab => {
             tab.addEventListener('click', (e) => {
@@ -719,77 +703,76 @@ window.StudioAdmin = (function () {
             });
         });
 
-        // Orders filter buttons
-        document.querySelectorAll('.order-filter-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                document.querySelectorAll('.order-filter-btn').forEach(b => {
-                    b.classList.remove('bg-[#1A1A1A]', 'text-white');
-                    b.classList.add('bg-white', 'text-[#736B63]');
-                });
-                const target = e.currentTarget;
-                target.classList.remove('bg-white', 'text-[#736B63]');
-                target.classList.add('bg-[#1A1A1A]', 'text-white');
+        // Test Supabase Cloud Connection Button
+        document.getElementById('admin-test-supabase-btn')?.addEventListener('click', async () => {
+            const url = document.getElementById('setting-supabase-url')?.value.trim();
+            const key = document.getElementById('setting-supabase-key')?.value.trim();
+            const btn = document.getElementById('admin-test-supabase-btn');
 
-                renderOrdersList(target.getAttribute('data-filter'));
-            });
-        });
-
-        // Detail Modal Actions
-        document.getElementById('detail-verify-slip-btn')?.addEventListener('click', () => {
-            if (!selectedOrderForModal) return;
-            window.StudioStore.updateOrderStatus(selectedOrderForModal.id, 'Payment Verified (Slip Approved)');
-            window.showToast?.('Payment verified successfully!', 'success');
-            closeOrderDetailModal();
-            renderDashboardMetrics();
-            renderOrdersList();
-        });
-
-        document.getElementById('detail-dispatch-btn')?.addEventListener('click', () => {
-            if (!selectedOrderForModal) return;
-            const tracking = document.getElementById('detail-courier-input').value.trim();
-            if (!tracking) {
-                window.showToast?.('Please enter a courier tracking number (e.g. Prompt/Domex #)', 'error');
-                return;
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Testing...';
             }
-            window.StudioStore.updateOrderStatus(selectedOrderForModal.id, 'Dispatched', tracking);
-            window.showToast?.(`Order marked as Dispatched with tracking #${tracking}!`, 'success');
-            closeOrderDetailModal();
-            renderDashboardMetrics();
-            renderOrdersList();
+
+            const result = await window.StudioStore.testSupabaseConnection(url, key);
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> Test Connection';
+            }
+
+            if (result.success) {
+                window.showToast?.(result.message, 'success');
+            } else {
+                window.showToast?.(result.message, 'error');
+            }
         });
 
-        document.getElementById('detail-complete-btn')?.addEventListener('click', () => {
-            if (!selectedOrderForModal) return;
-            window.StudioStore.updateOrderStatus(selectedOrderForModal.id, 'Delivered & Completed');
-            window.showToast?.('Order marked as Completed!', 'success');
-            closeOrderDetailModal();
-            renderDashboardMetrics();
-            renderOrdersList();
+        // Sync Now from Supabase Button
+        document.getElementById('admin-sync-cloud-btn')?.addEventListener('click', async () => {
+            const btn = document.getElementById('admin-sync-cloud-btn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Syncing...';
+            }
+
+            const products = await window.StudioStore.syncProductsFromCloud();
+
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-arrows-rotate mr-1"></i> Sync Cloud Catalog';
+            }
+
+            if (products) {
+                window.showToast?.(`Synced ${products.length} garments from Supabase cloud!`, 'success');
+                renderInventoryTable();
+                renderDashboardMetrics();
+                if (typeof window.renderProducts === 'function') {
+                    window.renderProducts();
+                }
+            } else {
+                window.showToast?.('No products found or cloud sync failed. Check Supabase credentials.', 'error');
+            }
         });
 
         // Save Settings Form
         document.getElementById('admin-settings-form')?.addEventListener('submit', (e) => {
             e.preventDefault();
+
+            const whatsappNumber = document.getElementById('setting-whatsapp').value.trim();
+            const supabaseUrl = document.getElementById('setting-supabase-url')?.value.trim() || '';
+            const supabaseAnonKey = document.getElementById('setting-supabase-key')?.value.trim() || '';
+
             const newSettings = {
-                bankDetails: {
-                    bankName: document.getElementById('setting-bank-name').value.trim(),
-                    accountName: document.getElementById('setting-account-name').value.trim(),
-                    accountNumber: document.getElementById('setting-account-number').value.trim(),
-                    branch: document.getElementById('setting-branch').value.trim()
-                },
-                shipping: {
-                    westernProvinceRate: parseFloat(document.getElementById('setting-ship-western').value),
-                    localRate: 350,
-                    atelierLocalRate: 350,
-                    kurunegalaLocalRate: 350,
-                    outstationRate: parseFloat(document.getElementById('setting-ship-outstation').value),
-                    freeShippingThreshold: parseFloat(document.getElementById('setting-ship-free').value)
-                },
-                whatsappNumber: document.getElementById('setting-whatsapp').value.trim()
+                whatsappNumber,
+                supabaseUrl,
+                supabaseAnonKey
             };
 
             window.StudioStore.saveSettings(newSettings);
-            window.showToast?.('Store bank details and shipping rates updated successfully!', 'success');
+            renderSettingsForm();
+            renderDashboardMetrics();
+            window.showToast?.('WhatsApp number & Supabase settings saved successfully!', 'success');
         });
     }
 

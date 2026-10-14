@@ -1,6 +1,7 @@
 /**
  * 001studio | Data Layer & State Store
- * Manages Products, Cart, Orders, and Settings with LocalStorage persistence & Supabase readiness.
+ * Manages Products, Cart, Settings, and Supabase Cloud Sync.
+ * Supports instant LocalStorage mode with seamless real-time Supabase Cloud synchronization.
  */
 
 window.StudioStore = (function () {
@@ -85,17 +86,134 @@ window.StudioStore = (function () {
         }
     ];
 
-    // Initialize Products
+    // Supabase Client Management
+    let supabaseClient = null;
+    let currentSupabaseUrl = null;
+
+    function getSupabaseClient() {
+        const settings = getSettings();
+        const url = settings.supabaseUrl || window.STUDIO_CONFIG?.supabase?.url;
+        const key = settings.supabaseAnonKey || window.STUDIO_CONFIG?.supabase?.anonKey;
+
+        if (url && key && window.supabase) {
+            try {
+                if (!supabaseClient || currentSupabaseUrl !== url) {
+                    supabaseClient = window.supabase.createClient(url.trim(), key.trim());
+                    currentSupabaseUrl = url;
+                }
+                return supabaseClient;
+            } catch (err) {
+                console.warn("[StudioStore] Supabase initialization failed:", err);
+            }
+        }
+        return null;
+    }
+
+    function isCloudConnected() {
+        const settings = getSettings();
+        const url = settings.supabaseUrl || window.STUDIO_CONFIG?.supabase?.url;
+        const key = settings.supabaseAnonKey || window.STUDIO_CONFIG?.supabase?.anonKey;
+        return Boolean(url && key && url.includes('supabase.co'));
+    }
+
+    // Map row between Supabase PostgreSQL and Frontend Model
+    function mapFromSupabase(row) {
+        return {
+            id: typeof row.id === 'string' && !isNaN(row.id) ? parseInt(row.id, 10) : row.id,
+            title: row.title || "Untitled Garment",
+            fabric: row.fabric || "Linen",
+            priceLKR: parseFloat(row.price_lkr) || 0,
+            priceUSD: parseFloat(row.price_usd) || parseFloat(((row.price_lkr || 0) / 300).toFixed(2)),
+            image: row.image_url || row.image || "https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio",
+            description: row.description || "Handcrafted by women artisans in Sri Lanka.",
+            handFeel: row.hand_feel || "Breathable, lightweight tropical drape.",
+            sizes: Array.isArray(row.sizes) ? row.sizes : ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+            inventory: row.inventory && typeof row.inventory === 'object' ? row.inventory : { XS: 10, S: 10, M: 10, L: 10, XL: 10, "2XL": 5, "3XL": 5 }
+        };
+    }
+
+    function mapToSupabase(product) {
+        return {
+            title: product.title,
+            fabric: product.fabric || 'Linen',
+            price_lkr: parseFloat(product.priceLKR) || 0,
+            price_usd: parseFloat(product.priceUSD) || parseFloat(((product.priceLKR || 0) / 300).toFixed(2)),
+            image_url: product.image,
+            description: product.description || '',
+            hand_feel: product.handFeel || '',
+            sizes: product.sizes || ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+            inventory: product.inventory || { XS: 10, S: 10, M: 10, L: 10, XL: 10, "2XL": 5, "3XL": 5 },
+            is_active: true,
+            updated_at: new Date().toISOString()
+        };
+    }
+
+    // Initialize Products from LocalStorage (Syncs with Cloud in background)
     function initProducts() {
         const stored = localStorage.getItem(PRODUCTS_KEY);
-        if (!stored) {
+        let products = defaultProducts;
+        if (stored) {
+            try {
+                products = JSON.parse(stored);
+            } catch (e) {
+                products = defaultProducts;
+            }
+        } else {
             localStorage.setItem(PRODUCTS_KEY, JSON.stringify(defaultProducts));
-            return defaultProducts;
+        }
+
+        // Trigger background sync if Supabase is active
+        setTimeout(() => {
+            syncProductsFromCloud();
+        }, 150);
+
+        return products;
+    }
+
+    // Async Fetch from Supabase Cloud
+    async function syncProductsFromCloud() {
+        const client = getSupabaseClient();
+        if (!client) return null;
+
+        try {
+            const { data, error } = await client
+                .from('products')
+                .select('*')
+                .eq('is_active', true)
+                .order('id', { ascending: true });
+
+            if (error) {
+                console.warn("[StudioStore] Cloud fetch error:", error.message);
+                return null;
+            }
+
+            if (data && data.length > 0) {
+                const mapped = data.map(mapFromSupabase);
+                localStorage.setItem(PRODUCTS_KEY, JSON.stringify(mapped));
+                // Notify window that products updated from cloud
+                window.dispatchEvent(new CustomEvent('studio:products-updated', { detail: mapped }));
+                return mapped;
+            }
+        } catch (err) {
+            console.warn("[StudioStore] Supabase sync error:", err);
+        }
+        return null;
+    }
+
+    // Test Supabase Connection
+    async function testSupabaseConnection(url, anonKey) {
+        if (!url || !anonKey || !window.supabase) {
+            return { success: false, message: "Please provide both Supabase Project URL and Anon Public Key." };
         }
         try {
-            return JSON.parse(stored);
-        } catch (e) {
-            return defaultProducts;
+            const testClient = window.supabase.createClient(url.trim(), anonKey.trim());
+            const { data, error } = await testClient.from('products').select('id').limit(1);
+            if (error) {
+                return { success: false, message: error.message };
+            }
+            return { success: true, message: "Connected to Supabase successfully!" };
+        } catch (err) {
+            return { success: false, message: err.message || "Failed to connect to Supabase." };
         }
     }
 
@@ -104,21 +222,235 @@ window.StudioStore = (function () {
         const stored = localStorage.getItem(SETTINGS_KEY);
         if (!stored) {
             const defaults = {
-                bankDetails: window.STUDIO_CONFIG.bankDetails,
-                shipping: window.STUDIO_CONFIG.shipping,
-                whatsappNumber: window.STUDIO_CONFIG.whatsappNumber
+                whatsappNumber: window.STUDIO_CONFIG.whatsappNumber || "94770000000",
+                supabaseUrl: window.STUDIO_CONFIG.supabase?.url || "",
+                supabaseAnonKey: window.STUDIO_CONFIG.supabase?.anonKey || "",
+                bankDetails: window.STUDIO_CONFIG.bankDetails || {},
+                shipping: window.STUDIO_CONFIG.shipping || {}
             };
             localStorage.setItem(SETTINGS_KEY, JSON.stringify(defaults));
             return defaults;
         }
         try {
-            return JSON.parse(stored);
+            const parsed = JSON.parse(stored);
+            if (!parsed.whatsappNumber && window.STUDIO_CONFIG.whatsappNumber) {
+                parsed.whatsappNumber = window.STUDIO_CONFIG.whatsappNumber;
+            }
+            if (!parsed.supabaseUrl && window.STUDIO_CONFIG.supabase?.url) {
+                parsed.supabaseUrl = window.STUDIO_CONFIG.supabase.url;
+                parsed.supabaseAnonKey = window.STUDIO_CONFIG.supabase.anonKey;
+            }
+            return parsed;
         } catch (e) {
             return window.STUDIO_CONFIG;
         }
     }
 
-    // Cart Operations
+    function getSettings() {
+        return initSettings();
+    }
+
+    function saveSettings(newSettings) {
+        const current = getSettings();
+        const updated = { ...current, ...newSettings };
+        localStorage.setItem(SETTINGS_KEY, JSON.stringify(updated));
+
+        // Re-evaluate client if credentials updated
+        if (newSettings.supabaseUrl || newSettings.supabaseAnonKey) {
+            supabaseClient = null;
+            getSupabaseClient();
+            syncProductsFromCloud();
+        }
+
+        return updated;
+    }
+
+    // Product CRUD Operations (Both Local and Cloud Synchronous)
+    async function createProduct(productData) {
+        const products = initProducts();
+        const maxId = products.reduce((max, p) => Math.max(max, typeof p.id === 'number' ? p.id : 0), 0);
+        const newId = maxId + 1;
+
+        const newProduct = {
+            id: newId,
+            title: productData.title || "Untitled Garment",
+            fabric: productData.fabric || "Linen",
+            priceLKR: parseFloat(productData.priceLKR) || 0,
+            priceUSD: parseFloat(productData.priceUSD) || parseFloat(((productData.priceLKR || 0) / 300).toFixed(2)),
+            image: productData.image || "https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio",
+            description: productData.description || "Handcrafted by women artisans in Sri Lanka.",
+            handFeel: productData.handFeel || "Breathable, lightweight tropical drape.",
+            sizes: productData.sizes && productData.sizes.length > 0 ? productData.sizes : ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
+            inventory: productData.inventory || { XS: 10, S: 10, M: 10, L: 10, XL: 10, "2XL": 5, "3XL": 5 },
+            createdAt: new Date().toISOString()
+        };
+
+        products.unshift(newProduct);
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+
+        // Sync with Cloud Database if connected
+        const client = getSupabaseClient();
+        if (client) {
+            try {
+                const row = mapToSupabase(newProduct);
+                const { data, error } = await client.from('products').insert([row]).select();
+                if (!error && data && data[0]) {
+                    newProduct.id = data[0].id;
+                    products[0] = mapFromSupabase(data[0]);
+                    localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+                }
+            } catch (err) {
+                console.error("[StudioStore] Supabase product insert error:", err);
+            }
+        }
+
+        window.dispatchEvent(new CustomEvent('studio:products-updated', { detail: products }));
+        return newProduct;
+    }
+
+    async function updateProduct(productId, productData) {
+        const products = initProducts();
+        const index = products.findIndex(p => p.id === productId);
+        if (index === -1) return null;
+
+        const current = products[index];
+        const updated = {
+            ...current,
+            ...productData,
+            id: current.id,
+            priceLKR: parseFloat(productData.priceLKR !== undefined ? productData.priceLKR : current.priceLKR),
+            priceUSD: parseFloat(productData.priceUSD !== undefined ? productData.priceUSD : current.priceUSD),
+            updatedAt: new Date().toISOString()
+        };
+
+        products[index] = updated;
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+
+        // Sync with Supabase
+        const client = getSupabaseClient();
+        if (client) {
+            try {
+                const row = mapToSupabase(updated);
+                await client.from('products').update(row).eq('id', productId);
+            } catch (err) {
+                console.error("[StudioStore] Supabase product update error:", err);
+            }
+        }
+
+        window.dispatchEvent(new CustomEvent('studio:products-updated', { detail: products }));
+        return updated;
+    }
+
+    async function deleteProduct(productId) {
+        let products = initProducts();
+        const beforeCount = products.length;
+        products = products.filter(p => p.id !== productId);
+        if (products.length === beforeCount) return false;
+
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+
+        // Sync with Supabase
+        const client = getSupabaseClient();
+        if (client) {
+            try {
+                await client.from('products').delete().eq('id', productId);
+            } catch (err) {
+                console.error("[StudioStore] Supabase product delete error:", err);
+            }
+        }
+
+        window.dispatchEvent(new CustomEvent('studio:products-updated', { detail: products }));
+        return true;
+    }
+
+    function resetDefaultProducts() {
+        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(defaultProducts));
+        window.dispatchEvent(new CustomEvent('studio:products-updated', { detail: defaultProducts }));
+        return defaultProducts;
+    }
+
+    function updateProductPrice(productId, priceLKR, priceUSD) {
+        return updateProduct(productId, { priceLKR, priceUSD });
+    }
+
+    function updateProductStock(productId, size, stock) {
+        const products = initProducts();
+        const product = products.find(p => p.id === productId);
+        if (product) {
+            if (!product.inventory) product.inventory = {};
+            product.inventory[size] = parseInt(stock, 10);
+            return updateProduct(productId, { inventory: product.inventory });
+        }
+        return null;
+    }
+
+    // WhatsApp Inquiry URL Builder
+    function buildWhatsAppInquiryUrl(product, size = 'M') {
+        const settings = getSettings();
+        const rawPhone = settings.whatsappNumber || window.STUDIO_CONFIG?.whatsappNumber || "94770000000";
+        const phone = rawPhone.replace(/[^0-9]/g, '');
+
+        const currency = window.currentCurrency || 'LKR';
+        const formattedPrice = window.formatPrice 
+            ? window.formatPrice(product.priceLKR, product.priceUSD) 
+            : (currency === 'LKR' ? `Rs. ${product.priceLKR.toLocaleString()}` : `$${product.priceUSD.toFixed(2)}`);
+
+        const siteUrl = window.location.href.split('#')[0];
+
+        const text = 
+`Hello 001studio! ✨
+I would like to inquire / purchase this garment:
+
+👗 *Garment*: ${product.title}
+🏷️ *Price*: ${formattedPrice}
+📏 *Size*: ${size}
+🧵 *Fabric*: ${product.fabric || 'Ethical Craft'}
+🔗 *Website*: ${siteUrl}
+
+Could you please confirm availability and guide me through the next steps? Thank you!`;
+
+        return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function openWhatsAppForProduct(product, size = 'M') {
+        const url = buildWhatsAppInquiryUrl(product, size);
+        window.open(url, '_blank');
+    }
+
+    function openGeneralWhatsAppChat() {
+        const settings = getSettings();
+        const rawPhone = settings.whatsappNumber || window.STUDIO_CONFIG?.whatsappNumber || "94770000000";
+        const phone = rawPhone.replace(/[^0-9]/g, '');
+        const text = "Hello 001studio! I am browsing your online showcase and would like to ask a few questions.";
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // 1-Click Store Backup & Restore
+    function exportBackup() {
+        return {
+            version: "2.0",
+            exportedAt: new Date().toISOString(),
+            store: "001studio",
+            products: initProducts(),
+            settings: getSettings()
+        };
+    }
+
+    function importBackup(backupData) {
+        if (!backupData || typeof backupData !== 'object') {
+            throw new Error("Invalid backup data format.");
+        }
+        if (Array.isArray(backupData.products)) {
+            localStorage.setItem(PRODUCTS_KEY, JSON.stringify(backupData.products));
+            window.dispatchEvent(new CustomEvent('studio:products-updated', { detail: backupData.products }));
+        }
+        if (backupData.settings && typeof backupData.settings === 'object') {
+            saveSettings(backupData.settings);
+        }
+        return true;
+    }
+
+    // Backward compatible Cart operations
     function getCart() {
         try {
             return JSON.parse(localStorage.getItem(CART_KEY)) || [];
@@ -179,7 +511,6 @@ window.StudioStore = (function () {
         return [];
     }
 
-    // Orders Operations
     function getOrders() {
         try {
             return JSON.parse(localStorage.getItem(ORDERS_KEY)) || [];
@@ -192,203 +523,29 @@ window.StudioStore = (function () {
         localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
     }
 
-    function createOrder(orderData) {
-        const orders = getOrders();
-        
-        // Generate stylish Sri Lanka order number
-        const randomDigits = Math.floor(10000 + Math.random() * 90000);
-        const orderNumber = `001-LK-${randomDigits}`;
-
-        const newOrder = {
-            id: 'ord_' + Date.now(),
-            orderNumber: orderNumber,
-            createdAt: new Date().toISOString(),
-            status: orderData.paymentMethod === 'COD' ? 'Confirmed (COD)' : 'Awaiting Slip Verification',
-            paymentStatus: orderData.paymentMethod === 'COD' ? 'Pending (COD)' : 'Verification Required',
-            ...orderData
-        };
-
-        orders.unshift(newOrder);
-        saveOrders(orders);
-
-        // Deduct inventory
-        deductInventory(orderData.items);
-
-        // Clear cart after placing order
-        clearCart();
-
-        return newOrder;
-    }
-
-    function updateOrderStatus(orderId, newStatus, courierTrackingNo = '') {
-        const orders = getOrders();
-        const order = orders.find(o => o.id === orderId || o.orderNumber === orderId);
-        if (order) {
-            order.status = newStatus;
-            if (courierTrackingNo) {
-                order.courierTrackingNo = courierTrackingNo;
-            }
-            if (newStatus.toLowerCase().includes('paid') || newStatus.toLowerCase().includes('verified')) {
-                order.paymentStatus = 'Verified & Paid';
-            }
-            saveOrders(orders);
-            return order;
-        }
-        return null;
-    }
-
-    // Inventory Control
-    function deductInventory(items) {
-        const products = initProducts();
-        items.forEach(item => {
-            const product = products.find(p => p.id === item.id);
-            if (product && product.inventory && product.inventory[item.size]) {
-                product.inventory[item.size] = Math.max(0, product.inventory[item.size] - item.quantity);
-            }
-        });
-        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-    }
-
-    function updateProductPrice(productId, priceLKR, priceUSD) {
-        const products = initProducts();
-        const product = products.find(p => p.id === productId);
-        if (product) {
-            product.priceLKR = parseFloat(priceLKR);
-            product.priceUSD = parseFloat(priceUSD);
-            localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-            return product;
-        }
-        return null;
-    }
-
-    function updateProductStock(productId, size, stock) {
-        const products = initProducts();
-        const product = products.find(p => p.id === productId);
-        if (product) {
-            if (!product.inventory) product.inventory = {};
-            product.inventory[size] = parseInt(stock, 10);
-            localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-            return product;
-        }
-        return null;
-    }
-
-    // Product Full CRUD Operations
-    function createProduct(productData) {
-        const products = initProducts();
-        const maxId = products.reduce((max, p) => Math.max(max, typeof p.id === 'number' ? p.id : 0), 0);
-        const newId = maxId + 1;
-
-        const newProduct = {
-            id: newId,
-            title: productData.title || "Untitled Garment",
-            fabric: productData.fabric || "Linen",
-            priceLKR: parseFloat(productData.priceLKR) || 0,
-            priceUSD: parseFloat(productData.priceUSD) || parseFloat(((productData.priceLKR || 0) / 300).toFixed(2)),
-            image: productData.image || "https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio",
-            description: productData.description || "Handcrafted by women artisans in Sri Lanka.",
-            handFeel: productData.handFeel || "Breathable, lightweight tropical drape.",
-            sizes: productData.sizes && productData.sizes.length > 0 ? productData.sizes : ["XS", "S", "M", "L", "XL", "2XL", "3XL"],
-            inventory: productData.inventory || { XS: 10, S: 10, M: 10, L: 10, XL: 10, "2XL": 5, "3XL": 5 },
-            createdAt: new Date().toISOString()
-        };
-
-        products.unshift(newProduct);
-        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-        return newProduct;
-    }
-
-    function updateProduct(productId, productData) {
-        const products = initProducts();
-        const index = products.findIndex(p => p.id === productId);
-        if (index === -1) return null;
-
-        const current = products[index];
-        const updated = {
-            ...current,
-            ...productData,
-            id: current.id,
-            priceLKR: parseFloat(productData.priceLKR !== undefined ? productData.priceLKR : current.priceLKR),
-            priceUSD: parseFloat(productData.priceUSD !== undefined ? productData.priceUSD : current.priceUSD),
-            updatedAt: new Date().toISOString()
-        };
-
-        products[index] = updated;
-        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-        return updated;
-    }
-
-    function deleteProduct(productId) {
-        let products = initProducts();
-        const beforeCount = products.length;
-        products = products.filter(p => p.id !== productId);
-        if (products.length === beforeCount) return false;
-        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
-        return true;
-    }
-
-    function resetDefaultProducts() {
-        localStorage.setItem(PRODUCTS_KEY, JSON.stringify(defaultProducts));
-        return defaultProducts;
-    }
-
-    // Settings Operations
-    function getSettings() {
-        return initSettings();
-    }
-
-    function saveSettings(newSettings) {
-        localStorage.setItem(SETTINGS_KEY, JSON.stringify(newSettings));
-        return newSettings;
-    }
-
-    // 1-Click Store Backup & Restore
-    function exportBackup() {
-        return {
-            version: "1.0",
-            exportedAt: new Date().toISOString(),
-            store: "001studio",
-            products: initProducts(),
-            orders: getOrders(),
-            settings: getSettings()
-        };
-    }
-
-    function importBackup(backupData) {
-        if (!backupData || typeof backupData !== 'object') {
-            throw new Error("Invalid backup data format.");
-        }
-        if (Array.isArray(backupData.products)) {
-            localStorage.setItem(PRODUCTS_KEY, JSON.stringify(backupData.products));
-        }
-        if (Array.isArray(backupData.orders)) {
-            saveOrders(backupData.orders);
-        }
-        if (backupData.settings && typeof backupData.settings === 'object') {
-            saveSettings(backupData.settings);
-        }
-        return true;
-    }
-
     return {
         getProducts: initProducts,
+        syncProductsFromCloud,
+        isCloudConnected,
+        testSupabaseConnection,
         createProduct,
         updateProduct,
         deleteProduct,
         resetDefaultProducts,
         updateProductPrice,
         updateProductStock,
+        getSettings,
+        saveSettings,
+        buildWhatsAppInquiryUrl,
+        openWhatsAppForProduct,
+        openGeneralWhatsAppChat,
+        exportBackup,
+        importBackup,
         getCart,
         addToCart,
         updateCartItemQuantity,
         removeCartItem,
         clearCart,
-        getOrders,
-        createOrder,
-        updateOrderStatus,
-        getSettings,
-        saveSettings,
-        exportBackup,
-        importBackup
+        getOrders
     };
 })();
