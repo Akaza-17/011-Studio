@@ -331,6 +331,23 @@
         .item-tilt-card:hover .item-float-badge {
             transform: translateZ(32px) translateY(-2px);
         }
+
+        /* Owner-Only Admin Portal Visibility (Hidden from regular customers) */
+        .admin-only-btn {
+            display: none !important;
+        }
+        body.admin-mode-active .admin-only-btn#nav-admin-btn {
+            display: inline-flex !important;
+        }
+        body.admin-mode-active .admin-only-btn#mobile-admin-btn {
+            display: flex !important;
+        }
+        body.admin-mode-active .admin-only-btn#hero-admin-btn {
+            display: inline-flex !important;
+        }
+        body.admin-mode-active .admin-only-btn#admin-portal-trigger {
+            display: inline-flex !important;
+        }
     </style>
 </head>
 <body class="bg-[#F9F7F5] text-[#1A1A1A] antialiased selection:bg-[#C5A880] selection:text-white">
@@ -379,8 +396,8 @@
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>
 
-                <!-- Admin Access Button -->
-                <button id="nav-admin-btn" class="text-xs bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white border border-[#D5CCBE] px-3 py-1.5 rounded-full transition-all flex items-center space-x-1.5 font-bold cursor-pointer" title="Store Manager Portal">
+                <!-- Admin Access Button (Owner Only) -->
+                <button id="nav-admin-btn" class="admin-only-btn text-xs bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white border border-[#D5CCBE] px-3 py-1.5 rounded-full transition-all flex items-center space-x-1.5 font-bold cursor-pointer" title="Store Manager Portal">
                     <i class="fa-solid fa-lock text-[10px]"></i>
                     <span class="hidden sm:inline">Admin</span>
                 </button>
@@ -404,7 +421,7 @@
                     <i class="fa-brands fa-whatsapp text-lg"></i>
                     <span>Chat on WhatsApp</span>
                 </button>
-                <button id="mobile-admin-btn" class="mobile-link text-left text-[#736B63] hover:text-[#1A1A1A] font-semibold flex items-center space-x-2">
+                <button id="mobile-admin-btn" class="admin-only-btn mobile-link text-left text-[#736B63] hover:text-[#1A1A1A] font-semibold flex items-center space-x-2">
                     <i class="fa-solid fa-lock text-sm"></i>
                     <span>Store Admin Portal</span>
                 </button>
@@ -471,8 +488,8 @@
                         <span id="hero-cart-badge" class="absolute -top-1 -right-1 bg-[#1A1A1A] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold shadow-md">0</span>
                     </button>
 
-                    <!-- Admin Portal Button -->
-                    <button id="hero-admin-btn" class="w-10 h-10 rounded-full bg-[#F4F1EA] hover:bg-white border border-[#D5CCBE] flex items-center justify-center text-[#736B63] hover:text-[#1A1A1A] transition-all active:scale-95 hidden sm:flex shadow-sm cursor-pointer" title="Admin Portal">
+                    <!-- Admin Portal Button (Owner Only) -->
+                    <button id="hero-admin-btn" class="admin-only-btn w-10 h-10 rounded-full bg-[#F4F1EA] hover:bg-white border border-[#D5CCBE] flex items-center justify-center text-[#736B63] hover:text-[#1A1A1A] transition-all active:scale-95 hidden sm:flex shadow-sm cursor-pointer" title="Admin Portal">
                         <i class="fa-solid fa-lock text-xs"></i>
                     </button>
 
@@ -1184,7 +1201,7 @@
                 <p class="text-xs text-[#736B63] mt-1">Enter passkey to manage garments & showcase settings.</p>
             </div>
             <div class="pt-2">
-                <input type="password" id="admin-passkey-input" placeholder="Passkey (Default: 001admin)" class="w-full text-center tracking-widest text-sm bg-white border border-[#D5CCBE] rounded-xl py-3 outline-none focus:border-[#1A1A1A] font-semibold text-[#1A1A1A]">
+                <input type="password" id="admin-passkey-input" class="w-full text-center tracking-widest text-sm bg-white border border-[#D5CCBE] rounded-xl py-3 outline-none focus:border-[#1A1A1A] font-semibold text-[#1A1A1A]" autocomplete="current-password">
             </div>
             <div class="flex items-center space-x-2 pt-2">
                 <button type="button" id="admin-login-cancel-btn" class="flex-1 bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#736B63] py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer">
@@ -1215,9 +1232,15 @@
                     <button class="admin-tab-btn px-4 py-1.5 rounded-full text-[#736B63] hover:text-[#1A1A1A] transition-all cursor-pointer" data-tab="orders">Customer Orders</button>
                 </div>
 
-                <button id="admin-close" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
+                <div class="flex items-center space-x-2">
+                    <button id="admin-lock-btn" class="text-xs bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#736B63] hover:text-white px-3 py-1.5 rounded-full transition-all flex items-center space-x-1.5 cursor-pointer" title="Lock Portal and Sign Out">
+                        <i class="fa-solid fa-lock text-[10px]"></i>
+                        <span>Lock</span>
+                    </button>
+                    <button id="admin-close" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
             </div>
 
             <!-- Admin Body -->
@@ -1696,7 +1719,7 @@
                     <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
                     <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
                     <a href="#" class="hover:text-white transition-colors">Shipping & Returns</a>
-                    <button id="admin-portal-trigger" class="hover:text-[#C5A880] transition-colors flex items-center space-x-1.5 font-semibold text-[#D5CCBE] cursor-pointer">
+                    <button id="admin-portal-trigger" class="admin-only-btn hover:text-[#C5A880] transition-colors flex items-center space-x-1.5 font-semibold text-[#D5CCBE] cursor-pointer">
                         <i class="fa-solid fa-lock text-[10px]"></i>
                         <span>Admin</span>
                     </button>
@@ -2366,6 +2389,70 @@
             // Initialize Checkout & Admin engines
             if (window.StudioCheckout) window.StudioCheckout.init();
             if (window.StudioAdmin) window.StudioAdmin.init();
+
+            // Owner-Only Admin Portal Visibility Management
+            function setupOwnerAdminMode() {
+                const params = new URLSearchParams(window.location.search);
+                const adminParam = params.get('admin');
+                const adminHash = window.location.hash.toLowerCase() === '#admin';
+                const storedAdminMode = localStorage.getItem('001_admin_mode') === 'true';
+
+                // Explicitly disable/hide admin mode if visiting with ?admin=false or ?admin=0 or ?admin=hide
+                if (adminParam === 'false' || adminParam === '0' || adminParam === 'hide') {
+                    localStorage.removeItem('001_admin_mode');
+                    document.body.classList.remove('admin-mode-active');
+                    return;
+                }
+
+                // If URL has ?admin=1 or #admin or owner already activated on this device
+                if (adminParam === '1' || adminParam === 'true' || adminHash || storedAdminMode) {
+                    document.body.classList.add('admin-mode-active');
+                    localStorage.setItem('001_admin_mode', 'true');
+
+                    // If directly requested in URL or hash, prompt login
+                    if (adminParam === '1' || adminParam === 'true' || adminHash) {
+                        setTimeout(() => {
+                            if (window.StudioAdmin) window.StudioAdmin.open();
+                        }, 500);
+                    }
+                }
+
+                // Secret Owner Gesture: Triple-click on the "001STUDIO" logo
+                let logoClicks = 0;
+                let logoClickTimeout = null;
+                document.querySelectorAll('a[href="#home"]').forEach(logo => {
+                    logo.addEventListener('click', (e) => {
+                        logoClicks++;
+                        clearTimeout(logoClickTimeout);
+                        if (logoClicks >= 3) {
+                            e.preventDefault();
+                            logoClicks = 0;
+                            document.body.classList.add('admin-mode-active');
+                            localStorage.setItem('001_admin_mode', 'true');
+                            if (window.showToast) window.showToast('Store Owner Admin Mode Unlocked', 'success');
+                            if (window.StudioAdmin) window.StudioAdmin.open();
+                        } else {
+                            logoClickTimeout = setTimeout(() => {
+                                logoClicks = 0;
+                            }, 800);
+                        }
+                    });
+                });
+
+                // Secret Owner Keyboard Shortcut: Ctrl+Shift+A or Alt+A
+                window.addEventListener('keydown', (e) => {
+                    if ((e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) ||
+                        (e.altKey && (e.key === 'a' || e.key === 'A'))) {
+                        e.preventDefault();
+                        document.body.classList.add('admin-mode-active');
+                        localStorage.setItem('001_admin_mode', 'true');
+                        if (window.showToast) window.showToast('Store Owner Admin Mode Unlocked', 'info');
+                        if (window.StudioAdmin) window.StudioAdmin.open();
+                    }
+                });
+            }
+
+            setupOwnerAdminMode();
 
             // Mobile menu toggle
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');

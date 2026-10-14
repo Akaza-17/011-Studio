@@ -24,8 +24,8 @@ window.StudioAdmin = (function () {
     function openLoginModal() {
         const modal = document.getElementById('admin-login-modal');
         if (!modal) {
-            const fallback = prompt("Enter 001studio Admin Passkey (Default: 001admin):");
-            if (fallback === (window.STUDIO_CONFIG?.adminPasskey || '001admin')) {
+            const fallback = prompt("Enter 001studio Admin Passkey:");
+            if (fallback === (window.STUDIO_CONFIG?.adminPasskey || 'Studio001@')) {
                 isAuthenticated = true;
                 openAdminModal();
             }
@@ -50,7 +50,7 @@ window.StudioAdmin = (function () {
     function verifyPasskey() {
         const input = document.getElementById('admin-passkey-input');
         const passkey = input ? input.value.trim() : '';
-        const correctPasskey = window.STUDIO_CONFIG?.adminPasskey || '001admin';
+        const correctPasskey = window.STUDIO_CONFIG?.adminPasskey || 'Studio001@';
 
         if (passkey === correctPasskey) {
             isAuthenticated = true;
@@ -483,6 +483,11 @@ window.StudioAdmin = (function () {
         document.getElementById('mobile-admin-btn')?.addEventListener('click', authenticate);
         document.getElementById('hero-admin-btn')?.addEventListener('click', authenticate);
         document.getElementById('admin-close')?.addEventListener('click', closeAdminModal);
+        document.getElementById('admin-lock-btn')?.addEventListener('click', () => {
+            isAuthenticated = false;
+            closeAdminModal();
+            window.showToast?.("Admin Portal Locked", "info");
+        });
 
         // Passkey Login Modal Listeners
         document.getElementById('admin-login-submit-btn')?.addEventListener('click', verifyPasskey);

@@ -66,5 +66,5 @@ window.STUDIO_CONFIG = {
     },
 
     // Admin Passkey for internal store dashboard
-    adminPasskey: "001admin"
+    adminPasskey: "Studio001@"
 };

@@ -66,12 +66,25 @@ Could you please confirm availability and guide me through the next steps? Thank
 
 ---
 
-## 🛠️ Non-Technical Store Management (Garment CRUD)
+## 🔐 Owner-Only Store Management (Garment CRUD)
 
-Anyone can add, edit, or delete garments directly through the website without touching any code:
+The Admin Portal is **completely hidden from ordinary visitors and customers**. Only you (the store owner) can reveal and unlock it:
 
-1. Click the **Admin** button in the top navigation bar or the footer.
-2. Enter the passkey: `001admin` (or your custom passkey).
+### 🔑 How to Reveal the Admin Portal (Owner Only)
+Choose any of these convenient methods to reveal the Admin Portal:
+
+1. **Secret URL Parameter (Recommended for Mobile & PC)**:
+   - Visit: `https://your-site.netlify.app/?admin=1` (or `#admin`)
+   - Once activated, your browser **remembers your device** so you won't need to type the parameter again.
+2. **Secret Brand Gesture (Quick on Phone & PC)**:
+   - **Triple-click (tap 3 times)** the `001STUDIO` logo in the top navigation bar or hero card capsule.
+3. **Keyboard Shortcut (Desktop)**:
+   - Press `Ctrl + Shift + A` (or `Alt + A`) anywhere on the page.
+
+### 🛡️ Unlocking the Admin Portal
+1. Click the **Admin** button (now visible in the top navbar, mobile menu, hero pill bar, or footer).
+2. Enter the secure store owner passkey: **`Studio001@`**
+   *(Note: The input field placeholder has been removed for privacy & security).*
 3. The **Garments & Showcase** tab opens automatically:
    - **Add New Garment**: Click **"+ Add New Garment"**.
      - Title, Fabric category (Linen, Cotton, Poly, Silk, etc.)
@@ -84,6 +97,9 @@ Anyone can add, edit, or delete garments directly through the website without to
    - **Delete Garment**: Click **"Delete"** with a confirmation prompt.
    - **Search Filter**: Type any keyword into the admin search bar to find garments instantly.
    - **1-Click Backup Export**: Download a full JSON backup file of your product catalog anytime.
+4. **Locking / Re-hiding**:
+   - Tap **"Lock"** in the admin header to sign out and lock the portal.
+   - To hide the buttons again completely on a device, simply visit `https://your-site.netlify.app/?admin=false`.
 
 ---
 
@@ -97,7 +113,7 @@ By default, the website saves changes locally. Connecting a **free Supabase data
 4. In your Supabase Dashboard, go to **Project Settings -> API**:
    - Copy **Project URL** (e.g. `https://xyzcompany.supabase.co`)
    - Copy **anon / public key** (`eyJhbGci...`)
-5. Open your website -> Click **Admin** (`001admin`) -> Click **"WhatsApp & Cloud Sync"** tab:
+5. Open your website -> Reveal Admin (`?admin=1` or triple-click logo) -> Unlock (`Studio001@`) -> Click **"WhatsApp & Cloud Sync"** tab:
    - Paste your **WhatsApp phone number** (e.g. `94771234567`)
    - Paste your **Supabase URL** and **Anon Key**
    - Click **"Test Connection"** to verify
