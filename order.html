@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Status | 001studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/output.min.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <style>
+        body { background-color: #F9F7F5; color: #1A1A1A; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="bg-white border-b border-[#EAE5DC] px-6 py-4">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <a href="index.html" class="serif-heading text-xl font-bold tracking-[0.25em] text-[#1A1A1A]">
+                001<span class="font-normal text-[#9E8058]">STUDIO</span>
+            </a>
+            <div class="flex items-center space-x-5 text-xs font-semibold text-[#736B63]">
+                <a href="index.html" class="hover:text-[#1A1A1A]">Home</a>
+                <a href="products.html" class="hover:text-[#1A1A1A]">Products</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-2xl w-full mx-auto p-4 sm:p-8">
+        <div id="order-loading" class="bg-white rounded-3xl p-8 border border-[#EAE5DC] text-center space-y-3 shadow-sm">
+            <i class="fa-solid fa-circle-notch fa-spin text-2xl text-[#C5A880]"></i>
+            <p class="text-sm text-[#736B63]">Loading order details...</p>
+        </div>
+
+        <div id="order-error" class="hidden bg-white rounded-3xl p-8 border border-rose-200 text-center space-y-3 shadow-sm">
+            <i class="fa-solid fa-circle-exclamation text-2xl text-rose-500"></i>
+            <h1 class="serif-heading text-2xl font-bold">Order Not Found</h1>
+            <p id="order-error-msg" class="text-xs text-[#736B63]">Please check your tracking link.</p>
+            <a href="index.html" class="inline-block bg-[#1A1A1A] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-full mt-2">Return to Storefront</a>
+        </div>
+
+        <div id="order-card" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE5DC] shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#EAE5DC]">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-[#9E8058] font-bold">Order Tracking</span>
+                    <h1 id="ord-number" class="serif-heading text-3xl font-bold text-[#1A1A1A]">001-00000</h1>
+                    <p id="ord-date" class="text-xs text-[#736B63] mt-0.5"></p>
+                </div>
+                <span id="ord-status-badge" class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider"></span>
+            </div>
+
+            <div id="ord-pending-note" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900">
+                <i class="fa-solid fa-clock mr-1.5"></i>
+                If you just completed payment, this page will update automatically once the gateway confirms it.
+            </div>
+
+            <div class="space-y-3">
+                <h2 class="text-xs font-bold uppercase tracking-wider text-[#736B63]">Items</h2>
+                <div id="ord-items" class="divide-y divide-[#EAE5DC]"></div>
+            </div>
+
+            <div class="bg-[#F9F7F5] rounded-2xl p-4 space-y-2 text-xs">
+                <div class="flex justify-between text-[#736B63]"><span>Customer</span><strong id="ord-customer" class="text-[#1A1A1A]"></strong></div>
+                <div class="flex justify-between text-[#736B63]"><span>Delivery District</span><strong id="ord-district" class="text-[#1A1A1A]"></strong></div>
+                <div class="flex justify-between text-[#736B63]"><span>Payment Method</span><strong id="ord-method" class="text-[#1A1A1A]"></strong></div>
+                <div class="flex justify-between text-[#736B63]"><span>Subtotal</span><span id="ord-subtotal"></span></div>
+                <div class="flex justify-between text-[#736B63]"><span>Shipping</span><span id="ord-shipping"></span></div>
+                <div class="flex justify-between pt-2 border-t border-[#EAE5DC] text-sm font-bold text-[#1A1A1A]">
+                    <span>Total (LKR)</span>
+                    <span id="ord-total" class="serif-heading text-xl"></span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id') || '';
+
+            const statusLabels = {
+                pending_payment: ['Awaiting Payment', 'bg-amber-100 text-amber-800'],
+                paid: ['Paid', 'bg-emerald-100 text-emerald-800'],
+                confirmed_cod: ['COD Confirmed', 'bg-amber-100 text-amber-800'],
+                awaiting_bank_transfer: ['Awaiting Bank Verification', 'bg-blue-100 text-blue-800'],
+                shipped: ['Shipped', 'bg-indigo-100 text-indigo-800'],
+                delivered: ['Delivered', 'bg-emerald-100 text-emerald-800'],
+                failed: ['Payment Failed', 'bg-rose-100 text-rose-800'],
+                cancelled: ['Cancelled', 'bg-slate-200 text-slate-700'],
+                expired: ['Expired', 'bg-slate-200 text-slate-700'],
+                refunded: ['Refunded', 'bg-purple-100 text-purple-800']
+            };
+
+            const methodLabels = {
+                card: 'Card / Online Banking (PayHere)',
+                cod: 'Cash on Delivery (COD)',
+                bank_transfer: 'Direct Bank Transfer',
+                koko: 'KOKO',
+                mintpay: 'Mintpay'
+            };
+
+            function esc(s) {
+                return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+
+            async function loadOrder() {
+                if (!id) {
+                    document.getElementById('order-loading').classList.add('hidden');
+                    document.getElementById('order-error').classList.remove('hidden');
+                    return;
+                }
+                try {
+                    const res = await fetch(`api/order-status.php?id=${encodeURIComponent(id)}`, { cache: 'no-store' });
+                    const data = await res.json();
+                    if (!res.ok || !data.order) throw new Error(data.error || 'Order not found');
+
+                    const o = data.order;
+                    document.getElementById('order-loading').classList.add('hidden');
+                    document.getElementById('order-card').classList.remove('hidden');
+
+                    document.getElementById('ord-number').textContent = o.orderNo;
+                    document.getElementById('ord-date').textContent = new Date(o.createdAt).toLocaleString('en-GB');
+                    document.getElementById('ord-customer').textContent = o.customerName;
+                    document.getElementById('ord-district').textContent = o.district;
+                    document.getElementById('ord-method').textContent = methodLabels[o.paymentMethod] || o.paymentMethod;
+                    document.getElementById('ord-subtotal').textContent = `Rs. ${Number(o.subtotalLKR).toLocaleString()}`;
+                    document.getElementById('ord-shipping').textContent = o.shippingLKR === 0 ? 'FREE' : `Rs. ${Number(o.shippingLKR).toLocaleString()}`;
+                    document.getElementById('ord-total').textContent = `Rs. ${Number(o.totalLKR).toLocaleString()}`;
+
+                    const [label, cls] = statusLabels[o.status] || [o.status, 'bg-slate-100 text-slate-700'];
+                    const badge = document.getElementById('ord-status-badge');
+                    badge.textContent = label;
+                    badge.className = `px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${cls}`;
+
+                    document.getElementById('ord-pending-note').classList.toggle('hidden', o.status !== 'pending_payment');
+
+                    const itemsEl = document.getElementById('ord-items');
+                    itemsEl.innerHTML = o.items.map(i => `
+                        <div class="py-3 flex justify-between items-center text-xs">
+                            <div>
+                                <p class="font-semibold text-[#1A1A1A]">${esc(i.title)}</p>
+                                <p class="text-[#736B63]">Size: ${esc(i.size)} &times; ${Number(i.qty)}</p>
+                            </div>
+                            <span class="font-semibold text-[#1A1A1A]">Rs. ${(Number(i.unitPriceLKR) * Number(i.qty)).toLocaleString()}</span>
+                        </div>
+                    `).join('');
+
+                    if (o.status === 'pending_payment') {
+                        setTimeout(loadOrder, 4000);
+                    }
+                } catch (err) {
+                    document.getElementById('order-loading').classList.add('hidden');
+                    document.getElementById('order-error').classList.remove('hidden');
+                    document.getElementById('order-error-msg').textContent = err.message;
+                }
+            }
+
+            loadOrder();
+        })();
+    </script>
+</body>
+</html>

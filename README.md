@@ -80,8 +80,8 @@ Access the dedicated Admin Dashboard directly via its private URL:
 
 ### 🛡️ Unlocking the Admin Dashboard
 1. Open the Admin URL above.
-2. Enter the store owner passkey: **`Studio001@`**
-3. Click **"Unlock Portal"**. The **Garments & Showcase** dashboard opens immediately:
+2. Sign in with the administrator email and password configured via `php database/setup_admin.php`.
+3. Click **"Sign In"**. The **Garments & Showcase** dashboard opens immediately:
    - **Add New Garment**: Click **"+ Add New Garment"**.
      - Title, Fabric category (Linen, Cotton, Poly, Silk, etc.)
      - Price in LKR (USD is calculated automatically)

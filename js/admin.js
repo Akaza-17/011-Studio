@@ -6,45 +6,35 @@
 
 window.StudioAdmin = (function () {
     let isAuthenticated = false;
-    let selectedOrderForModal = null;
+    let adminProducts = [];
+    let adminOrders = [];
     let currentUploadedImageDataUrl = null;
     let inventorySearchQuery = '';
 
-    function init() {
+    async function init() {
         setupEventListeners();
-
-        // Restore active session if already authenticated in this tab
-        if (sessionStorage.getItem('001_admin_authenticated') === 'true') {
-            isAuthenticated = true;
-            document.body.classList.add('admin-mode-active');
-        }
-
-        // Listen for live cloud product updates
-        window.addEventListener('studio:products-updated', () => {
-            if (isAuthenticated) {
-                renderInventoryTable();
+        try {
+            const session = await window.StudioStore.adminApi.checkSession();
+            if (session.authenticated) {
+                isAuthenticated = true;
+                document.body.classList.add('admin-mode-active');
+                await openAdminModal();
+                return;
             }
-        });
+        } catch (e) { /* not authenticated */ }
+        openLoginModal();
     }
 
     function openLoginModal() {
         const modal = document.getElementById('admin-login-modal');
-        if (!modal) {
-            const fallback = prompt("Enter 001studio Admin Passkey:");
-            if (fallback === (window.STUDIO_CONFIG?.adminPasskey || 'Studio001@')) {
-                isAuthenticated = true;
-                sessionStorage.setItem('001_admin_authenticated', 'true');
-                document.body.classList.add('admin-mode-active');
-                openAdminModal();
-            }
-            return;
-        }
-        const input = document.getElementById('admin-passkey-input');
-        if (input) input.value = '';
+        if (!modal) return;
+        const emailInp = document.getElementById('admin-email-input');
+        const passInp = document.getElementById('admin-password-input');
+        if (passInp) passInp.value = '';
         modal.classList.remove('hidden');
         setTimeout(() => {
             modal.classList.remove('opacity-0');
-            input?.focus();
+            (emailInp?.value ? passInp : emailInp)?.focus();
         }, 10);
     }
 
@@ -55,28 +45,46 @@ window.StudioAdmin = (function () {
         setTimeout(() => modal.classList.add('hidden'), 300);
     }
 
-    function verifyPasskey() {
-        const input = document.getElementById('admin-passkey-input');
-        const passkey = input ? input.value.trim() : '';
-        const correctPasskey = window.STUDIO_CONFIG?.adminPasskey || 'Studio001@';
+    async function handleLoginSubmit(e) {
+        if (e) e.preventDefault();
+        const emailInp = document.getElementById('admin-email-input');
+        const passInp = document.getElementById('admin-password-input');
+        const submitBtn = document.getElementById('admin-login-submit-btn');
 
-        if (passkey === correctPasskey) {
+        const email = emailInp ? emailInp.value.trim() : '';
+        const password = passInp ? passInp.value : '';
+
+        if (!email || !password) {
+            window.showToast?.('Please enter both email and password.', 'error');
+            return;
+        }
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+        }
+
+        try {
+            await window.StudioStore.adminApi.login(email, password);
             isAuthenticated = true;
-            sessionStorage.setItem('001_admin_authenticated', 'true');
             document.body.classList.add('admin-mode-active');
             closeLoginModal();
-            window.showToast?.("Admin Access Granted", "success");
-            openAdminModal();
-        } else {
-            window.showToast?.("Invalid passkey. Access denied.", "error");
-            if (input) {
-                input.value = '';
-                input.focus();
+            window.showToast?.('Admin Access Granted', 'success');
+            await openAdminModal();
+        } catch (err) {
+            window.showToast?.(err.message || 'Invalid credentials.', 'error');
+            if (passInp) {
+                passInp.value = '';
+                passInp.focus();
+            }
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign In';
             }
         }
     }
 
-    // Authenticate Admin with Passkey
     function authenticate() {
         if (isAuthenticated) {
             openAdminModal();
@@ -85,10 +93,29 @@ window.StudioAdmin = (function () {
         openLoginModal();
     }
 
-    // Open Admin Modal (Default to Garments Catalog)
-    function openAdminModal() {
+    async function refreshAdminData() {
+        const [prodRes, ordRes] = await Promise.all([
+            window.StudioStore.adminApi.getProducts(),
+            window.StudioStore.adminApi.getOrders('ALL')
+        ]);
+        adminProducts = prodRes.products || [];
+        adminOrders = ordRes.orders || [];
+    }
+
+    async function openAdminModal() {
         const modal = document.getElementById('admin-modal');
         if (!modal) return;
+
+        try {
+            await refreshAdminData();
+        } catch (err) {
+            if (err.status === 401) {
+                isAuthenticated = false;
+                openLoginModal();
+                return;
+            }
+            window.showToast?.(err.message || 'Failed to load admin data', 'error');
+        }
 
         renderDashboardMetrics();
         renderInventoryTable();
@@ -127,13 +154,11 @@ window.StudioAdmin = (function () {
         }, 300);
     }
 
-    // Render Metrics
     function renderDashboardMetrics() {
-        const products = window.StudioStore.getProducts();
-        const orders = window.StudioStore.getOrders();
-        const isCloud = window.StudioStore.isCloudConnected();
+        const products = adminProducts.length ? adminProducts : window.StudioStore.getProducts();
+        const orders = adminOrders;
 
-        const elTotalProd = document.getElementById('metric-total-orders'); // Reused / updated
+        const elTotalProd = document.getElementById('metric-total-orders');
         const elSyncStatus = document.getElementById('metric-pending-slips');
         const elWhatsapp = document.getElementById('metric-pending-cod');
         const elSales = document.getElementById('metric-total-sales');
@@ -142,25 +167,24 @@ window.StudioAdmin = (function () {
 
         if (elTotalProd) elTotalProd.textContent = products.length;
         if (elSyncStatus) {
-            elSyncStatus.textContent = isCloud ? "Supabase Cloud" : "Local Storage";
-            elSyncStatus.className = `serif-heading text-lg font-bold ${isCloud ? 'text-emerald-700' : 'text-amber-600'}`;
+            elSyncStatus.textContent = 'PHP + MySQL Live';
+            elSyncStatus.className = 'serif-heading text-lg font-bold text-emerald-700';
         }
         if (elWhatsapp) {
-            elWhatsapp.textContent = settings.whatsappNumber ? `+${settings.whatsappNumber.replace(/[^0-9]/g, '')}` : "Not Set";
-            elWhatsapp.className = "serif-heading text-base font-bold text-[#1A1A1A]";
+            elWhatsapp.textContent = settings.whatsappNumber ? `+${settings.whatsappNumber.replace(/[^0-9]/g, '')}` : 'Not Set';
+            elWhatsapp.className = 'serif-heading text-base font-bold text-[#1A1A1A]';
         }
         if (elSales) {
-            const totalStock = products.reduce((sum, p) => {
-                const inv = p.inventory || {};
-                return sum + Object.values(inv).reduce((a, b) => a + (Number(b) || 0), 0);
-            }, 0);
-            elSales.textContent = `${totalStock} Units`;
+            const paidTotal = orders
+                .filter(o => ['paid', 'shipped', 'delivered', 'confirmed_cod'].includes(o.status))
+                .reduce((sum, o) => sum + Number(o.totalAmountLKR || 0), 0);
+            elSales.textContent = `Rs. ${paidTotal.toLocaleString()}`;
         }
     }
 
     // Render Inventory Table with Full Visual CRUD & Quick Controls
     function renderInventoryTable() {
-        const allProducts = window.StudioStore.getProducts();
+        const allProducts = adminProducts.length ? adminProducts : window.StudioStore.getProducts();
         const tbody = document.getElementById('admin-inventory-tbody');
         if (!tbody) return;
 
@@ -264,15 +288,17 @@ window.StudioAdmin = (function () {
                     inventory[sz] = parseInt(inp.value, 10) || 0;
                 });
 
-                await window.StudioStore.updateProduct(prodId, {
-                    priceLKR: newPrice,
-                    priceUSD: parseFloat((newPrice / 300).toFixed(2)),
-                    inventory
-                });
-
-                window.showToast?.(`Garment #${prodId} updated and synced!`, 'success');
-                if (typeof window.renderProducts === 'function') {
-                    window.renderProducts();
+                try {
+                    await window.StudioStore.adminApi.updateProduct({
+                        id: prodId,
+                        priceLKR: newPrice,
+                        priceUSD: parseFloat((newPrice / 300).toFixed(2)),
+                        inventory
+                    });
+                    await refreshAdminData();
+                    window.showToast?.(`Garment #${prodId} updated in MySQL!`, 'success');
+                } catch (err) {
+                    window.showToast?.(err.message || 'Update failed', 'error');
                 }
             });
         });
@@ -289,15 +315,17 @@ window.StudioAdmin = (function () {
         tbody.querySelectorAll('.delete-prod-btn').forEach(btn => {
             btn.addEventListener('click', async (e) => {
                 const prodId = parseInt(e.currentTarget.getAttribute('data-prod-id'), 10);
-                const prod = window.StudioStore.getProducts().find(p => p.id === prodId);
+                const prod = (adminProducts.length ? adminProducts : window.StudioStore.getProducts()).find(p => p.id === prodId);
                 const title = prod ? prod.title : `Garment #${prodId}`;
                 if (confirm(`Are you sure you want to remove "${title}" from your showcase catalog?`)) {
-                    await window.StudioStore.deleteProduct(prodId);
-                    window.showToast?.(`"${title}" was removed.`, 'success');
-                    renderInventoryTable();
-                    renderDashboardMetrics();
-                    if (typeof window.renderProducts === 'function') {
-                        window.renderProducts();
+                    try {
+                        await window.StudioStore.adminApi.deleteProduct(prodId);
+                        await refreshAdminData();
+                        window.showToast?.(`"${title}" was removed.`, 'success');
+                        renderInventoryTable();
+                        renderDashboardMetrics();
+                    } catch (err) {
+                        window.showToast?.(err.message || 'Delete failed', 'error');
                     }
                 }
             });
@@ -398,43 +426,21 @@ window.StudioAdmin = (function () {
     // Render Store & Cloud Settings Form
     function renderSettingsForm() {
         const settings = window.StudioStore.getSettings();
-        const isCloud = window.StudioStore.isCloudConnected();
-
         const whatsappInp = document.getElementById('setting-whatsapp');
         if (whatsappInp) {
-            whatsappInp.value = settings.whatsappNumber || window.STUDIO_CONFIG?.whatsappNumber || "94770000000";
-        }
-
-        const supabaseUrlInp = document.getElementById('setting-supabase-url');
-        if (supabaseUrlInp) {
-            supabaseUrlInp.value = settings.supabaseUrl || window.STUDIO_CONFIG?.supabase?.url || "";
-        }
-
-        const supabaseKeyInp = document.getElementById('setting-supabase-key');
-        if (supabaseKeyInp) {
-            supabaseKeyInp.value = settings.supabaseAnonKey || window.STUDIO_CONFIG?.supabase?.anonKey || "";
+            whatsappInp.value = settings.whatsappNumber || window.STUDIO_CONFIG?.whatsappNumber || '94770000000';
         }
 
         const cloudBadge = document.getElementById('admin-cloud-sync-badge');
         if (cloudBadge) {
-            if (isCloud) {
-                cloudBadge.innerHTML = `
-                    <span class="inline-flex items-center space-x-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>🟢 Supabase Cloud Active (Real-time Multi-device Sync)</span>
-                    </span>
-                `;
-            } else {
-                cloudBadge.innerHTML = `
-                    <span class="inline-flex items-center space-x-1.5 bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">
-                        <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-                        <span>🟡 Local Storage Mode (Connect Supabase below for global sync)</span>
-                    </span>
-                `;
-            }
+            cloudBadge.innerHTML = `
+                <span class="inline-flex items-center space-x-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span>PHP 8 + MySQL Backend Active (Static data/products.json Auto-Published)</span>
+                </span>
+            `;
         }
 
-        // WhatsApp preview link
         const whatsappPreview = document.getElementById('admin-whatsapp-preview');
         if (whatsappPreview && settings.whatsappNumber) {
             const clean = settings.whatsappNumber.replace(/[^0-9]/g, '');
@@ -443,45 +449,96 @@ window.StudioAdmin = (function () {
         }
     }
 
-    // Orders Rendering (History / Inquiries)
     function renderOrdersList(filter = 'ALL') {
-        const orders = window.StudioStore.getOrders();
+        const orders = filter === 'ALL' ? adminOrders : adminOrders.filter(o => o.status === filter);
         const tbody = document.getElementById('admin-orders-tbody');
         if (!tbody) return;
 
+        const esc = window.StudioStore?.escapeHtml || (v => String(v ?? ''));
         tbody.innerHTML = '';
 
         if (orders.length === 0) {
             tbody.innerHTML = `
                 <tr>
                     <td colspan="7" class="py-12 text-center text-[#736B63]">
-                        <i class="fa-solid fa-clock-rotate-left text-3xl mb-3 text-[#D5CCBE] block"></i>
-                        <p class="font-semibold text-sm">No recorded inquiry orders yet.</p>
-                        <p class="text-xs mt-1">Direct WhatsApp inquiries open directly in your WhatsApp phone application.</p>
+                        <i class="fa-solid fa-box-open text-3xl mb-3 text-[#D5CCBE] block"></i>
+                        <p class="font-semibold text-sm">No orders found.</p>
                     </td>
                 </tr>
             `;
             return;
         }
 
+        const nextActionsMap = {
+            awaiting_bank_transfer: [
+                { status: 'paid', label: 'Mark Paid', cls: 'bg-emerald-700 text-white' },
+                { status: 'cancelled', label: 'Cancel', cls: 'bg-rose-100 text-rose-700' }
+            ],
+            confirmed_cod: [
+                { status: 'shipped', label: 'Mark Shipped', cls: 'bg-[#1A1A1A] text-white' },
+                { status: 'cancelled', label: 'Cancel', cls: 'bg-rose-100 text-rose-700' }
+            ],
+            paid: [
+                { status: 'shipped', label: 'Mark Shipped', cls: 'bg-[#1A1A1A] text-white' },
+                { status: 'refunded', label: 'Refund', cls: 'bg-purple-100 text-purple-800' }
+            ],
+            shipped: [
+                { status: 'delivered', label: 'Mark Delivered', cls: 'bg-emerald-700 text-white' }
+            ],
+            pending_payment: [
+                { status: 'cancelled', label: 'Cancel', cls: 'bg-rose-100 text-rose-700' }
+            ]
+        };
+
         orders.forEach(o => {
             const tr = document.createElement('tr');
             tr.className = 'border-b border-[#EAE5DC] text-xs hover:bg-[#F9F7F5] transition-colors';
+
+            const actions = (nextActionsMap[o.status] || []).map(a =>
+                `<button type="button" class="ord-action-btn ${a.cls} px-2.5 py-1 rounded-lg text-[10px] font-bold cursor-pointer" data-oid="${esc(o.id)}" data-status="${a.status}">${a.label}</button>`
+            ).join(' ');
+
+            const slipHtml = o.hasBankSlip
+                ? `<a href="api/admin/slip.php?order_id=${encodeURIComponent(o.id)}" target="_blank" class="text-blue-700 underline text-[10px] font-semibold mr-2">View Slip</a>`
+                : '';
+
             tr.innerHTML = `
-                <td class="py-3 px-4 font-mono font-bold text-[#1A1A1A]">${o.orderNumber || o.id}</td>
+                <td class="py-3 px-4 font-mono font-bold text-[#1A1A1A]">${esc(o.orderNumber)}</td>
                 <td class="py-3 px-4 text-[#736B63]">${new Date(o.createdAt).toLocaleDateString()}</td>
-                <td class="py-3 px-4 font-semibold text-[#1A1A1A]">${o.customerName || 'WhatsApp Customer'}</td>
-                <td class="py-3 px-4 text-[#736B63]">${o.paymentMethod || 'WhatsApp'}</td>
-                <td class="py-3 px-4 font-bold text-[#1A1A1A]">Rs. ${(o.totalAmountLKR || 0).toLocaleString()}</td>
-                <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full text-[10px] font-bold">${o.status || 'Received'}</span></td>
-                <td class="py-3 px-4 text-right">
-                    <a href="https://wa.me/${(o.customerPhone || '').replace(/[^0-9]/g, '')}" target="_blank" class="text-emerald-700 hover:text-emerald-900 font-bold flex items-center justify-end space-x-1">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>Reply</span>
-                    </a>
+                <td class="py-3 px-4">
+                    <div class="font-semibold text-[#1A1A1A]">${esc(o.customerName)}</div>
+                    <div class="text-[10px] text-[#736B63]">${esc(o.customerPhone)} &bull; ${esc(o.district)}</div>
+                </td>
+                <td class="py-3 px-4 text-[#736B63] uppercase">${esc(o.paymentMethod)}</td>
+                <td class="py-3 px-4 font-bold text-[#1A1A1A]">Rs. ${Number(o.totalAmountLKR || 0).toLocaleString()}</td>
+                <td class="py-3 px-4"><span class="bg-[#F4F1EA] text-[#1A1A1A] px-2.5 py-1 rounded-full text-[10px] font-bold uppercase">${esc(o.status)}</span></td>
+                <td class="py-3 px-4 text-right whitespace-nowrap">
+                    <div class="flex items-center justify-end space-x-1.5">
+                        ${slipHtml}
+                        ${actions}
+                        <a href="https://wa.me/${(o.customerPhone || '').replace(/[^0-9]/g, '')}" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900 font-bold ml-1" title="WhatsApp">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </a>
+                    </div>
                 </td>
             `;
             tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('.ord-action-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+                const oid = btn.getAttribute('data-oid');
+                const next = btn.getAttribute('data-status');
+                try {
+                    await window.StudioStore.adminApi.updateOrderStatus(oid, next);
+                    await refreshAdminData();
+                    renderOrdersList(filter);
+                    renderDashboardMetrics();
+                    window.showToast?.(`Order updated to ${next}`, 'success');
+                } catch (err) {
+                    window.showToast?.(err.message || 'Status update failed', 'error');
+                }
+            });
         });
     }
 
@@ -499,27 +556,18 @@ window.StudioAdmin = (function () {
                 closeAdminModal();
             }
         });
-        document.getElementById('admin-lock-btn')?.addEventListener('click', () => {
+        document.getElementById('admin-lock-btn')?.addEventListener('click', async () => {
+            try { await window.StudioStore.adminApi.logout(); } catch (e) {}
             isAuthenticated = false;
-            sessionStorage.removeItem('001_admin_authenticated');
             document.body.classList.remove('admin-mode-active');
             closeAdminModal();
-            window.showToast?.("Admin Portal Locked", "info");
+            window.showToast?.('Signed out of Admin Portal', 'info');
             openLoginModal();
         });
 
-        // Passkey Login Modal Listeners
-        document.getElementById('admin-login-submit-btn')?.addEventListener('click', verifyPasskey);
+        // Email + Password Login Form Listeners
+        document.getElementById('admin-login-form')?.addEventListener('submit', handleLoginSubmit);
         document.getElementById('admin-login-cancel-btn')?.addEventListener('click', closeLoginModal);
-        document.getElementById('admin-passkey-input')?.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                e.preventDefault();
-                verifyPasskey();
-            }
-        });
-        document.getElementById('admin-login-modal')?.addEventListener('click', (e) => {
-            if (e.target.id === 'admin-login-modal') closeLoginModal();
-        });
 
         // Product Modal Triggers
         document.getElementById('admin-prod-close-btn')?.addEventListener('click', closeProductFormModal);
@@ -630,12 +678,13 @@ window.StudioAdmin = (function () {
 
             try {
                 if (idVal) {
-                    await window.StudioStore.updateProduct(parseInt(idVal, 10), productData);
-                    window.showToast?.(`Garment "${title}" updated successfully!`, 'success');
+                    await window.StudioStore.adminApi.updateProduct({ id: parseInt(idVal, 10), ...productData });
+                    window.showToast?.(`Garment "${title}" updated in MySQL!`, 'success');
                 } else {
-                    await window.StudioStore.createProduct(productData);
-                    window.showToast?.(`Garment "${title}" added to your catalog!`, 'success');
+                    await window.StudioStore.adminApi.createProduct(productData);
+                    window.showToast?.(`Garment "${title}" added to MySQL!`, 'success');
                 }
+                await refreshAdminData();
             } catch (err) {
                 window.showToast?.(`Error saving garment: ${err.message}`, 'error');
             } finally {
@@ -780,23 +829,24 @@ window.StudioAdmin = (function () {
         });
 
         // Save Settings Form
-        document.getElementById('admin-settings-form')?.addEventListener('submit', (e) => {
+        document.getElementById('admin-settings-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
-
             const whatsappNumber = document.getElementById('setting-whatsapp').value.trim();
-            const supabaseUrl = document.getElementById('setting-supabase-url')?.value.trim() || '';
-            const supabaseAnonKey = document.getElementById('setting-supabase-key')?.value.trim() || '';
-
-            const newSettings = {
-                whatsappNumber,
-                supabaseUrl,
-                supabaseAnonKey
-            };
-
-            window.StudioStore.saveSettings(newSettings);
-            renderSettingsForm();
-            renderDashboardMetrics();
-            window.showToast?.('WhatsApp number & Supabase settings saved successfully!', 'success');
+            const current = window.StudioStore.getSettings();
+            try {
+                await window.StudioStore.adminApi.saveSettings({
+                    whatsappNumber,
+                    conciergeEmail: current.conciergeEmail,
+                    bankDetails: current.bankDetails,
+                    shipping: current.shipping
+                });
+                await window.StudioStore.syncSettingsFromServer();
+                renderSettingsForm();
+                renderDashboardMetrics();
+                window.showToast?.('Store settings saved to MySQL!', 'success');
+            } catch (err) {
+                window.showToast?.(err.message || 'Failed to save settings', 'error');
+            }
         });
     }
 

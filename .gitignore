@@ -1,0 +1,14 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Private Storage (Bank Slips, Logs)
+storage/
+uploads/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

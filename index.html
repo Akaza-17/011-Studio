@@ -9,13 +9,14 @@
     <!-- Preload Critical LCP Hero Image -->
     <link rel="preload" as="image" href="images/hero_cape_blazer.jpg" fetchpriority="high">
 
-    <!-- Preconnect & Lightweight Google Fonts (Only required weights) -->
+    <!-- Preconnect & Lightweight Google Fonts (Plus Jakarta Sans + Cormorant Garamond) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Precompiled Static Tailwind & Luxury Stylesheet (Zero runtime JIT overhead) -->
     <link rel="stylesheet" href="css/style.min.css">
+    <link rel="stylesheet" href="css/theme.css">
 
     <!-- Non-blocking FontAwesome icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
@@ -41,9 +42,10 @@
 
             <!-- Desktop Nav Links -->
             <nav class="hidden md:flex items-center space-x-8 text-xs font-semibold uppercase tracking-[0.16em]">
-                <a href="#catalog" class="text-[#1A1A1A] hover:text-[#C5A880] transition-colors py-2 border-b-2 border-[#1A1A1A]">Collection</a>
+                <a href="index.html" class="text-[#1A1A1A] hover:text-[#C5A880] transition-colors py-2 border-b-2 border-[#1A1A1A]">Home</a>
+                <a href="products.html" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Products</a>
                 <a href="#story" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Our Story</a>
-                <a href="#fabrics" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Fabrics</a>
+                <a href="order.html" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Track Order</a>
                 <a href="#contact" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Contact</a>
             </nav>
 
@@ -72,9 +74,10 @@
         <!-- Mobile Navigation Menu -->
         <div id="mobile-menu" class="hidden md:hidden absolute top-20 left-0 w-full bg-[#F9F7F5] border-b border-[#EAE5DC] shadow-xl py-6 px-6 transition-all pointer-events-auto">
             <nav class="flex flex-col space-y-4 text-base font-medium">
-                <a href="#catalog" class="mobile-link text-[#1A1A1A] hover:text-[#C5A880]">Collection</a>
+                <a href="index.html" class="mobile-link text-[#1A1A1A] hover:text-[#C5A880]">Home</a>
+                <a href="products.html" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Products</a>
                 <a href="#story" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Our Story</a>
-                <a href="#fabrics" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Fabrics</a>
+                <a href="order.html" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Track Order</a>
                 <a href="#contact" class="mobile-link text-[#736B63] hover:text-[#1A1A1A]">Contact</a>
                 <button id="mobile-whatsapp-btn" class="mobile-link text-left text-emerald-700 hover:text-emerald-900 font-bold flex items-center space-x-2">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -111,9 +114,10 @@
 
                 <!-- Center: Floating Pill Capsule Menu -->
                 <div class="hidden md:flex items-center bg-[#F4F1EA] p-1.5 rounded-full border border-[#EAE5DC] shadow-inner">
-                    <a href="#catalog" class="bg-[#1A1A1A] text-white font-bold px-5 py-2 rounded-full text-xs uppercase tracking-wider transition-all shadow-md hover:bg-[#C5A880] hover:text-[#1A1A1A]">Collection</a>
+                    <a href="index.html" class="bg-[#1A1A1A] text-white font-bold px-5 py-2 rounded-full text-xs uppercase tracking-wider transition-all shadow-md hover:bg-[#C5A880] hover:text-[#1A1A1A]">Home</a>
+                    <a href="products.html" class="text-[#736B63] hover:text-[#1A1A1A] font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Products</a>
                     <a href="#story" class="text-[#736B63] hover:text-[#1A1A1A] font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Our Story</a>
-                    <a href="#fabrics" class="text-[#736B63] hover:text-[#1A1A1A] font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Fabrics</a>
+                    <a href="order.html" class="text-[#736B63] hover:text-[#1A1A1A] font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Track Order</a>
                     <a href="#contact" class="text-[#736B63] hover:text-[#1A1A1A] font-medium px-4 py-2 rounded-full text-xs uppercase tracking-wider transition-colors">Contact</a>
                 </div>
 
@@ -135,6 +139,12 @@
                     <!-- Hero WhatsApp Concierge Button -->
                     <button id="hero-whatsapp-btn" class="w-10 h-10 rounded-full bg-[#EAE5DC]/60 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#D5CCBE] flex items-center justify-center transition-all active:scale-95 shadow-sm cursor-pointer" title="Chat on WhatsApp">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
+                    </button>
+
+                    <!-- Shopping Bag Button -->
+                    <button id="cart-open-btn" class="relative w-10 h-10 rounded-full bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] flex items-center justify-center transition-all active:scale-95 shadow-sm cursor-pointer" title="Shopping Bag" aria-label="Open Shopping Bag">
+                        <i class="fa-solid fa-bag-shopping text-xs"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C5A880] text-[#1A1A1A] text-[10px] font-bold flex items-center justify-center shadow">0</span>
                     </button>
 
                     <!-- Mobile Menu Trigger -->
@@ -356,86 +366,21 @@
         </div>
     </section>
 
-    <!-- Fabric Engineering & Curation Showcase Section -->
-    <section id="fabrics" class="py-24 bg-[#F9F7F5]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
-                <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">Material Engineering</span>
-                <h2 class="serif-heading text-3xl sm:text-5xl font-light text-[#1A1A1A]">The 3 Essential Fabrications</h2>
-                <p class="text-sm text-[#736B63]">Meticulously selected for breathability, tactile softness, and day-to-night versatility in tropical climates.</p>
-            </div>
-
-            <!-- Fabric Triplets Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                
-                <!-- Fabric 1: Linen -->
-                <div class="fabric-filter-card bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 hover:border-[#C5A880] transition-colors cursor-pointer group" data-fabric="Linen">
-                    <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAE5DC]">
-                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=400" alt="Linen Fabric" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Linen'">
-                    </div>
-                    <span class="text-xs uppercase tracking-[0.25em] text-[#9E8058] font-bold block">01 &bull; Natural Flax</span>
-                    <h3 class="serif-heading text-2xl text-[#1A1A1A] font-normal">Pure Tropical Linen</h3>
-                    <p class="text-xs text-[#59524B] leading-relaxed">
-                        Pre-washed for extraordinary softness from the very first wear. Highly breathable, lightweight, and engineered for effortless cooling under tropical warmth.
-                    </p>
-                    <div class="pt-2 text-xs font-semibold text-[#1A1A1A] flex items-center space-x-1 group-hover:text-[#9E8058] transition-colors">
-                        <span>Filter Linen Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </div>
-                </div>
-
-                <!-- Fabric 2: Cotton -->
-                <div class="fabric-filter-card bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 hover:border-[#C5A880] transition-colors cursor-pointer group" data-fabric="Cotton">
-                    <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAE5DC]">
-                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&q=80&w=400" alt="Cotton Fabric" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Cotton'">
-                    </div>
-                    <span class="text-xs uppercase tracking-[0.25em] text-[#9E8058] font-bold block">02 &bull; Combed Weave</span>
-                    <h3 class="serif-heading text-2xl text-[#1A1A1A] font-normal">Premium Combed Cotton</h3>
-                    <p class="text-xs text-[#59524B] leading-relaxed">
-                        Silky smooth long-staple cotton offering crisp architectural structure paired with gentle, irritation-free all-day comfort for busy schedules.
-                    </p>
-                    <div class="pt-2 text-xs font-semibold text-[#1A1A1A] flex items-center space-x-1 group-hover:text-[#9E8058] transition-colors">
-                        <span>Filter Cotton Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </div>
-                </div>
-
-                <!-- Fabric 3: Poly-Blend -->
-                <div class="fabric-filter-card bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 hover:border-[#C5A880] transition-colors cursor-pointer group" data-fabric="Poly">
-                    <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAE5DC]">
-                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=400" alt="Poly Blend Fabric" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Poly+Blend'">
-                    </div>
-                    <span class="text-xs uppercase tracking-[0.25em] text-[#9E8058] font-bold block">03 &bull; Liquid Satin</span>
-                    <h3 class="serif-heading text-2xl text-[#1A1A1A] font-normal">Fluid Poly & Satin Drapes</h3>
-                    <p class="text-xs text-[#59524B] leading-relaxed">
-                        Wrinkle-resistant performance blends and liquid satin finishes that drape impeccably. Designed for travel suitcases and seamless evening transitions.
-                    </p>
-                    <div class="pt-2 text-xs font-semibold text-[#1A1A1A] flex items-center space-x-1 group-hover:text-[#9E8058] transition-colors">
-                        <span>Filter Poly Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Collection & Fabric Filtering Section -->
+    <!-- Featured Collection Preview Section -->
     <section id="catalog" class="py-24 bg-[#F9F7F5] border-t border-[#EAE5DC]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <!-- Section Header & Controls -->
+            <!-- Section Header & View All Link -->
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 pb-6 border-b border-[#EAE5DC]">
                 <div>
-                    <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">The Curated Catalog</span>
-                    <h2 class="serif-heading text-3xl sm:text-5xl font-light text-[#1A1A1A] mt-2">Versatile Styles Collection</h2>
+                    <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">Featured Selection</span>
+                    <h2 class="serif-heading text-3xl sm:text-5xl font-light text-[#1A1A1A] mt-2">Signature Pieces</h2>
                 </div>
 
-                <!-- Filter Tabs -->
-                <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-tabs">
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1A1A1A] text-white transition-all cursor-pointer" data-filter="All">All Items</button>
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all cursor-pointer" data-filter="Linen">Linen</button>
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all cursor-pointer" data-filter="Cotton">Cotton</button>
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all cursor-pointer" data-filter="Poly">Poly</button>
-                </div>
+                <a href="products.html" class="mt-6 md:mt-0 inline-flex items-center space-x-2 px-6 py-3 rounded-full bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] text-xs font-semibold uppercase tracking-wider transition-all shadow-md">
+                    <span>View Full Collection</span>
+                    <i class="fa-solid fa-arrow-right text-[11px]"></i>
+                </a>
             </div>
 
             <!-- Product Grid Container (Pre-rendered in HTML to eliminate CLS) -->
@@ -619,7 +564,6 @@
             <!-- Modal Image Column -->
             <div class="md:w-1/2 bg-[#EAE5DC] relative min-h-[300px] md:min-h-[500px]">
                 <img id="modal-img" src="" alt="Product Detail" width="600" height="800" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                <span id="modal-fabric-badge" class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider"></span>
             </div>
 
             <!-- Modal Details Column -->
@@ -655,15 +599,19 @@
                     </div>
                 </div>
 
-                <!-- Direct WhatsApp Order Action -->
+                <!-- Actions: Add to Bag + Direct WhatsApp Order -->
                 <div class="pt-6 mt-6 border-t border-[#EAE5DC] space-y-3">
-                    <button id="modal-whatsapp-order" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase py-4 rounded-full transition-all shadow-lg flex items-center justify-center space-x-3 cursor-pointer group">
-                        <i class="fa-brands fa-whatsapp text-xl text-[#25D366] group-hover:text-white transition-colors"></i>
-                        <span class="group-hover:text-white">Inquire / Order on WhatsApp</span>
+                    <button id="modal-add-to-bag" class="w-full bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase py-4 rounded-full transition-all shadow-lg flex items-center justify-center space-x-3 cursor-pointer">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span>Add to Shopping Bag</span>
+                    </button>
+                    <button id="modal-whatsapp-order" class="w-full bg-[#F4F1EA] hover:bg-[#25D366] text-[#1A1A1A] hover:text-white border border-[#D5CCBE] text-xs font-semibold tracking-[0.2em] uppercase py-3 rounded-full transition-all flex items-center justify-center space-x-2 cursor-pointer group">
+                        <i class="fa-brands fa-whatsapp text-lg text-[#25D366] group-hover:text-white transition-colors"></i>
+                        <span>Inquire / Order on WhatsApp</span>
                     </button>
                     <p class="text-xs text-[#736B63] text-center flex items-center justify-center space-x-1.5">
-                        <i class="fa-solid fa-bolt text-[#C5A880]"></i>
-                        <span>Direct WhatsApp Concierge &bull; Instant Support &bull; Delivery Across Sri Lanka</span>
+                        <i class="fa-solid fa-shield-halved text-[#C5A880]"></i>
+                        <span>PayHere Card &bull; Cash on Delivery &bull; Bank Transfer</span>
                     </p>
                 </div>
             </div>
@@ -758,10 +706,10 @@
             <!-- Copyright & Bottom Bar -->
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#888]">
                 <p>&copy; 2026 001studio (Pvt) Ltd. All Rights Reserved. Proudly crafted in Sri Lanka by women artisans.</p>
-                <div class="flex items-center space-x-6 mt-4 sm:mt-0">
-                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
-                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
-                    <a href="#" class="hover:text-white transition-colors">Shipping & Returns</a>
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 mt-4 sm:mt-0">
+                    <a href="policies.html#privacy" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="policies.html#terms" class="hover:text-white transition-colors">Terms of Service</a>
+                    <a href="policies.html#shipping" class="hover:text-white transition-colors">Shipping &amp; Returns</a>
                     <!-- Dedicated, discrete link to the separated Admin Dashboard -->
                     <a href="admin.html" class="hover:text-[#C5A880] transition-colors flex items-center space-x-1.5 font-semibold text-[#888] cursor-pointer" title="Store Manager Portal">
                         <i class="fa-solid fa-lock text-[10px]"></i>
@@ -778,9 +726,231 @@
         <span class="absolute right-16 bg-[#1A1A1A] text-white text-xs font-semibold py-1.5 px-3 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">Chat with us on WhatsApp</span>
     </a>
 
-    <!-- Core Store Modules (Lightweight, No synchronous heavy cloud dependencies on storefront) -->
+    <!-- Shopping Bag Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div id="cart-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+        <aside id="cart-panel" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#F9F7F5] shadow-2xl border-l border-[#EAE5DC] flex flex-col transform translate-x-full transition-transform duration-300">
+            <div class="p-6 border-b border-[#EAE5DC] flex items-center justify-between bg-white">
+                <div>
+                    <h3 class="serif-heading text-2xl font-bold text-[#1A1A1A]">Shopping Bag</h3>
+                    <p class="text-xs text-[#736B63]">Complimentary delivery over Rs. 15,000</p>
+                </div>
+                <button id="cart-close-btn" class="w-9 h-9 rounded-full bg-[#F4F1EA] hover:bg-[#1A1A1A] hover:text-white text-[#1A1A1A] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close bag">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+            <div class="p-6 border-t border-[#EAE5DC] bg-white space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-[#736B63]">Subtotal</span>
+                    <strong id="cart-subtotal" class="serif-heading text-xl font-bold text-[#1A1A1A]">Rs. 0</strong>
+                </div>
+                <button id="cart-checkout-btn" class="w-full bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] text-xs font-bold uppercase tracking-[0.2em] py-4 rounded-full transition-all shadow-lg cursor-pointer">
+                    Proceed to Checkout
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Server-Authoritative Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="checkout-panel bg-[#F9F7F5] w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl border border-[#EAE5DC] transform scale-95 transition-transform duration-300 max-h-[92vh] flex flex-col">
+            <div class="px-6 py-5 border-b border-[#EAE5DC] bg-white flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-[#9E8058] font-bold">001studio Secure Checkout</span>
+                    <h3 class="serif-heading text-2xl font-bold text-[#1A1A1A]">Delivery &amp; Payment</h3>
+                </div>
+                <button id="checkout-close" class="w-9 h-9 rounded-full bg-[#F4F1EA] hover:bg-[#1A1A1A] hover:text-white text-[#1A1A1A] flex items-center justify-center transition-colors cursor-pointer" aria-label="Close checkout">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="checkout-form" class="flex-1 overflow-y-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Honeypot anti-bot field -->
+                <input type="text" id="checkout-website" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                <!-- Left: Customer & Payment -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="bg-white p-5 rounded-2xl border border-[#EAE5DC] space-y-4">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">1. Delivery Details</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Full Name *</label>
+                                <input type="text" id="checkout-name" required maxlength="150" placeholder="e.g. Dilhani Perera" class="w-full bg-[#F9F7F5] border border-[#D5CCBE] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1A1A1A]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Mobile Number *</label>
+                                <input type="tel" id="checkout-phone" required maxlength="20" placeholder="077 123 4567" class="w-full bg-[#F9F7F5] border border-[#D5CCBE] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1A1A1A]">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Email (for receipt)</label>
+                                <input type="email" id="checkout-email" maxlength="191" placeholder="you@example.com" class="w-full bg-[#F9F7F5] border border-[#D5CCBE] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1A1A1A]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Delivery District *</label>
+                                <select id="checkout-district" required class="w-full bg-[#F9F7F5] border border-[#D5CCBE] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1A1A1A]"></select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Street Address *</label>
+                            <textarea id="checkout-address" required rows="2" maxlength="500" placeholder="House No, Street, Town" class="w-full bg-[#F9F7F5] border border-[#D5CCBE] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1A1A1A]"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Delivery Notes (Optional)</label>
+                            <input type="text" id="checkout-notes" maxlength="300" placeholder="Gate code, preferred delivery time..." class="w-full bg-[#F9F7F5] border border-[#D5CCBE] rounded-xl px-3.5 py-2.5 text-xs focus:outline-none focus:border-[#1A1A1A]">
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-[#EAE5DC] space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">2. Payment Method</h4>
+
+                        <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-[#EAE5DC] hover:border-[#1A1A1A] cursor-pointer transition-colors">
+                            <input type="radio" name="payment-method" value="cod" checked class="mt-0.5 accent-[#1A1A1A]">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-[#1A1A1A]">Cash on Delivery (COD)</span>
+                                    <span class="text-[10px] bg-amber-50 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Pay at Doorstep</span>
+                                </div>
+                                <p class="text-[11px] text-[#736B63] mt-0.5">Pay in cash when our courier delivers your garment.</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-[#EAE5DC] hover:border-[#1A1A1A] cursor-pointer transition-colors">
+                            <input type="radio" name="payment-method" value="card" class="mt-0.5 accent-[#1A1A1A]">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-[#1A1A1A]">Card / Online Banking (PayHere)</span>
+                                    <span class="text-[10px] bg-emerald-50 text-emerald-700 font-semibold px-2 py-0.5 rounded-full">Visa &bull; Master &bull; LankaQR</span>
+                                </div>
+                                <p class="text-[11px] text-[#736B63] mt-0.5">Redirect to PayHere's encrypted hosted checkout page.</p>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start space-x-3 p-3.5 rounded-xl border border-[#EAE5DC] hover:border-[#1A1A1A] cursor-pointer transition-colors">
+                            <input type="radio" name="payment-method" value="bank_transfer" class="mt-0.5 accent-[#1A1A1A]">
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-[#1A1A1A]">Direct Bank Transfer</span>
+                                    <span class="text-[10px] bg-blue-50 text-blue-700 font-semibold px-2 py-0.5 rounded-full">Upload Slip</span>
+                                </div>
+                                <p class="text-[11px] text-[#736B63] mt-0.5">Transfer to our Commercial Bank account and attach your receipt.</p>
+                            </div>
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1 opacity-60">
+                            <div class="p-2.5 rounded-xl border border-dashed border-[#D5CCBE] text-[11px] text-[#736B63] flex items-center justify-between">
+                                <span class="font-semibold">KOKO (3x)</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-[#F4F1EA] px-2 py-0.5 rounded-full">Coming Soon</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl border border-dashed border-[#D5CCBE] text-[11px] text-[#736B63] flex items-center justify-between">
+                                <span class="font-semibold">Mintpay (3x)</span>
+                                <span class="text-[9px] uppercase tracking-wider bg-[#F4F1EA] px-2 py-0.5 rounded-full">Coming Soon</span>
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Details & Slip Upload -->
+                        <div id="bank-transfer-section" class="hidden pt-3 space-y-3 border-t border-[#EAE5DC]">
+                            <div id="checkout-bank-details"></div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Transaction Reference No.</label>
+                                <input type="text" id="bank-ref-no" maxlength="100" placeholder="e.g. FT2612169042" class="w-full bg-[#F9F7F5] border border-[#D5CCBE] rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-[#1A1A1A]">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-[#736B63] mb-1">Upload Deposit Slip (JPG, PNG, WebP or PDF, max 5MB)</label>
+                                <input type="file" id="bank-slip-input" accept="image/jpeg,image/png,image/webp,application/pdf" class="w-full text-xs text-[#736B63] file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#1A1A1A] file:text-white hover:file:bg-[#C5A880] cursor-pointer">
+                                <div id="bank-slip-preview" class="hidden mt-2 flex items-center space-x-3 bg-[#F4F1EA] p-2 rounded-xl">
+                                    <img id="bank-slip-preview-img" src="" alt="Slip preview" class="w-12 h-12 object-cover rounded-lg">
+                                    <span class="text-xs text-[#1A1A1A] flex-1">Slip attached</span>
+                                    <button type="button" id="remove-slip-btn" class="text-xs text-rose-600 font-semibold hover:underline cursor-pointer">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order Summary -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-[#EAE5DC] space-y-4 sticky top-0">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-[#1A1A1A]">Order Summary</h4>
+                        <div id="checkout-summary-items" class="max-h-56 overflow-y-auto divide-y divide-[#EAE5DC]/60"></div>
+                        <div class="pt-3 border-t border-[#EAE5DC] space-y-2 text-xs">
+                            <div class="flex justify-between text-[#736B63]">
+                                <span>Subtotal</span>
+                                <span id="checkout-summary-subtotal" class="font-semibold text-[#1A1A1A]">Rs. 0</span>
+                            </div>
+                            <div class="flex justify-between text-[#736B63]">
+                                <span>Courier Shipping</span>
+                                <span id="checkout-summary-shipping" class="font-semibold text-[#1A1A1A]">Rs. 350</span>
+                            </div>
+                            <div class="flex justify-between items-baseline pt-2 border-t border-[#EAE5DC]">
+                                <span class="text-sm font-bold text-[#1A1A1A]">Total (LKR)</span>
+                                <span id="checkout-summary-total" class="serif-heading text-2xl font-bold text-[#1A1A1A]">Rs. 0</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2">
+                            <button type="submit" id="checkout-submit-btn" class="w-full bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] text-xs font-bold uppercase tracking-[0.2em] py-4 rounded-full transition-all shadow-lg cursor-pointer">
+                                <span id="checkout-submit-btn-text">Place Order (Cash on Delivery)</span>
+                            </button>
+                            <button type="button" id="checkout-cancel-btn" class="w-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#736B63] text-xs font-semibold py-2.5 rounded-full transition-colors cursor-pointer">
+                                Back to Store
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-success-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="success-panel bg-[#F9F7F5] w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-[#EAE5DC] transform scale-95 transition-transform duration-300 p-6 sm:p-8 space-y-5 relative">
+            <button id="success-close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white hover:bg-[#1A1A1A] hover:text-white text-[#1A1A1A] flex items-center justify-center shadow-sm cursor-pointer" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="serif-heading text-3xl font-bold text-[#1A1A1A]">Order Received</h3>
+                <p class="text-xs text-[#736B63]">Order <strong id="success-order-number" class="text-[#1A1A1A]"></strong> &bull; <span id="success-order-date"></span></p>
+                <div class="pt-1">
+                    <span id="success-status-badge"></span>
+                </div>
+            </div>
+
+            <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-2 text-xs">
+                <div class="flex justify-between"><span class="text-[#736B63]">Customer</span><strong id="success-customer-name" class="text-[#1A1A1A]"></strong></div>
+                <div class="flex justify-between"><span class="text-[#736B63]">Phone</span><strong id="success-customer-phone" class="text-[#1A1A1A]"></strong></div>
+                <div class="flex justify-between gap-4"><span class="text-[#736B63]">Address</span><strong id="success-delivery-address" class="text-[#1A1A1A] text-right"></strong></div>
+                <div class="flex justify-between"><span class="text-[#736B63]">Payment</span><strong id="success-payment-method" class="text-[#1A1A1A]"></strong></div>
+                <div class="flex justify-between pt-2 border-t border-[#EAE5DC]"><span class="font-bold text-[#1A1A1A]">Total</span><strong id="success-order-total" class="serif-heading text-lg font-bold text-[#1A1A1A]"></strong></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+                <a id="success-track-link" href="order.html" class="flex-1 bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] text-xs font-bold uppercase tracking-wider py-3 rounded-full text-center transition-colors">
+                    Track Order
+                </a>
+                <a id="success-whatsapp-btn" href="#" target="_blank" rel="noopener" class="flex-1 bg-[#25D366] hover:bg-[#20ba5a] text-white text-xs font-bold uppercase tracking-wider py-3 rounded-full text-center transition-colors">
+                    WhatsApp Concierge
+                </a>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+                <button type="button" id="success-print-btn" class="text-xs text-[#736B63] hover:text-[#1A1A1A] font-semibold cursor-pointer">Print Receipt</button>
+                <button type="button" id="success-continue-btn" class="text-xs text-[#1A1A1A] font-bold hover:underline cursor-pointer">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Store Modules -->
     <script src="js/config.js"></script>
     <script src="js/store.js"></script>
+    <script src="js/checkout.js"></script>
 
     <!-- Application JavaScript -->
     <script>
@@ -954,23 +1124,22 @@
         }
         window.attachItemTilt = attachItemTilt;
 
-        // Render Product Catalog
-        function renderProducts(filter = 'All') {
+        // Render Featured Products on Landing Page (First 3 Signature Pieces)
+        function renderProducts() {
             products = window.StudioStore ? window.StudioStore.getProducts() : products;
+            const esc = window.StudioStore?.escapeHtml || (v => String(v ?? ''));
             const grid = document.getElementById('product-grid');
             if (!grid) return;
             grid.innerHTML = '';
 
-            const filtered = filter === 'All' ? products : products.filter(p => p.fabric === filter);
+            const featured = products.slice(0, 3);
 
-            filtered.forEach(product => {
+            featured.forEach(product => {
                 const card = document.createElement('div');
                 card.className = 'item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all';
-                card.setAttribute('data-fabric', product.fabric);
                 card.innerHTML = `
-                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
-                        <img src="${product.image}" alt="${product.title}" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">${product.fabric}</span>
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${Number(product.id)}">
+                        <img src="${esc(product.image)}" alt="${esc(product.title)}" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
                         <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                             <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">
                                 Quick View
@@ -983,11 +1152,11 @@
                                 <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
                                 <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">${formatPrice(product.priceLKR, product.priceUSD)}</span>
                             </div>
-                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="${product.id}">${product.title}</h3>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="${Number(product.id)}">${esc(product.title)}</h3>
                         </div>
                         <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
                             <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
-                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="${product.id}" title="Order on WhatsApp">
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="${Number(product.id)}" title="Order on WhatsApp">
                                 <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
                                 <span>Order on WhatsApp</span>
                             </button>
@@ -1030,7 +1199,8 @@
 
             const imgEl = document.getElementById('modal-img');
             if (imgEl) imgEl.src = product.image;
-            document.getElementById('modal-fabric-badge').textContent = product.fabric;
+            const badgeEl = document.getElementById('modal-fabric-badge');
+            if (badgeEl) badgeEl.textContent = product.fabric || '';
             document.getElementById('modal-title').textContent = product.title;
             document.getElementById('modal-price').textContent = formatPrice(product.priceLKR, product.priceUSD);
             document.getElementById('modal-desc').textContent = product.description;
@@ -1578,6 +1748,127 @@
                     window.StudioStore.openWhatsAppForProduct(selectedProductForModal, selectedSizeForModal);
                 }
             });
+
+            // Add to Shopping Bag from Modal
+            document.getElementById('modal-add-to-bag')?.addEventListener('click', () => {
+                if (!selectedProductForModal || !window.StudioStore) return;
+                window.StudioStore.addToCart(selectedProductForModal, selectedSizeForModal, 1);
+                renderCart();
+                closeProductModal();
+                openCartDrawer();
+                showToast(`Added ${selectedProductForModal.title} (${selectedSizeForModal}) to your bag`);
+            });
+
+            // Cart Drawer Logic
+            function openCartDrawer() {
+                const drawer = document.getElementById('cart-drawer');
+                const backdrop = document.getElementById('cart-backdrop');
+                const panel = document.getElementById('cart-panel');
+                if (!drawer) return;
+                renderCart();
+                drawer.classList.remove('hidden');
+                setTimeout(() => {
+                    backdrop?.classList.remove('opacity-0');
+                    panel?.classList.remove('translate-x-full');
+                }, 10);
+            }
+            window.openCartDrawer = openCartDrawer;
+
+            function closeCartDrawer() {
+                const drawer = document.getElementById('cart-drawer');
+                const backdrop = document.getElementById('cart-backdrop');
+                const panel = document.getElementById('cart-panel');
+                if (!drawer) return;
+                backdrop?.classList.add('opacity-0');
+                panel?.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('hidden'), 300);
+            }
+            window.closeCartDrawer = closeCartDrawer;
+
+            function renderCart() {
+                const cart = window.StudioStore ? window.StudioStore.getCart() : [];
+                const esc = window.StudioStore?.escapeHtml || (v => String(v ?? ''));
+                const badge = document.getElementById('cart-badge');
+                const container = document.getElementById('cart-items-container');
+                const subtotalEl = document.getElementById('cart-subtotal');
+
+                const totalQty = cart.reduce((sum, item) => sum + Number(item.quantity), 0);
+                if (badge) {
+                    badge.textContent = String(totalQty);
+                    badge.classList.toggle('hidden', totalQty === 0);
+                }
+
+                if (!container) return;
+                if (cart.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-16 space-y-3">
+                            <i class="fa-solid fa-bag-shopping text-3xl text-[#D5CCBE]"></i>
+                            <p class="text-sm text-[#736B63]">Your shopping bag is currently empty.</p>
+                        </div>`;
+                    if (subtotalEl) subtotalEl.textContent = 'Rs. 0';
+                    return;
+                }
+
+                let subtotal = 0;
+                container.innerHTML = '';
+                cart.forEach((item, idx) => {
+                    const lineTotal = Number(item.priceLKR) * Number(item.quantity);
+                    subtotal += lineTotal;
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center space-x-3 bg-white p-3 rounded-2xl border border-[#EAE5DC]';
+                    row.innerHTML = `
+                        <img src="${esc(item.image)}" alt="${esc(item.title)}" class="w-16 h-20 object-cover rounded-xl bg-[#EAE5DC]">
+                        <div class="flex-1 min-w-0">
+                            <h5 class="text-xs font-bold text-[#1A1A1A] truncate">${esc(item.title)}</h5>
+                            <p class="text-[11px] text-[#736B63]">Size: <strong>${esc(item.size)}</strong></p>
+                            <p class="text-xs font-semibold text-[#1A1A1A] mt-1">Rs. ${lineTotal.toLocaleString()}</p>
+                            <div class="flex items-center space-x-2 mt-2">
+                                <button type="button" class="cart-qty-dec w-6 h-6 rounded-full bg-[#F4F1EA] text-xs font-bold cursor-pointer" data-idx="${idx}">-</button>
+                                <span class="text-xs font-semibold">${Number(item.quantity)}</span>
+                                <button type="button" class="cart-qty-inc w-6 h-6 rounded-full bg-[#F4F1EA] text-xs font-bold cursor-pointer" data-idx="${idx}">+</button>
+                                <button type="button" class="cart-item-rm ml-auto text-[11px] text-rose-600 hover:underline cursor-pointer" data-idx="${idx}">Remove</button>
+                            </div>
+                        </div>
+                    `;
+                    container.appendChild(row);
+                });
+
+                if (subtotalEl) subtotalEl.textContent = `Rs. ${subtotal.toLocaleString()}`;
+
+                container.querySelectorAll('.cart-qty-dec').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.getAttribute('data-idx'));
+                        window.StudioStore.updateCartItemQuantity(i, cart[i].quantity - 1);
+                        renderCart();
+                    });
+                });
+                container.querySelectorAll('.cart-qty-inc').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.getAttribute('data-idx'));
+                        window.StudioStore.updateCartItemQuantity(i, cart[i].quantity + 1);
+                        renderCart();
+                    });
+                });
+                container.querySelectorAll('.cart-item-rm').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const i = Number(btn.getAttribute('data-idx'));
+                        window.StudioStore.removeCartItem(i);
+                        renderCart();
+                    });
+                });
+            }
+            window.renderCart = renderCart;
+
+            document.getElementById('cart-open-btn')?.addEventListener('click', openCartDrawer);
+            document.getElementById('cart-close-btn')?.addEventListener('click', closeCartDrawer);
+            document.getElementById('cart-backdrop')?.addEventListener('click', closeCartDrawer);
+            document.getElementById('cart-checkout-btn')?.addEventListener('click', () => {
+                window.StudioCheckout?.openCheckout();
+            });
+
+            renderCart();
+            window.StudioCheckout?.init();
+            window.addEventListener('studio:products-updated', () => renderProducts(currentFilter));
 
             // Global WhatsApp Concierge Triggers
             document.getElementById('floating-whatsapp-btn')?.addEventListener('click', () => {

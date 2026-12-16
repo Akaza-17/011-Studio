@@ -57,14 +57,5 @@ window.STUDIO_CONFIG = {
         { name: "Batticaloa", zone: "outstation", province: "Eastern Province" },
         { name: "Ampara", zone: "outstation", province: "Eastern Province" },
         { name: "Trincomalee", zone: "outstation", province: "Eastern Province" }
-    ],
-
-    // Optional Supabase Cloud Credentials (leave empty for instant LocalStorage mode)
-    supabase: {
-        url: "",      // e.g. "https://xyzcompany.supabase.co"
-        anonKey: ""   // e.g. "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
-    },
-
-    // Admin Passkey for internal store dashboard
-    adminPasskey: "Studio001@"
+    ]
 };
