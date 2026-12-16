@@ -4,369 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>001studio | Affordable Luxury Fashion Sri Lanka</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="description" content="Affordable luxury fashion designed and crafted by women artisans in Sri Lanka. Premium linen, cotton, and poly fabrications. Inclusive sizing XS to 3XL.">
+
+    <!-- Preload Critical LCP Hero Image -->
+    <link rel="preload" as="image" href="images/hero_cape_blazer.jpg" fetchpriority="high">
+
+    <!-- Preconnect & Lightweight Google Fonts (Only required weights) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-    <!-- FontAwesome icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            linen: '#F4F1EA',
-                            sand: '#EAE5DC',
-                            taupe: '#D5CCBE',
-                            charcoal: '#1A1A1A',
-                            muted: '#736B63',
-                            accent: '#C5A880'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        cormorant: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        hero: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        body: ['"Cormorant Garamond"', 'Georgia', 'serif']
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        html, body, button, input, select, textarea, p, span, a, h1, h2, h3, h4, h5, h6 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-        }
-        body {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            background-color: #F9F7F5;
-            color: #1A1A1A;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            font-size: 18px;
-            line-height: 1.6;
-        }
-        /* Cormorant Garamond Luxury Editorial Typography System */
-        .serif-heading,
-        h1, h2, h3, h4, h5, h6,
-        .font-serif,
-        .font-cormorant,
-        .font-hero,
-        .font-display {
-            font-family: 'Cormorant Garamond', Georgia, serif !important;
-            letter-spacing: -0.015em;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F4F1EA;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D5CCBE;
-            border-radius: 3px;
-        }
-        .glass-nav {
-            background: rgba(249, 247, 245, 0.88);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .img-zoom {
-            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .group:hover .img-zoom {
-            transform: scale(1.05);
-        }
+    <!-- Precompiled Static Tailwind & Luxury Stylesheet (Zero runtime JIT overhead) -->
+    <link rel="stylesheet" href="css/style.min.css">
 
-        /* 001studio Luxury Palette & Ambient Atmosphere */
-        .ambient-glow-bg {
-            background-color: #F4F1EA;
-            background-image: radial-gradient(ellipse at 50% 30%, rgba(197, 168, 128, 0.22) 0%, rgba(234, 229, 220, 0.5) 50%, #F4F1EA 90%);
-            position: relative;
-            overflow: hidden;
-        }
-        .ambient-aura-1 {
-            position: absolute;
-            top: -15%;
-            left: 5%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(197, 168, 128, 0.28) 0%, rgba(213, 204, 190, 0.15) 55%, transparent 70%);
-            border-radius: 50%;
-            filter: blur(70px);
-            pointer-events: none;
-            animation: auraFloat 12s ease-in-out infinite alternate;
-        }
-        .ambient-aura-2 {
-            position: absolute;
-            bottom: -15%;
-            right: 5%;
-            width: 550px;
-            height: 550px;
-            background: radial-gradient(circle, rgba(197, 168, 128, 0.22) 0%, rgba(234, 229, 220, 0.25) 50%, transparent 70%);
-            border-radius: 50%;
-            filter: blur(70px);
-            pointer-events: none;
-            animation: auraFloat 14s ease-in-out infinite alternate-reverse;
-        }
-        @keyframes auraFloat {
-            0% {
-                transform: translate(0, 0) scale(1);
-                opacity: 0.45;
-            }
-            50% {
-                transform: translate(35px, -25px) scale(1.12);
-                opacity: 0.7;
-            }
-            100% {
-                transform: translate(-25px, 30px) scale(0.92);
-                opacity: 0.5;
-            }
-        }
-
-        /* Floating Luxury Card Canvas (Harmonized with 001studio Palette & Dimensions) */
-        .hero-floating-card {
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.97) 0%, rgba(252, 250, 247, 0.95) 45%, rgba(246, 243, 237, 0.92) 100%);
-            border-radius: 36px;
-            border: 1px solid rgba(197, 168, 128, 0.35);
-            box-shadow: 0 25px 65px -15px rgba(197, 168, 128, 0.25), 0 10px 30px -10px rgba(26, 26, 26, 0.05), inset 0 1px 2px rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(24px);
-            transform-style: preserve-3d;
-            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
-        }
-        .hero-floating-card:hover {
-            box-shadow: 0 35px 85px -20px rgba(197, 168, 128, 0.35), 0 15px 40px -10px rgba(26, 26, 26, 0.07);
-        }
-
-        /* Continuous Garment Levitation & Dynamic Contact Shadow */
-        @keyframes floatLevitation {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            25% {
-                transform: translateY(-8px) rotate(0.4deg);
-            }
-            50% {
-                transform: translateY(-16px) rotate(0deg);
-            }
-            75% {
-                transform: translateY(-8px) rotate(-0.4deg);
-            }
-        }
-        @keyframes dynamicShadowPulse {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 0.35;
-            }
-            50% {
-                transform: scale(0.72);
-                opacity: 0.15;
-                filter: blur(8px);
-            }
-        }
-        .hero-garment-float {
-            animation: floatLevitation 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-        }
-        .hero-shadow-pulse {
-            animation: dynamicShadowPulse 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-        }
-
-        /* Floating Micro-Badges */
-        @keyframes floatBadge1 {
-            0%, 100% {
-                transform: translateY(0px) rotate(-1deg);
-            }
-            50% {
-                transform: translateY(-7px) rotate(1deg);
-            }
-        }
-        @keyframes floatBadge2 {
-            0%, 100% {
-                transform: translateY(0px) rotate(1deg);
-            }
-            50% {
-                transform: translateY(-9px) rotate(-1.5deg);
-            }
-        }
-        .hero-badge-float-1 {
-            animation: floatBadge1 4s ease-in-out infinite;
-        }
-        .hero-badge-float-2 {
-            animation: floatBadge2 5s ease-in-out infinite 0.6s;
-        }
-
-        /* Garment Switcher Animated Transitions (Slide + Blur + Scale) */
-        @keyframes garmentExitUp {
-            0% {
-                opacity: 1;
-                transform: translateY(0) scale(1) rotate(0deg);
-                filter: blur(0px);
-            }
-            100% {
-                opacity: 0;
-                transform: translateY(-30px) scale(0.92) rotate(-1deg);
-                filter: blur(8px);
-            }
-        }
-        @keyframes garmentEnterUp {
-            0% {
-                opacity: 0;
-                transform: translateY(35px) scale(0.92) rotate(1deg);
-                filter: blur(8px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1) rotate(0deg);
-                filter: blur(0px);
-            }
-        }
-        .garment-animating-exit {
-            animation: garmentExitUp 0.22s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-        }
-        .garment-animating-enter {
-            animation: garmentEnterUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
-        }
-
-        /* Text Content Transition Animation */
-        @keyframes fadeSlideUp {
-            0% {
-                opacity: 0;
-                transform: translateY(14px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .text-swap-anim {
-            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        /* Pill & Button Micro-Interactions */
-        .hero-size-pill {
-            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .hero-size-pill:hover {
-            transform: scale(1.15) translateY(-2px);
-            border-color: #C5A880;
-        }
-        .hero-size-pill.active-pill {
-            transform: scale(1.16);
-            background: #1A1A1A !important;
-            color: #FFFFFF !important;
-            border-color: #1A1A1A !important;
-            box-shadow: 0 4px 14px rgba(26, 26, 26, 0.25);
-        }
-
-        .hero-arrow-btn {
-            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .hero-arrow-btn:hover {
-            transform: scale(1.15);
-            background: #1A1A1A;
-            border-color: #1A1A1A;
-            color: #FFFFFF;
-            box-shadow: 0 6px 16px rgba(26, 26, 26, 0.18);
-        }
-        .hero-arrow-btn:active {
-            transform: scale(0.9);
-        }
-
-        .btn-shimmer {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .btn-shimmer::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(60deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-            transform: rotate(25deg) translateY(-100%);
-            transition: transform 0.7s ease;
-        }
-        .btn-shimmer:hover::after {
-            transform: rotate(25deg) translateY(100%);
-        }
-        .btn-shimmer:hover {
-            transform: translateY(-2px) scale(1.03);
-            box-shadow: 0 12px 28px -6px rgba(26, 26, 26, 0.35);
-        }
-
-        .hero-mini-card {
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .hero-mini-card:hover {
-            transform: translateY(-4px) scale(1.03);
-            border-color: #C5A880;
-            box-shadow: 0 15px 35px -8px rgba(197, 168, 128, 0.35), 0 5px 15px -5px rgba(26, 26, 26, 0.08);
-        }
-        .hero-mini-card img {
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .hero-mini-card:hover img {
-            transform: scale(1.08);
-        }
-
-        /* 3D Item Tilt & Interactive Physics for Product & Catalog Items */
-        .item-tilt-card {
-            position: relative;
-            transform-style: preserve-3d;
-            perspective: 1000px;
-            will-change: transform, box-shadow;
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.3s ease;
-        }
-        .item-tilt-card:hover {
-            border-color: rgba(197, 168, 128, 0.65);
-            box-shadow: 0 24px 50px -12px rgba(197, 168, 128, 0.38), 0 12px 28px -8px rgba(26, 26, 26, 0.08);
-        }
-        .item-tilt-glare {
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.35s ease;
-            mix-blend-mode: overlay;
-            z-index: 10;
-        }
-        .item-tilt-card:hover .item-tilt-glare {
-            opacity: 1;
-        }
-        .item-float-badge {
-            transform: translateZ(24px);
-            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .item-tilt-card:hover .item-float-badge {
-            transform: translateZ(32px) translateY(-2px);
-        }
-
-        /* Owner-Only Admin Portal Visibility (Hidden from regular customers) */
-        .admin-only-btn {
-            display: none !important;
-        }
-        body.admin-mode-active .admin-only-btn#nav-admin-btn {
-            display: inline-flex !important;
-        }
-        body.admin-mode-active .admin-only-btn#mobile-admin-btn {
-            display: flex !important;
-        }
-        body.admin-mode-active .admin-only-btn#hero-admin-btn {
-            display: inline-flex !important;
-        }
-        body.admin-mode-active .admin-only-btn#admin-portal-trigger {
-            display: inline-flex !important;
-        }
-    </style>
+    <!-- Non-blocking FontAwesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 </head>
 <body class="bg-[#F9F7F5] text-[#1A1A1A] antialiased selection:bg-[#C5A880] selection:text-white">
 
@@ -377,7 +30,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between pointer-events-auto">
             
             <!-- Mobile Menu Button -->
-            <button id="mobile-menu-btn" class="md:hidden text-2xl text-[#1A1A1A] focus:outline-none p-1" aria-label="Toggle menu">
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-[#1A1A1A] focus:outline-none p-1 cursor-pointer" aria-label="Toggle menu">
                 <i class="fa-solid fa-bars"></i>
             </button>
 
@@ -394,7 +47,7 @@
                 <a href="#contact" class="text-[#736B63] hover:text-[#1A1A1A] transition-colors py-2 border-b-2 border-transparent">Contact</a>
             </nav>
 
-            <!-- Right Actions: Currency, Search, WhatsApp, Admin -->
+            <!-- Right Actions: Currency, Search, WhatsApp -->
             <div class="flex items-center space-x-3 sm:space-x-4">
                 <!-- Currency Selector -->
                 <div class="relative hidden sm:block">
@@ -410,14 +63,8 @@
                 </button>
 
                 <!-- Search Trigger -->
-                <button id="search-trigger" class="text-base text-[#1A1A1A] hover:text-[#C5A880] transition-colors p-1" title="Search catalog">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-
-                <!-- Admin Access Button (Owner Only) -->
-                <button id="nav-admin-btn" class="admin-only-btn text-xs bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white border border-[#D5CCBE] px-3 py-1.5 rounded-full transition-all flex items-center space-x-1.5 font-bold cursor-pointer" title="Store Manager Portal">
-                    <i class="fa-solid fa-lock text-[10px]"></i>
-                    <span class="hidden sm:inline">Admin</span>
+                <button id="search-trigger" class="w-9 h-9 rounded-full bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#1A1A1A] hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm" title="Search catalog">
+                    <i class="fa-solid fa-magnifying-glass text-xs"></i>
                 </button>
             </div>
         </div>
@@ -433,10 +80,6 @@
                     <i class="fa-brands fa-whatsapp text-lg"></i>
                     <span>Chat on WhatsApp</span>
                 </button>
-                <button id="mobile-admin-btn" class="admin-only-btn mobile-link text-left text-[#736B63] hover:text-[#1A1A1A] font-semibold flex items-center space-x-2">
-                    <i class="fa-solid fa-lock text-sm"></i>
-                    <span>Store Admin Portal</span>
-                </button>
                 <div class="pt-4 border-t border-[#EAE5DC] flex items-center justify-between">
                     <span class="text-xs text-[#736B63]">Select Currency</span>
                     <select id="mobile-currency-selector" class="bg-transparent text-xs font-semibold text-[#1A1A1A] border border-[#D5CCBE] rounded-full py-1 px-3" aria-label="Select Currency Mobile">
@@ -448,7 +91,7 @@
         </div>
     </header>
 
-    <!-- Hero Section (Pinterest Floating Capsule & Rounded Card Layout harmonized with 001studio) -->
+    <!-- Hero Section (Pinterest Floating Capsule & Rounded Card Layout) -->
     <section id="home" class="relative ambient-glow-bg py-6 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
         
         <!-- Ambient Warm Champagne Floating Auras (breathing animations) -->
@@ -458,7 +101,7 @@
         <!-- Floating Rounded Card Canvas -->
         <div id="hero-floating-card" class="hero-floating-card w-full max-w-7xl mx-auto p-6 sm:p-8 lg:p-10 relative z-10">
             
-            <!-- Card Header / Floating Capsule Navbar (001studio Luxury Palette) -->
+            <!-- Card Header / Floating Capsule Navbar -->
             <div class="flex items-center justify-between pb-6 sm:pb-8 border-b border-[#EAE5DC]">
                 
                 <!-- Left: Logo -->
@@ -485,18 +128,13 @@
                     </div>
 
                     <!-- Search Button -->
-                    <button id="hero-search-btn" class="w-10 h-10 rounded-full bg-[#F4F1EA] hover:bg-white border border-[#D5CCBE] flex items-center justify-center text-[#1A1A1A] transition-all active:scale-95 shadow-sm cursor-pointer" title="Search catalog">
+                    <button id="hero-search-btn" class="w-10 h-10 rounded-full bg-[#F4F1EA] hover:bg-white border border-[#D5CCBE] flex items-center justify-center text-[#1A1A1A] transition-all active:scale-95 shadow-sm cursor-pointer" title="Search collection">
                         <i class="fa-solid fa-magnifying-glass text-xs"></i>
                     </button>
 
                     <!-- Hero WhatsApp Concierge Button -->
                     <button id="hero-whatsapp-btn" class="w-10 h-10 rounded-full bg-[#EAE5DC]/60 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#D5CCBE] flex items-center justify-center transition-all active:scale-95 shadow-sm cursor-pointer" title="Chat on WhatsApp">
                         <i class="fa-brands fa-whatsapp text-sm"></i>
-                    </button>
-
-                    <!-- Admin Portal Button (Owner Only) -->
-                    <button id="hero-admin-btn" class="admin-only-btn w-10 h-10 rounded-full bg-[#F4F1EA] hover:bg-white border border-[#D5CCBE] flex items-center justify-center text-[#736B63] hover:text-[#1A1A1A] transition-all active:scale-95 hidden sm:flex shadow-sm cursor-pointer" title="Admin Portal">
-                        <i class="fa-solid fa-lock text-xs"></i>
                     </button>
 
                     <!-- Mobile Menu Trigger -->
@@ -519,281 +157,263 @@
                         <button id="hero-arrow-next" class="hero-arrow-btn w-10 h-10 rounded-full bg-white border border-[#D5CCBE] flex items-center justify-center text-[#1A1A1A] shadow-sm hover:shadow-md cursor-pointer" aria-label="Next Garment">
                             <i class="fa-solid fa-chevron-right text-xs"></i>
                         </button>
-                        <span id="hero-item-counter" class="text-xs font-mono tracking-widest text-[#9E8058] font-bold ml-2">01 / 03</span>
+                        <span id="hero-item-counter" class="text-xs uppercase tracking-[0.25em] text-[#736B63] font-mono ml-2">01 / 03</span>
                     </div>
 
-                    <!-- Punchy Headline -->
-                    <div>
-                        <h1 id="hero-headline" class="font-hero serif-heading text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#1A1A1A] leading-[1.08] tracking-tight">
+                    <!-- Editorial Headlines -->
+                    <div class="space-y-1">
+                        <span id="hero-fabric-badge" class="inline-block text-[11px] uppercase tracking-[0.22em] text-[#9E8058] font-bold">Ethical Linen Drape</span>
+                        <h1 id="hero-headline" class="serif-heading text-4xl sm:text-5xl lg:text-6xl font-light text-[#1A1A1A] leading-[1.08] tracking-tight">
                             Made for Us<br>
-                            <span id="hero-subhead" class="font-normal italic text-[#9E8058]">Without trying</span>
+                            <span class="font-normal italic text-[#9E8058]">Without trying</span>
                         </h1>
                     </div>
 
-                    <!-- Empowering Narrative -->
-                    <p id="hero-description" class="text-[#59524B] text-xs sm:text-sm font-light leading-relaxed max-w-md">
+                    <!-- Story Paragraph -->
+                    <p id="hero-description" class="text-sm sm:text-base text-[#59524B] leading-relaxed font-light">
                         It's not just about what you wear. It’s about stepping outside and instantly feeling confident, comfortable, and completely yourself. Handcrafted by women artisans in Sri Lanka with honest luxury pricing, this piece wraps you in effortless elegance.
                     </p>
 
-                    <!-- Pill CTA -->
-                    <div class="pt-2">
-                        <button id="hero-cta-btn" class="btn-shimmer group inline-flex items-center space-x-3 bg-[#1A1A1A] hover:bg-[#25D366] text-white font-bold text-xs sm:text-sm px-8 py-3.5 rounded-full transition-all shadow-xl active:scale-95 cursor-pointer">
+                    <!-- Interactive CTA Button -->
+                    <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <button id="hero-cta-btn" class="btn-shimmer flex-1 bg-[#1A1A1A] text-white py-4 px-8 rounded-full text-xs font-semibold tracking-[0.22em] uppercase transition-all shadow-xl flex items-center justify-center space-x-3 group cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-lg text-[#25D366] group-hover:text-white transition-colors"></i>
-                            <span id="hero-cta-text">Order on WhatsApp</span>
+                            <span>Inquire via WhatsApp</span>
                             <i class="fa-solid fa-arrow-right text-xs transition-transform group-hover:translate-x-1.5"></i>
                         </button>
                     </div>
 
-                    <!-- Social Icons Row & Motto -->
-                    <div class="flex items-center space-x-5 text-[#8C827A] pt-4 text-sm">
-                        <a href="https://instagram.com" target="_blank" class="hover:text-[#1A1A1A] transition-colors" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://facebook.com" target="_blank" class="hover:text-[#1A1A1A] transition-colors" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://wa.me/94770000000" target="_blank" class="hover:text-[#1A1A1A] transition-colors" title="WhatsApp Concierge"><i class="fa-brands fa-whatsapp"></i></a>
-                        <span class="text-[11px] tracking-wider uppercase text-[#9E8058] pl-3 border-l border-[#D5CCBE] font-semibold">Made for Us, by Us</span>
+                    <!-- Brand Socials & Atelier Badge -->
+                    <div class="pt-4 flex items-center justify-between text-xs text-[#736B63] border-t border-[#EAE5DC]">
+                        <div class="flex items-center space-x-4">
+                            <a href="https://instagram.com" target="_blank" rel="noopener" class="hover:text-[#1A1A1A] transition-colors" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://facebook.com" target="_blank" rel="noopener" class="hover:text-[#1A1A1A] transition-colors" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://wa.me/94770000000" target="_blank" rel="noopener" class="hover:text-[#1A1A1A] transition-colors" title="WhatsApp Concierge"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                        <span class="tracking-wider uppercase text-[10px] font-semibold">Atelier Colombo &bull; Sri Lanka</span>
                     </div>
                 </div>
 
-                <!-- Center Column (4 cols): Suspended Floating Levitation Garment & Floating Badges -->
-                <div class="lg:col-span-4 flex flex-col items-center justify-center my-4 lg:my-0 py-2 relative">
+                <!-- Center Column (4 cols): Levitation Garment Showcase -->
+                <div class="lg:col-span-4 relative flex flex-col items-center justify-center my-6 lg:my-0">
                     
-                    <!-- Floating Micro-Badge Top Left -->
-                    <div class="hero-badge-float-1 absolute -top-1 -left-2 sm:left-2 z-20 bg-white/90 backdrop-blur-md shadow-md border border-[#EAE5DC] text-[10px] uppercase font-bold text-[#1A1A1A] py-1 px-3 rounded-full flex items-center space-x-1.5 pointer-events-none">
-                        <i class="fa-solid fa-sparkles text-[#C5A880]"></i>
-                        <span>Handmade in Sri Lanka</span>
+                    <!-- Top Floating Capsule Badge -->
+                    <div class="hero-badge-float-1 absolute -top-4 z-20 bg-white/95 backdrop-blur-md px-4 py-1.5 rounded-full border border-[#D5CCBE] shadow-lg flex items-center space-x-2">
+                        <i class="fa-solid fa-sparkles text-[#C5A880] text-xs"></i>
+                        <span class="text-[11px] uppercase tracking-widest font-semibold text-[#1A1A1A]">Curated Silhouette</span>
                     </div>
 
-                    <!-- Floating Micro-Badge Bottom Right -->
-                    <div class="hero-badge-float-2 absolute bottom-12 -right-2 sm:right-2 z-20 bg-white/90 backdrop-blur-md shadow-md border border-[#EAE5DC] text-[10px] uppercase font-bold text-[#1A1A1A] py-1 px-3 rounded-full flex items-center space-x-1.5 pointer-events-none">
-                        <i class="fa-solid fa-leaf text-[#9E8058]"></i>
-                        <span id="hero-fabric-badge">Ethical Linen & Silk</span>
-                    </div>
-
-                    <!-- Floating Garment Levitation Display -->
-                    <div id="hero-garment-wrapper" class="relative hero-garment-float w-56 sm:w-64 lg:w-72 aspect-square flex items-center justify-center cursor-pointer transition-all group" title="Click to view next silhouette">
-                        <div class="w-full h-full rounded-3xl overflow-hidden shadow-xl border border-[#EAE5DC] bg-white relative">
-                            <img id="hero-garment-img" src="images/hero_cape_blazer.jpg" alt="Featured 001studio Silhouette" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-105">
-                            <!-- Subtle warm luxury vignette overlay -->
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none"></div>
-                        </div>
-                    </div>
-
-                    <!-- Soft Contact Elliptical Drop Shadow -->
-                    <div id="hero-garment-shadow" class="w-44 sm:w-56 h-4 bg-[#8C827A]/25 rounded-[50%] blur-md mt-6 hero-shadow-pulse"></div>
-
-                    <!-- Centered Sub-Motto Caption -->
-                    <div class="text-center mt-3">
-                        <p id="hero-garment-motto" class="font-hero text-sm sm:text-base font-medium text-[#736B63] tracking-wider">
-                            Confidence,<br><span class="text-[#9E8058] italic font-hero">tailored by women</span>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Right Column (3 cols): Pricing, Size Selector & Mini Switcher Thumbnail -->
-                <div class="lg:col-span-3 flex flex-col justify-between h-full space-y-6 lg:space-y-8">
-                    
-                    <!-- Dynamic Price Display -->
-                    <div class="space-y-1 lg:text-right">
-                        <div id="hero-price" class="font-hero serif-heading text-5xl sm:text-6xl font-light text-[#1A1A1A] tracking-tight">
-                            Rs. 7,450
-                        </div>
-                        <div id="hero-strike-price" class="text-xs sm:text-sm text-[#8C827A] line-through font-light">
-                            Rs. 9,200
-                        </div>
-                    </div>
-
-                    <!-- Circular / Pill Size Selector -->
-                    <div class="space-y-2 lg:text-right">
-                        <p class="text-xs uppercase tracking-wider text-[#1A1A1A] font-bold">Choose your size:</p>
-                        <div id="hero-size-container" class="flex flex-wrap lg:justify-end gap-2 pt-1">
-                            <!-- Populated with XS, S, M, L, XL, 2XL, 3XL buttons -->
-                        </div>
-                    </div>
-
-                    <!-- Interactive Bottom-Right Miniature Switcher Thumbnail (Pinterest Replica) -->
-                    <div class="flex lg:justify-end pt-2">
-                        <div id="hero-mini-thumb-btn" class="hero-mini-card cursor-pointer group bg-white hover:bg-[#FAF8F5] p-2.5 rounded-2xl border border-[#EAE5DC] shadow-lg flex items-center space-x-3 text-left max-w-[210px]" title="Click to Switch Silhouette">
-                            <div class="w-14 h-16 rounded-xl overflow-hidden bg-[#F4F1EA] shrink-0 border border-[#EAE5DC]">
-                                <img id="hero-mini-thumb-img" src="images/hero_silk_slip_dress.jpg" alt="Next piece" class="w-full h-full object-cover">
-                            </div>
-                            <div class="pr-2">
-                                <span class="block text-[10px] uppercase tracking-wider text-[#9E8058] font-bold">Next Silhouette</span>
-                                <p id="hero-mini-thumb-title" class="text-xs font-semibold text-[#1A1A1A] truncate max-w-[100px]">Liquid Silk Slip</p>
-                                <span class="text-[10px] text-[#736B63] group-hover:text-[#1A1A1A] flex items-center space-x-1 mt-0.5">
-                                    <span>Switch look</span> <i class="fa-solid fa-arrow-right text-[8px] transition-transform group-hover:translate-x-1"></i>
+                    <!-- Continuous Levitation Garment Wrapper -->
+                    <div class="hero-garment-float relative z-10 w-full max-w-[340px] sm:max-w-[380px] aspect-square flex items-center justify-center">
+                        <div id="hero-garment-wrapper" class="w-full h-full rounded-3xl overflow-hidden border border-[#D5CCBE] bg-[#EAE5DC] shadow-2xl relative group cursor-pointer" title="Click to view next piece">
+                            <img id="hero-garment-img" src="images/hero_cape_blazer.jpg" alt="Featured 001studio Silhouette" width="600" height="600" fetchpriority="high" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-5">
+                                <span class="text-white text-xs uppercase tracking-widest font-semibold flex items-center space-x-1.5">
+                                    <span>Switch Silhouette</span>
+                                    <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                 </span>
                             </div>
                         </div>
                     </div>
 
+                    <!-- Dynamic Contact Shadow Pulse beneath garment -->
+                    <div class="hero-shadow-pulse w-48 h-6 bg-[#C5A880]/40 rounded-full mx-auto -mt-3 filter blur-md"></div>
+
+                    <!-- Bottom Floating Motto Badge -->
+                    <div class="hero-badge-float-2 absolute -bottom-4 z-20 bg-white/95 backdrop-blur-md px-5 py-2 rounded-2xl border border-[#D5CCBE] shadow-xl text-center">
+                        <p id="hero-garment-motto" class="text-xs font-serif text-[#1A1A1A] leading-tight">
+                            Confidence,<br><span class="text-[#9E8058] italic font-hero">tailored by women</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Column (3 cols): Pricing, Size selector, Thumbnail teaser -->
+                <div class="lg:col-span-3 space-y-6 lg:pl-4">
+                    
+                    <!-- Pricing Capsule Card -->
+                    <div class="bg-[#F4F1EA] p-5 rounded-3xl border border-[#EAE5DC] space-y-2">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-[#736B63] font-bold block">Honest Luxury Pricing</span>
+                        <div class="flex items-baseline space-x-3">
+                            <strong id="hero-price" class="serif-heading text-3xl sm:text-4xl font-normal text-[#1A1A1A] tracking-tight">Rs. 7,450</strong>
+                            <span id="hero-strike-price" class="text-xs sm:text-sm text-[#888] line-through font-serif">Rs. 9,200</span>
+                        </div>
+                        <p class="text-[11px] text-[#736B63] leading-relaxed">Tailored directly in Colombo. Free islandwide shipping on orders over Rs. 15,000.</p>
+                    </div>
+
+                    <!-- Size Matrix Selection -->
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs uppercase tracking-wider text-[#1A1A1A] font-bold">Select Size</span>
+                            <span class="text-[11px] text-[#736B63]">Inclusive XS &ndash; 3XL</span>
+                        </div>
+                        <div id="hero-size-container" class="flex flex-wrap gap-1.5">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Next Piece Teaser Miniature Card -->
+                    <div class="pt-2">
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-[#736B63] font-bold block mb-2">Next In Showcase</span>
+                        <button id="hero-mini-thumb-btn" class="hero-mini-card w-full bg-white p-3 rounded-2xl border border-[#EAE5DC] flex items-center space-x-3 text-left group cursor-pointer shadow-sm" title="Preview Next Silhouette">
+                            <div class="w-14 h-14 rounded-xl overflow-hidden bg-[#EAE5DC] flex-shrink-0">
+                                <img id="hero-mini-thumb-img" src="images/hero_silk_slip_dress.jpg" alt="Next piece" width="80" height="80" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <span class="text-[10px] uppercase tracking-wider text-[#9E8058] font-bold block truncate">Coming Up</span>
+                                <h4 id="hero-mini-thumb-title" class="serif-heading text-sm text-[#1A1A1A] font-medium truncate">Evening Liquid Silk Slip Dress</h4>
+                                <span class="text-[11px] text-[#736B63] flex items-center space-x-1 group-hover:text-[#1A1A1A] transition-colors">
+                                    <span>Switch look</span> <i class="fa-solid fa-arrow-right text-[8px] transition-transform group-hover:translate-x-1"></i>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+
                 </div>
 
             </div>
-
         </div>
     </section>
 
-    <!-- "Our Story" Section (incorporating Women Empowerment) -->
-    <section id="story" class="py-24 bg-[#F9F7F5] border-t border-[#EAE5DC]">
+    <!-- Social Proof & Brand Pillars Banner -->
+    <section class="py-12 bg-white border-y border-[#EAE5DC]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-1">
+                    <span class="serif-heading text-3xl font-light text-[#1A1A1A]">100%</span>
+                    <p class="text-xs tracking-wider uppercase text-[#736B63]">Sri Lankan Crafted</p>
+                </div>
+                <div class="space-y-1">
+                    <span class="serif-heading text-3xl font-light text-[#1A1A1A]">XS &ndash; 3XL</span>
+                    <p class="text-xs tracking-wider uppercase text-[#736B63]">Inclusive Sizing</p>
+                </div>
+                <div class="space-y-1">
+                    <span class="serif-heading text-3xl font-light text-[#1A1A1A]">Islandwide</span>
+                    <p class="text-xs tracking-wider uppercase text-[#736B63]">Prompt Delivery</p>
+                </div>
+                <div class="space-y-1">
+                    <span class="serif-heading text-3xl font-light text-[#1A1A1A]">Concierge</span>
+                    <p class="text-xs tracking-wider uppercase text-[#736B63]">WhatsApp Direct Ordering</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story & Women Empowerment Section -->
+    <section id="story" class="py-24 bg-[#F4F1EA] relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                 
                 <!-- Story Visual Column -->
-                <div class="lg:col-span-6 relative">
-                    <div class="relative mx-auto max-w-md lg:max-w-none">
-                        <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-[#EAE5DC] relative">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Master women artisans at 001studio Sri Lanka" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/800x1000/EAE5DC/1A1A1A?text=Women+Empowerment'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80"></div>
-                            <div class="absolute bottom-6 left-6 right-6 text-white">
-                                <span class="text-xs uppercase tracking-widest bg-[#C5A880] px-3 py-1 rounded-full font-semibold">100% Female-Led & Crafted</span>
-                                <h3 class="serif-heading text-2xl font-light mt-2">Master Women Artisans</h3>
-                            </div>
-                        </div>
+                <div class="relative">
+                    <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl bg-[#EAE5DC] border border-[#D5CCBE]">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=800" alt="Master women artisans at 001studio Sri Lanka" width="800" height="1000" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/800x1000/EAE5DC/1A1A1A?text=Women+Empowerment'">
+                    </div>
+                    <!-- Ambient floating atelier note card -->
+                    <div class="absolute -bottom-8 -right-4 sm:-right-8 bg-white p-6 rounded-3xl shadow-xl max-w-xs border border-[#EAE5DC]">
+                        <span class="serif-heading text-3xl font-bold text-[#C5A880] block mb-1">94%</span>
+                        <p class="text-xs text-[#736B63] leading-relaxed">
+                            Of our atelier workforce comprises talented women artisans, breadwinners, and master patternmakers across Sri Lanka.
+                        </p>
                     </div>
                 </div>
 
-                <!-- Story Text Narrative Column -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="inline-flex items-center space-x-2 bg-[#EAE5DC] px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest text-[#736B63]">
-                        <span class="w-2 h-2 rounded-full bg-[#C5A880]"></span>
-                        <span>OUR STORY & WOMEN EMPOWERMENT</span>
-                    </div>
-                    
-                    <h2 class="serif-heading text-3xl sm:text-5xl font-light leading-[1.1] text-[#1A1A1A]">
-                        Made for Us, By Us.
+                <!-- Story Narrative Column -->
+                <div class="space-y-6">
+                    <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">Our Philosophy & Heritage</span>
+                    <h2 class="serif-heading text-3xl sm:text-5xl font-light text-[#1A1A1A] leading-tight">
+                        Designed by women,<br><span class="italic font-normal">crafted for your life.</span>
                     </h2>
-
-                    <p class="text-lg text-[#1A1A1A] font-medium leading-relaxed italic border-l-2 border-[#C5A880] pl-4 py-1">
-                        "We aren't designing from a faraway boardroom. Every stitch, measurement, and fabric choice is shaped by local women who understand your days. Real quality, honest pricing, made right here in Sri Lanka."
+                    
+                    <p class="text-sm sm:text-base text-[#59524B] leading-relaxed font-light">
+                        At <strong>001studio</strong>, we believe luxury should never be gatekept or overpriced. We create versatile, capsule-worthy silhouettes in breathable tropical linen, fine combed cotton, and fluid poly fabrications.
                     </p>
 
-                    <p class="text-sm text-[#736B63] font-light leading-relaxed pt-2">
-                        Founded as a female-owned brand, <strong class="text-[#1A1A1A] font-semibold">001studio</strong> goes beyond affordable luxury—it is a platform for female empowerment. Every single garment is manufactured, tailored, and quality-assured by a passionate collective of skilled women artisans in Sri Lanka.
-                    </p>
-                    <p class="text-sm text-[#736B63] font-light leading-relaxed">
-                        By fostering financial independence, safe working conditions, and creative leadership, our workshop ensures that when you wear 001studio, you are wearing the dedication, strength, and artistry of Sri Lankan women.
+                    <p class="text-sm sm:text-base text-[#59524B] leading-relaxed font-light">
+                        Every stitch champions fair living wages, safe creative studio environments, and traditional dressmaking pride right here in our island home.
                     </p>
 
-                    <div class="grid grid-cols-2 gap-4 pt-4">
-                        <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC]">
-                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">100%</p>
-                            <p class="text-xs text-[#736B63] mt-1">Female-Owned & Operated</p>
+                    <!-- Core Value Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#EAE5DC]">
+                        <div class="space-y-1">
+                            <i class="fa-solid fa-venus text-[#C5A880] text-lg"></i>
+                            <h4 class="text-xs uppercase tracking-wider font-bold text-[#1A1A1A]">By Women</h4>
+                            <p class="text-xs text-[#736B63]">Led and crafted by talented female artisans.</p>
                         </div>
-                        <div class="bg-[#F4F1EA] p-5 rounded-2xl border border-[#EAE5DC]">
-                            <p class="serif-heading text-2xl font-bold text-[#1A1A1A]">Sri Lanka</p>
-                            <p class="text-xs text-[#736B63] mt-1">Local Artisan Atelier</p>
+                        <div class="space-y-1">
+                            <i class="fa-solid fa-hands-holding-child text-[#C5A880] text-lg"></i>
+                            <h4 class="text-xs uppercase tracking-wider font-bold text-[#1A1A1A]">Fair Living</h4>
+                            <p class="text-xs text-[#736B63]">Empowering families and rural artisan hubs.</p>
+                        </div>
+                        <div class="space-y-1">
+                            <i class="fa-solid fa-heart text-[#C5A880] text-lg"></i>
+                            <h4 class="text-xs uppercase tracking-wider font-bold text-[#1A1A1A]">Honest Pricing</h4>
+                            <p class="text-xs text-[#736B63]">Luxury fabrics without excessive markups.</p>
                         </div>
                     </div>
                 </div>
 
-            </div>
-
-            <!-- 3 Pillar Cards -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t border-[#EAE5DC]">
-                <!-- Value Card 1 -->
-                <div class="bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 transition-all hover:shadow-lg">
-                    <div class="w-12 h-12 rounded-2xl bg-[#C5A880]/10 flex items-center justify-center text-[#C5A880] text-xl">
-                        <i class="fa-solid fa-venus"></i>
-                    </div>
-                    <h3 class="serif-heading text-xl font-medium text-[#1A1A1A]">Female Leadership</h3>
-                    <p class="text-sm text-[#736B63] leading-relaxed">
-                        Designed by women who understand modern versatility, comfort, and the true meaning of effortless everyday luxury.
-                    </p>
-                </div>
-
-                <!-- Value Card 2 -->
-                <div class="bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 transition-all hover:shadow-lg">
-                    <div class="w-12 h-12 rounded-2xl bg-[#C5A880]/10 flex items-center justify-center text-[#C5A880] text-xl">
-                        <i class="fa-solid fa-hands-holding-child"></i>
-                    </div>
-                    <h3 class="serif-heading text-xl font-medium text-[#1A1A1A]">Artisan Independence</h3>
-                    <p class="text-sm text-[#736B63] leading-relaxed">
-                        All manufacturing is carried out by talented local women artisans, providing fair wages and professional growth in Sri Lanka.
-                    </p>
-                </div>
-
-                <!-- Value Card 3 -->
-                <div class="bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 transition-all hover:shadow-lg">
-                    <div class="w-12 h-12 rounded-2xl bg-[#C5A880]/10 flex items-center justify-center text-[#C5A880] text-xl">
-                        <i class="fa-solid fa-heart"></i>
-                    </div>
-                    <h3 class="serif-heading text-xl font-medium text-[#1A1A1A]">Honest Quality</h3>
-                    <p class="text-sm text-[#736B63] leading-relaxed">
-                        Carefully engineered linen, cotton, and poly blends crafted to withstand tropical island life while remaining remarkably accessible.
-                    </p>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- Fabrics Showcase Section -->
-    <section id="fabrics" class="py-20 bg-[#F4F1EA] border-t border-[#EAE5DC]">
+    <!-- Fabric Engineering & Curation Showcase Section -->
+    <section id="fabrics" class="py-24 bg-[#F9F7F5]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-                <div class="space-y-3">
-                    <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">Our Material Palette</span>
-                    <h2 class="serif-heading text-3xl sm:text-4xl font-light text-[#1A1A1A]">Engineered for Island Climates</h2>
-                </div>
-                <p class="text-sm text-[#736B63] max-w-md mt-4 md:mt-0 font-light">
-                    Every fabric is tested for breathability, drape, and durability under tropical weather conditions.
-                </p>
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+                <span class="text-xs uppercase font-semibold tracking-widest text-[#C5A880]">Material Engineering</span>
+                <h2 class="serif-heading text-3xl sm:text-5xl font-light text-[#1A1A1A]">The 3 Essential Fabrications</h2>
+                <p class="text-sm text-[#736B63]">Meticulously selected for breathability, tactile softness, and day-to-night versatility in tropical climates.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Fabric Card 1 -->
-                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="Linen">
-                    <div>
-                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC]">
-                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=400" alt="Linen Fabric" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Linen'">
-                        </div>
-                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Pure & Blended Linen</h3>
-                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Airy, natural texture with signature relaxed drape. Keeps you cool all day.</p>
+            <!-- Fabric Triplets Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Fabric 1: Linen -->
+                <div class="fabric-filter-card bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 hover:border-[#C5A880] transition-colors cursor-pointer group" data-fabric="Linen">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAE5DC]">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&q=80&w=400" alt="Linen Fabric" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Linen'">
                     </div>
-                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                    <span class="text-xs uppercase tracking-[0.25em] text-[#9E8058] font-bold block">01 &bull; Natural Flax</span>
+                    <h3 class="serif-heading text-2xl text-[#1A1A1A] font-normal">Pure Tropical Linen</h3>
+                    <p class="text-xs text-[#59524B] leading-relaxed">
+                        Pre-washed for extraordinary softness from the very first wear. Highly breathable, lightweight, and engineered for effortless cooling under tropical warmth.
+                    </p>
+                    <div class="pt-2 text-xs font-semibold text-[#1A1A1A] flex items-center space-x-1 group-hover:text-[#9E8058] transition-colors">
                         <span>Filter Linen Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </span>
+                    </div>
                 </div>
 
-                <!-- Fabric Card 2 -->
-                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="Cotton">
-                    <div>
-                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC]">
-                            <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&q=80&w=400" alt="Cotton Fabric" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Cotton'">
-                        </div>
-                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Combed Cotton</h3>
-                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Soft-touch luxury cotton with crisp structure and skin-friendly breathability.</p>
+                <!-- Fabric 2: Cotton -->
+                <div class="fabric-filter-card bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 hover:border-[#C5A880] transition-colors cursor-pointer group" data-fabric="Cotton">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAE5DC]">
+                        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&q=80&w=400" alt="Cotton Fabric" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Cotton'">
                     </div>
-                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                    <span class="text-xs uppercase tracking-[0.25em] text-[#9E8058] font-bold block">02 &bull; Combed Weave</span>
+                    <h3 class="serif-heading text-2xl text-[#1A1A1A] font-normal">Premium Combed Cotton</h3>
+                    <p class="text-xs text-[#59524B] leading-relaxed">
+                        Silky smooth long-staple cotton offering crisp architectural structure paired with gentle, irritation-free all-day comfort for busy schedules.
+                    </p>
+                    <div class="pt-2 text-xs font-semibold text-[#1A1A1A] flex items-center space-x-1 group-hover:text-[#9E8058] transition-colors">
                         <span>Filter Cotton Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </span>
+                    </div>
                 </div>
 
-                <!-- Fabric Card 3 -->
-                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="Poly">
-                    <div>
-                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC]">
-                            <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=400" alt="Poly Blend Fabric" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Poly+Blend'">
-                        </div>
-                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Performance Poly Blends</h3>
-                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Wrinkle-resistant, sleek finish ideal for sharp workwear and evening socials.</p>
+                <!-- Fabric 3: Poly-Blend -->
+                <div class="fabric-filter-card bg-[#F4F1EA] p-8 rounded-3xl border border-[#EAE5DC] space-y-4 hover:border-[#C5A880] transition-colors cursor-pointer group" data-fabric="Poly">
+                    <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-[#EAE5DC]">
+                        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=400" alt="Poly Blend Fabric" width="400" height="300" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/400x300/EAE5DC/1A1A1A?text=Poly+Blend'">
                     </div>
-                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
+                    <span class="text-xs uppercase tracking-[0.25em] text-[#9E8058] font-bold block">03 &bull; Liquid Satin</span>
+                    <h3 class="serif-heading text-2xl text-[#1A1A1A] font-normal">Fluid Poly & Satin Drapes</h3>
+                    <p class="text-xs text-[#59524B] leading-relaxed">
+                        Wrinkle-resistant performance blends and liquid satin finishes that drape impeccably. Designed for travel suitcases and seamless evening transitions.
+                    </p>
+                    <div class="pt-2 text-xs font-semibold text-[#1A1A1A] flex items-center space-x-1 group-hover:text-[#9E8058] transition-colors">
                         <span>Filter Poly Styles</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </span>
+                    </div>
                 </div>
 
-                <!-- Fabric Card 4 -->
-                <div class="bg-[#F9F7F5] rounded-2xl p-6 border border-[#EAE5DC] flex flex-col justify-between group cursor-pointer fabric-filter-card" data-fabric="All">
-                    <div>
-                        <div class="h-40 rounded-xl overflow-hidden mb-4 bg-[#EAE5DC] flex items-center justify-center bg-gradient-to-br from-[#EAE5DC] to-[#D5CCBE]">
-                            <span class="serif-heading text-2xl font-light text-[#1A1A1A]">001 All-Access</span>
-                        </div>
-                        <h3 class="serif-heading text-lg font-medium text-[#1A1A1A]">Explore Full Catalog</h3>
-                        <p class="text-xs text-[#736B63] mt-2 leading-relaxed">Browse all versatile styles across every fabrication and size (XS - 3XL).</p>
-                    </div>
-                    <span class="text-xs font-semibold text-[#C5A880] mt-4 flex items-center space-x-1 group-hover:translate-x-1 transition-transform">
-                        <span>View All Products</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </span>
-                </div>
             </div>
         </div>
     </section>
@@ -811,32 +431,194 @@
 
                 <!-- Filter Tabs -->
                 <div class="flex flex-wrap gap-2 mt-6 md:mt-0" id="filter-tabs">
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1A1A1A] text-white transition-all" data-filter="All">All Items</button>
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all" data-filter="Linen">Linen</button>
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all" data-filter="Cotton">Cotton</button>
-                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all" data-filter="Poly">Poly</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#1A1A1A] text-white transition-all cursor-pointer" data-filter="All">All Items</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all cursor-pointer" data-filter="Linen">Linen</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all cursor-pointer" data-filter="Cotton">Cotton</button>
+                    <button class="filter-btn px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#F4F1EA] text-[#736B63] hover:bg-[#EAE5DC] transition-all cursor-pointer" data-filter="Poly">Poly</button>
                 </div>
             </div>
 
-            <!-- Product Grid Container -->
+            <!-- Product Grid Container (Pre-rendered in HTML to eliminate CLS) -->
             <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Products will be dynamically populated via JavaScript -->
+                
+                <!-- Product 1 -->
+                <div class="item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all" data-fabric="Linen">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="1">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800" alt="Colombo Minimalist Linen Shift Dress" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">Linen</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">Rs. 7,450</span>
+                            </div>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="1">Colombo Minimalist Linen Shift Dress</h3>
+                        </div>
+                        <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="1" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                                <span>Order on WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all" data-fabric="Cotton">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="2">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=800" alt="Kandy Combed Cotton Wrap Blouse" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">Cotton</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">Rs. 5,800</span>
+                            </div>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="2">Kandy Combed Cotton Wrap Blouse</h3>
+                        </div>
+                        <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="2" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                                <span>Order on WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all" data-fabric="Poly">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="3">
+                        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=800" alt="Galle Fort Poly-Blend Pleated Trouser" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">Poly</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">Rs. 8,200</span>
+                            </div>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="3">Galle Fort Poly-Blend Pleated Trouser</h3>
+                        </div>
+                        <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="3" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                                <span>Order on WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all" data-fabric="Linen">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="4">
+                        <img src="https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?auto=format&fit=crop&q=80&w=800" alt="Sigiriya Linen Utility Midi Skirt" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">Linen</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">Rs. 6,900</span>
+                            </div>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="4">Sigiriya Linen Utility Midi Skirt</h3>
+                        </div>
+                        <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="4" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                                <span>Order on WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all" data-fabric="Cotton">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="5">
+                        <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&q=80&w=800" alt="Ella Breeze Cotton Oversized Shirt" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">Cotton</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">Rs. 6,200</span>
+                            </div>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="5">Ella Breeze Cotton Oversized Shirt</h3>
+                        </div>
+                        <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="5" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                                <span>Order on WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all" data-fabric="Poly">
+                    <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="6">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800" alt="Bentota Evening Poly-Satin Slip Dress" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">Poly</span>
+                        <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col justify-between flex-1">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-2">
+                                <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
+                                <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">Rs. 8,900</span>
+                            </div>
+                            <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="6">Bentota Evening Poly-Satin Slip Dress</h3>
+                        </div>
+                        <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
+                            <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
+                            <button class="whatsapp-direct-btn text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#25D366] transition-colors flex items-center space-x-2 cursor-pointer py-1.5 px-3 rounded-full hover:bg-emerald-50/80" data-id="6" title="Order on WhatsApp">
+                                <i class="fa-brands fa-whatsapp text-base text-[#25D366]"></i>
+                                <span>Order on WhatsApp</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
 
     <!-- Interactive Product Modal -->
-    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300">
-        <div class="bg-[#F9F7F5] w-full max-w-4xl mx-4 rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col md:flex-row">
+    <div id="product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 p-4">
+        <div class="bg-[#F9F7F5] w-full max-w-4xl rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col md:flex-row border border-[#EAE5DC]">
             
             <!-- Close Button -->
-            <button id="modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#1A1A1A] flex items-center justify-center shadow-md transition-colors" aria-label="Close modal">
+            <button id="modal-close" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-[#1A1A1A] flex items-center justify-center shadow-md transition-colors cursor-pointer" aria-label="Close modal">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
             <!-- Modal Image Column -->
             <div class="md:w-1/2 bg-[#EAE5DC] relative min-h-[300px] md:min-h-[500px]">
-                <img id="modal-img" src="" alt="Product Detail" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                <img id="modal-img" src="" alt="Product Detail" width="600" height="800" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
                 <span id="modal-fabric-badge" class="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider"></span>
             </div>
 
@@ -865,7 +647,7 @@
                     <div class="space-y-2 pt-2">
                         <div class="flex justify-between items-center text-xs font-semibold text-[#1A1A1A]">
                             <span class="uppercase tracking-wider">Select Size (XS - 3XL)</span>
-                            <span class="text-[#736B63] cursor-pointer hover:underline text-xs">Size Guide</span>
+                            <span class="text-[#736B63] text-xs">Standard Sri Lanka Fit</span>
                         </div>
                         <div id="modal-sizes" class="flex flex-wrap gap-2">
                             <!-- Size buttons generated dynamically -->
@@ -889,464 +671,25 @@
         </div>
     </div>
 
-
-    <!-- Admin Passkey Login Modal -->
-    <div id="admin-login-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 p-4">
-        <div class="bg-[#F9F7F5] w-full max-w-sm rounded-3xl p-6 sm:p-8 border border-[#EAE5DC] shadow-2xl relative text-center space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-[#C5A880]/15 flex items-center justify-center text-[#C5A880] mx-auto text-xl shadow-inner">
-                <i class="fa-solid fa-lock"></i>
-            </div>
-            <div>
-                <h3 class="serif-heading text-xl font-bold text-[#1A1A1A]">Store Manager Access</h3>
-                <p class="text-xs text-[#736B63] mt-1">Enter passkey to manage garments & showcase settings.</p>
-            </div>
-            <div class="pt-2">
-                <input type="password" id="admin-passkey-input" class="w-full text-center tracking-widest text-sm bg-white border border-[#D5CCBE] rounded-xl py-3 outline-none focus:border-[#1A1A1A] font-semibold text-[#1A1A1A]" autocomplete="current-password">
-            </div>
-            <div class="flex items-center space-x-2 pt-2">
-                <button type="button" id="admin-login-cancel-btn" class="flex-1 bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#736B63] py-2.5 rounded-full text-xs font-semibold transition-colors cursor-pointer">
-                    Cancel
-                </button>
-                <button type="button" id="admin-login-submit-btn" class="flex-1 bg-[#1A1A1A] hover:bg-[#C5A880] text-white py-2.5 rounded-full text-xs font-bold transition-colors shadow-md cursor-pointer">
-                    Unlock Portal
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Store Administration Portal Modal -->
-    <div id="admin-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300 p-4">
-        <div class="admin-panel bg-[#F9F7F5] w-full max-w-6xl rounded-3xl overflow-hidden shadow-2xl relative transform scale-95 transition-transform duration-300 max-h-[94vh] flex flex-col border border-[#EAE5DC]">
-            
-            <!-- Admin Header -->
-            <div class="p-6 border-b border-[#EAE5DC] flex items-center justify-between bg-white">
-                <div class="flex items-center space-x-3">
-                    <span class="serif-heading text-xl font-bold tracking-widest text-[#1A1A1A]">001<span class="text-[#C5A880] font-light">ADMIN</span></span>
-                    <span class="bg-[#EAE5DC] text-[#1A1A1A] text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Store Manager</span>
+    <!-- Luxury In-Page Search Modal (Replaces browser prompt with sleek instant UI) -->
+    <div id="search-modal" class="fixed inset-0 z-50 flex items-start justify-center bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 p-4 sm:p-6 pt-16 sm:pt-24">
+        <div class="bg-[#F9F7F5] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-[#EAE5DC] transform scale-95 transition-transform duration-300 p-6 space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-[#EAE5DC]">
+                <div class="flex items-center space-x-2 text-[#1A1A1A]">
+                    <i class="fa-solid fa-magnifying-glass text-[#C5A880]"></i>
+                    <h3 class="serif-heading text-xl font-bold">Search Collection</h3>
                 </div>
-
-                <!-- Admin Navigation Tabs -->
-                <div class="hidden sm:flex items-center space-x-2 bg-[#F4F1EA] p-1 rounded-full border border-[#EAE5DC] text-xs font-semibold">
-                    <button class="admin-tab-btn px-4 py-1.5 rounded-full bg-[#1A1A1A] text-white transition-all cursor-pointer" data-tab="inventory">Garments & Showcase</button>
-                    <button class="admin-tab-btn px-4 py-1.5 rounded-full text-[#736B63] hover:text-[#1A1A1A] transition-all cursor-pointer" data-tab="settings">WhatsApp & Cloud Sync</button>
-                    <button class="admin-tab-btn px-4 py-1.5 rounded-full text-[#736B63] hover:text-[#1A1A1A] transition-all cursor-pointer" data-tab="orders">Customer Orders</button>
-                </div>
-
-                <div class="flex items-center space-x-2">
-                    <button id="admin-lock-btn" class="text-xs bg-[#F4F1EA] hover:bg-[#1A1A1A] text-[#736B63] hover:text-white px-3 py-1.5 rounded-full transition-all flex items-center space-x-1.5 cursor-pointer" title="Lock Portal and Sign Out">
-                        <i class="fa-solid fa-lock text-[10px]"></i>
-                        <span>Lock</span>
-                    </button>
-                    <button id="admin-close" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center cursor-pointer">
-                        <i class="fa-solid fa-xmark text-sm"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Admin Body -->
-            <div class="flex-1 overflow-y-auto p-6 space-y-6">
-
-                <!-- Metric Cards -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">Catalog Pieces</span>
-                        <strong id="metric-total-orders" class="serif-heading text-2xl font-bold text-[#1A1A1A]">0</strong>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">Data Storage</span>
-                        <strong id="metric-pending-slips" class="serif-heading text-base font-bold text-emerald-700">Checking...</strong>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">WhatsApp Concierge</span>
-                        <strong id="metric-pending-cod" class="serif-heading text-base font-bold text-[#1A1A1A]">94770000000</strong>
-                    </div>
-                    <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] shadow-sm">
-                        <span class="text-[10px] text-[#736B63] uppercase tracking-wider block font-bold">Total Stock Units</span>
-                        <strong id="metric-total-sales" class="serif-heading text-2xl font-bold text-[#1A1A1A]">0 Units</strong>
-                    </div>
-                </div>
-
-                <!-- Tab 1: Inventory & Garment Catalog Management (Default Active) -->
-                <div id="admin-tab-inventory" class="admin-tab-view space-y-4">
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <div>
-                            <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Garment Showcase Catalog & Pricing</h3>
-                            <p class="text-xs text-[#736B63]">Add, edit, or delete garments, upload photos, and update prices in real time.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button id="admin-add-product-btn" class="bg-[#1A1A1A] hover:bg-[#C5A880] text-white hover:text-[#1A1A1A] px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all shadow-md flex items-center space-x-1.5 cursor-pointer">
-                                <i class="fa-solid fa-plus text-xs"></i>
-                                <span>Add New Garment</span>
-                            </button>
-                            <button id="admin-export-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Download Backup JSON">
-                                <i class="fa-solid fa-download text-xs text-[#C5A880]"></i>
-                                <span>Export JSON</span>
-                            </button>
-                            <button id="admin-import-backup-btn" class="bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] px-3 py-1.5 rounded-full text-xs font-semibold transition-colors flex items-center space-x-1 cursor-pointer" title="Restore Catalog from JSON">
-                                <i class="fa-solid fa-upload text-xs text-[#736B63]"></i>
-                                <span>Restore</span>
-                            </button>
-                            <input type="file" id="admin-backup-file-input" accept=".json" class="hidden">
-                            <button id="admin-reset-catalog-btn" class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer" title="Reset catalog to initial demo garments">
-                                Reset Demo
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Fast Search Filter Bar -->
-                    <div class="flex items-center space-x-3 bg-white p-2.5 rounded-2xl border border-[#EAE5DC] shadow-sm">
-                        <i class="fa-solid fa-magnifying-glass text-[#736B63] ml-2 text-xs"></i>
-                        <input type="text" id="admin-inventory-search" placeholder="Type here to quickly find any garment by title or fabric category..." class="w-full text-xs bg-transparent outline-none text-[#1A1A1A] placeholder-[#736B63]">
-                    </div>
-
-                    <div class="bg-white rounded-2xl border border-[#EAE5DC] overflow-x-auto shadow-sm">
-                        <table class="w-full text-left border-collapse min-w-[850px]">
-                            <thead>
-                                <tr class="bg-[#F4F1EA] text-[10px] uppercase tracking-wider text-[#736B63] border-b border-[#EAE5DC]">
-                                    <th class="py-3 px-4">Garment</th>
-                                    <th class="py-3 px-4">Price</th>
-                                    <th class="py-3 px-4">Stock Breakdown (XS - 3XL)</th>
-                                    <th class="py-3 px-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-inventory-tbody">
-                                <!-- Populated dynamically -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Tab 2: WhatsApp & Cloud Sync Settings -->
-                <div id="admin-tab-settings" class="admin-tab-view hidden space-y-6">
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <div>
-                            <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">WhatsApp Destination & Free Cloud Sync</h3>
-                            <p class="text-xs text-[#736B63]">Configure where customers' WhatsApp orders arrive, and connect free Supabase cloud for real-time multi-device sync.</p>
-                        </div>
-                        <div id="admin-cloud-sync-badge">
-                            <!-- Cloud status pill rendered by JS -->
-                        </div>
-                    </div>
-
-                    <form id="admin-settings-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        
-                        <!-- WhatsApp Settings -->
-                        <div class="bg-white p-6 rounded-2xl border border-[#EAE5DC] space-y-4 shadow-sm flex flex-col justify-between">
-                            <div class="space-y-4">
-                                <h4 class="font-bold text-xs uppercase tracking-wider text-[#1A1A1A] flex items-center space-x-2">
-                                    <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i>
-                                    <span>WhatsApp Inquiries Destination</span>
-                                </h4>
-                                <p class="text-xs text-[#736B63] leading-relaxed">
-                                    When customers click <strong>"Order on WhatsApp"</strong> on any product, their WhatsApp application opens a chat with this phone number with a pre-filled message.
-                                </p>
-                                <div>
-                                    <label class="block text-[11px] font-bold text-[#1A1A1A] uppercase mb-1">WhatsApp Phone Number</label>
-                                    <input type="text" id="setting-whatsapp" placeholder="e.g. 94771234567" class="w-full bg-[#F9F7F5] text-xs px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-mono">
-                                    <span class="text-[10px] text-[#736B63] block mt-1">Format: Country code without '+' (Sri Lanka: 9477XXXXXXX)</span>
-                                </div>
-                                <div class="bg-[#F4F1EA] p-3 rounded-xl border border-[#EAE5DC] flex items-center justify-between">
-                                    <span class="text-[11px] text-[#736B63]">Direct Link Preview:</span>
-                                    <a id="admin-whatsapp-preview" href="https://wa.me/94770000000" target="_blank" class="text-xs font-bold text-emerald-700 hover:underline flex items-center space-x-1">
-                                        <span>wa.me/94770000000</span>
-                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="pt-4 border-t border-[#EAE5DC]">
-                                <button type="submit" class="w-full bg-[#1A1A1A] hover:bg-[#25D366] text-white py-3 rounded-full text-xs font-bold tracking-wider uppercase transition-colors shadow-md cursor-pointer">
-                                    Save Configuration
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Supabase Cloud Sync Settings -->
-                        <div class="bg-white p-6 rounded-2xl border border-[#EAE5DC] space-y-4 shadow-sm flex flex-col justify-between">
-                            <div class="space-y-4">
-                                <h4 class="font-bold text-xs uppercase tracking-wider text-[#1A1A1A] flex items-center space-x-2">
-                                    <i class="fa-solid fa-cloud text-[#C5A880]"></i>
-                                    <span>Supabase Cloud Database (Free)</span>
-                                </h4>
-                                <p class="text-xs text-[#736B63] leading-relaxed">
-                                    Connect your free <strong>Supabase</strong> project so whenever you add, edit, or delete garments, the changes show live for <strong>every customer visiting your website worldwide</strong>!
-                                </p>
-                                <div>
-                                    <label class="block text-[11px] font-bold text-[#1A1A1A] uppercase mb-1">Supabase Project URL</label>
-                                    <input type="text" id="setting-supabase-url" placeholder="https://yourproject.supabase.co" class="w-full bg-[#F9F7F5] text-xs px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-mono">
-                                </div>
-                                <div>
-                                    <label class="block text-[11px] font-bold text-[#1A1A1A] uppercase mb-1">Supabase Anon Public Key</label>
-                                    <input type="text" id="setting-supabase-key" placeholder="eyJhbGciOi..." class="w-full bg-[#F9F7F5] text-xs px-3.5 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-mono">
-                                </div>
-                                <div class="flex items-center gap-2 pt-1">
-                                    <button type="button" id="admin-test-supabase-btn" class="flex-1 bg-white hover:bg-[#F4F1EA] text-[#1A1A1A] border border-[#D5CCBE] py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center space-x-1 cursor-pointer">
-                                        <i class="fa-solid fa-bolt text-[#C5A880]"></i>
-                                        <span>Test Connection</span>
-                                    </button>
-                                    <button type="button" id="admin-sync-cloud-btn" class="flex-1 bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] border border-[#D5CCBE] py-2 px-3 rounded-xl text-xs font-semibold transition-colors flex items-center justify-center space-x-1 cursor-pointer">
-                                        <i class="fa-solid fa-arrows-rotate text-[#736B63]"></i>
-                                        <span>Sync Cloud Catalog</span>
-                                    </button>
-                                </div>
-                            </div>
-                            <div class="text-[11px] text-[#736B63] pt-2 border-t border-[#EAE5DC]">
-                                <span>Tip: Read the 2-minute guide in <code class="text-[#1A1A1A] bg-[#F4F1EA] px-1 py-0.5 rounded">README.md</code> to paste <code class="text-[#1A1A1A] bg-[#F4F1EA] px-1 py-0.5 rounded">supabase_schema.sql</code> into your free Supabase SQL editor.</span>
-                            </div>
-                        </div>
-
-                    </form>
-                </div>
-
-                <!-- Tab 3: Customer Orders / Inquiries History -->
-                <div id="admin-tab-orders" class="admin-tab-view hidden space-y-4">
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <h3 class="serif-heading text-lg font-semibold text-[#1A1A1A]">Customer Orders & WhatsApp Log</h3>
-                        
-                        <!-- Order Filters & CSV Export -->
-                        <div class="flex flex-wrap items-center gap-2 text-xs">
-                            <button class="order-filter-btn px-3 py-1 rounded-full bg-[#1A1A1A] text-white" data-filter="ALL">All Orders</button>
-                            <button id="admin-export-csv-btn" class="ml-auto px-3.5 py-1 rounded-full bg-emerald-700 text-white font-semibold hover:bg-emerald-800 transition-colors shadow-sm flex items-center space-x-1" title="Download Courier Dispatch Sheet">
-                                <i class="fa-solid fa-file-csv text-xs"></i>
-                                <span>Export CSV</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Orders Table -->
-                    <div class="bg-white rounded-2xl border border-[#EAE5DC] overflow-x-auto shadow-sm">
-                        <table class="w-full text-left border-collapse min-w-[700px]">
-                            <thead>
-                                <tr class="bg-[#F4F1EA] text-[10px] uppercase tracking-wider text-[#736B63] border-b border-[#EAE5DC]">
-                                    <th class="py-3 px-4">Order #</th>
-                                    <th class="py-3 px-4">Date</th>
-                                    <th class="py-3 px-4">Customer</th>
-                                    <th class="py-3 px-4">Channel</th>
-                                    <th class="py-3 px-4">Amount</th>
-                                    <th class="py-3 px-4">Status</th>
-                                    <th class="py-3 px-4 text-right">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody id="admin-orders-tbody">
-                                <!-- Populated dynamically -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Admin Order Detail Modal -->
-    <div id="admin-order-detail-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden p-4">
-        <div class="bg-[#F9F7F5] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 border border-[#EAE5DC] max-h-[90vh] overflow-y-auto space-y-6">
-            
-            <div class="flex items-center justify-between pb-4 border-b border-[#EAE5DC]">
-                <div>
-                    <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Order Management</span>
-                    <h3 id="detail-order-number" class="serif-heading text-xl font-bold text-[#1A1A1A]"></h3>
-                </div>
-                <button id="detail-close-btn" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center">
+                <button id="search-modal-close" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
-
-            <!-- Customer & Delivery Info -->
-            <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] grid grid-cols-2 gap-3 text-xs">
-                <div>
-                    <span class="text-[10px] text-[#736B63] uppercase block">Customer Name</span>
-                    <strong id="detail-customer-name" class="text-[#1A1A1A]"></strong>
-                </div>
-                <div>
-                    <span class="text-[10px] text-[#736B63] uppercase block">Phone</span>
-                    <strong id="detail-customer-phone" class="text-[#1A1A1A]"></strong>
-                </div>
-                <div>
-                    <span class="text-[10px] text-[#736B63] uppercase block">Email</span>
-                    <strong id="detail-customer-email" class="text-[#1A1A1A]"></strong>
-                </div>
-                <div>
-                    <span class="text-[10px] text-[#736B63] uppercase block">Payment Method</span>
-                    <strong id="detail-payment-method" class="text-[#1A1A1A]"></strong>
-                </div>
-                <div class="col-span-2">
-                    <span class="text-[10px] text-[#736B63] uppercase block">Delivery Address</span>
-                    <strong id="detail-delivery-address" class="text-[#1A1A1A]"></strong>
-                </div>
-                <div class="col-span-2">
-                    <span class="text-[10px] text-[#736B63] uppercase block">Delivery Notes</span>
-                    <span id="detail-order-notes" class="text-[#736B63]"></span>
-                </div>
+            <div class="relative">
+                <input type="text" id="catalog-search-input" placeholder="Search by name, fabric (Linen, Cotton, Poly), style..." class="w-full bg-white text-sm px-4 py-3.5 pl-11 rounded-2xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-medium text-[#1A1A1A]">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-[#736B63] text-sm"></i>
             </div>
-
-            <!-- Uploaded Bank Slip Preview Container -->
-            <div id="detail-slip-container" class="hidden bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-2">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-[#1A1A1A]"><i class="fa-solid fa-receipt text-[#C5A880] mr-1"></i> Customer Deposited Bank Slip</span>
-                    <span id="detail-bank-ref" class="text-[11px] font-mono text-[#736B63]"></span>
-                </div>
-                <div class="border border-[#EAE5DC] rounded-xl overflow-hidden max-h-80 flex items-center justify-center bg-[#F4F1EA]">
-                    <img id="detail-slip-img" src="" alt="Payment Slip" class="max-h-80 object-contain w-full cursor-pointer hover:scale-105 transition-transform" onclick="window.open(this.src)">
-                </div>
-                <p class="text-[10px] text-[#736B63] italic text-center">Click image to open full resolution in new tab.</p>
-                <button id="detail-verify-slip-btn" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white py-2.5 rounded-xl text-xs font-semibold tracking-wider transition-colors">
-                    <i class="fa-solid fa-circle-check mr-1"></i> Verify Slip & Mark Payment Approved
-                </button>
+            <div id="search-results-container" class="max-h-72 overflow-y-auto space-y-2 pr-1">
+                <p class="text-xs text-[#736B63] text-center py-6">Type above to instantly discover garments in our collection.</p>
             </div>
-
-            <!-- Items Breakdown -->
-            <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-3">
-                <span class="text-xs font-bold text-[#1A1A1A] block">Ordered Garments</span>
-                <div id="detail-items-list" class="space-y-1"></div>
-                <div class="pt-2 border-t border-[#EAE5DC] text-xs space-y-1">
-                    <div class="flex justify-between text-[#736B63]"><span>Subtotal:</span> <span id="detail-subtotal"></span></div>
-                    <div class="flex justify-between text-[#736B63]"><span>Courier Fee:</span> <span id="detail-shipping"></span></div>
-                    <div class="flex justify-between font-bold text-sm text-[#1A1A1A]"><span>Total:</span> <span id="detail-total"></span></div>
-                </div>
-            </div>
-
-            <!-- Status & Courier Dispatch Update -->
-            <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-[#1A1A1A]">Current Order Status:</span>
-                    <span id="detail-current-status" class="bg-[#F4F1EA] text-[#1A1A1A] text-xs font-semibold px-3 py-1 rounded-full"></span>
-                </div>
-
-                <div>
-                    <label class="block text-[11px] text-[#736B63] uppercase mb-1">Courier Tracking Code (Prompt / Domex / Pronto)</label>
-                    <input type="text" id="detail-courier-input" placeholder="e.g. PR-84920" class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE]">
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 pt-2">
-                    <button id="detail-dispatch-btn" class="bg-[#1A1A1A] hover:bg-[#C5A880] text-white py-2.5 rounded-xl text-xs font-semibold tracking-wider transition-colors">
-                        <i class="fa-solid fa-truck mr-1"></i> Mark Dispatched
-                    </button>
-                    <button id="detail-complete-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-semibold tracking-wider transition-colors">
-                        <i class="fa-solid fa-box mr-1"></i> Mark Delivered
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Admin Product Add / Edit Modal -->
-    <div id="admin-product-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-md hidden p-4">
-        <div class="bg-[#F9F7F5] w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-8 border border-[#EAE5DC] max-h-[90vh] overflow-y-auto space-y-6">
-            
-            <!-- Modal Header -->
-            <div class="flex items-center justify-between pb-4 border-b border-[#EAE5DC]">
-                <div>
-                    <span class="text-[10px] text-[#736B63] uppercase tracking-wider block">Garment Catalog Studio</span>
-                    <h3 id="admin-prod-modal-title" class="serif-heading text-xl font-bold text-[#1A1A1A]">Add New Garment</h3>
-                </div>
-                <button id="admin-prod-close-btn" class="w-8 h-8 rounded-full bg-[#F4F1EA] hover:bg-[#EAE5DC] text-[#1A1A1A] flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark text-sm"></i>
-                </button>
-            </div>
-
-            <form id="admin-product-form" class="space-y-4">
-                <input type="hidden" id="prod-form-id" value="">
-
-                <!-- Title & Fabric -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div class="sm:col-span-2">
-                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Garment Title / Name *</label>
-                        <input type="text" id="prod-form-title" required placeholder="e.g. Ella Breeze Cotton Oversized Shirt" class="w-full bg-white text-xs px-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Fabric Category *</label>
-                        <select id="prod-form-fabric" required class="w-full bg-white text-xs px-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none cursor-pointer">
-                            <option value="Linen">Linen</option>
-                            <option value="Cotton">Cotton</option>
-                            <option value="Poly">Poly Blend</option>
-                            <option value="Satin">Liquid Satin</option>
-                            <option value="Silk">Silk</option>
-                            <option value="Viscose">Viscose</option>
-                            <option value="Other">Other</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Pricing (LKR & USD) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Price (LKR) *</label>
-                        <div class="relative">
-                            <span class="absolute left-3 top-2.5 text-xs text-[#736B63] font-semibold">Rs.</span>
-                            <input type="number" id="prod-form-price-lkr" required min="100" step="50" placeholder="7450" class="w-full bg-white text-xs pl-10 pr-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-bold">
-                        </div>
-                    </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="block text-[11px] text-[#736B63] uppercase font-semibold">Price (USD)</label>
-                            <button type="button" id="prod-auto-calc-usd" class="text-[10px] text-[#C5A880] hover:text-[#1A1A1A] font-semibold cursor-pointer">Auto calculate (~300 LKR/$)</button>
-                        </div>
-                        <div class="relative">
-                            <span class="absolute left-3 top-2.5 text-xs text-[#736B63] font-semibold">$</span>
-                            <input type="number" id="prod-form-price-usd" min="1" step="0.5" placeholder="24.50" class="w-full bg-white text-xs pl-8 pr-3 py-2.5 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none font-bold">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Garment Image (URL or Local File Picker) -->
-                <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-3">
-                    <label class="block text-[11px] text-[#736B63] uppercase font-semibold">Garment Photography *</label>
-                    
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
-                        <!-- Preview Box -->
-                        <div class="w-28 h-36 rounded-xl overflow-hidden bg-[#F4F1EA] border border-[#D5CCBE] flex items-center justify-center relative mx-auto sm:mx-0 shrink-0">
-                            <img id="prod-form-img-preview" src="https://placehold.co/600x800/EAE5DC/1A1A1A?text=Preview" alt="Garment Preview" class="w-full h-full object-cover">
-                        </div>
-
-                        <!-- Source Inputs -->
-                        <div class="sm:col-span-2 space-y-2">
-                            <div>
-                                <span class="text-[10px] text-[#736B63] uppercase block mb-1">Option 1: Upload from Device</span>
-                                <input type="file" id="prod-form-file-input" accept="image/*" class="w-full text-xs text-[#736B63] file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#1A1A1A] file:text-white hover:file:bg-[#C5A880] cursor-pointer">
-                            </div>
-                            <div class="pt-1">
-                                <span class="text-[10px] text-[#736B63] uppercase block mb-1">Option 2: Paste Web Image URL</span>
-                                <input type="url" id="prod-form-img-url" placeholder="https://images.unsplash.com/..." class="w-full bg-[#F9F7F5] text-xs px-3 py-2 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Description & Hand Feel -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Product Story & Fit Description</label>
-                        <textarea id="prod-form-desc" rows="3" placeholder="An effortlessly chic silhouette tailored from..." class="w-full bg-white text-xs p-3 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none resize-none"></textarea>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold mb-1">Fabric Hand-Feel Notes</label>
-                        <textarea id="prod-form-handfeel" rows="3" placeholder="Substantial flax weight with a softened touch..." class="w-full bg-white text-xs p-3 rounded-xl border border-[#D5CCBE] focus:border-[#1A1A1A] outline-none resize-none"></textarea>
-                    </div>
-                </div>
-
-                <!-- Sizes & Inventory Stock Matrix -->
-                <div class="bg-white p-4 rounded-2xl border border-[#EAE5DC] space-y-3">
-                    <div class="flex items-center justify-between">
-                        <label class="block text-[11px] text-[#736B63] uppercase font-semibold">Stock Quantity Per Size (XS - 3XL)</label>
-                        <span class="text-[10px] text-[#736B63] italic">Enter numbers for inventory</span>
-                    </div>
-                    <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 text-center" id="prod-form-stock-grid">
-                        <!-- Populated dynamically with XS through 3XL inputs -->
-                    </div>
-                </div>
-
-                <!-- Form Action Buttons -->
-                <div class="flex items-center justify-end space-x-3 pt-3 border-t border-[#EAE5DC]">
-                    <button type="button" id="admin-prod-cancel-btn" class="px-5 py-2.5 rounded-full text-xs font-semibold text-[#736B63] hover:text-[#1A1A1A] border border-[#D5CCBE] bg-white transition-colors cursor-pointer">
-                        Cancel
-                    </button>
-                    <button type="submit" class="px-7 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-[#1A1A1A] hover:bg-[#C5A880] hover:text-[#1A1A1A] transition-all shadow-md cursor-pointer">
-                        <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Save Garment
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -1362,9 +705,9 @@
                         Affordable luxury fashion designed and crafted by women artisans in Sri Lanka. Versatile styles in premium linen, cotton, and poly fabrications. Inclusive sizing from XS to 3XL.
                     </p>
                     <div class="flex space-x-4 text-lg">
-                        <a href="#" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="#" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://wa.me/94770000000" target="_blank" rel="noopener" class="text-[#D5CCBE] hover:text-[#C5A880] transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
                 </div>
 
@@ -1404,7 +747,7 @@
                     <p class="text-xs text-[#D5CCBE]">Subscribe for private collection previews, seasonal drops, and subscriber-only privileges.</p>
                     <form id="newsletter-form" class="space-y-2">
                         <input type="email" id="newsletter-email" placeholder="Enter your email address" required class="w-full bg-[#2A2A2A] text-xs text-white px-4 py-3 rounded-xl border border-[#444] focus:outline-none focus:border-[#C5A880]">
-                        <button type="submit" class="w-full bg-[#C5A880] text-[#1A1A1A] text-xs font-semibold tracking-widest uppercase py-3 rounded-xl hover:bg-white transition-colors">
+                        <button type="submit" class="w-full bg-[#C5A880] text-[#1A1A1A] text-xs font-semibold tracking-widest uppercase py-3 rounded-xl hover:bg-white transition-colors cursor-pointer">
                             Subscribe
                         </button>
                     </form>
@@ -1419,10 +762,11 @@
                     <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
                     <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
                     <a href="#" class="hover:text-white transition-colors">Shipping & Returns</a>
-                    <button id="admin-portal-trigger" class="admin-only-btn hover:text-[#C5A880] transition-colors flex items-center space-x-1.5 font-semibold text-[#D5CCBE] cursor-pointer">
+                    <!-- Dedicated, discrete link to the separated Admin Dashboard -->
+                    <a href="admin.html" class="hover:text-[#C5A880] transition-colors flex items-center space-x-1.5 font-semibold text-[#888] cursor-pointer" title="Store Manager Portal">
                         <i class="fa-solid fa-lock text-[10px]"></i>
-                        <span>Admin</span>
-                    </button>
+                        <span>Store Manager</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -1434,17 +778,13 @@
         <span class="absolute right-16 bg-[#1A1A1A] text-white text-xs font-semibold py-1.5 px-3 rounded-xl whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-lg">Chat with us on WhatsApp</span>
     </a>
 
-    <!-- Supabase Cloud Database Client -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Core Modules -->
+    <!-- Core Store Modules (Lightweight, No synchronous heavy cloud dependencies on storefront) -->
     <script src="js/config.js"></script>
     <script src="js/store.js"></script>
-    <script src="js/admin.js"></script>
 
     <!-- Application JavaScript -->
     <script>
-        // Product Catalog Data with LKR and USD pricing, versatile fabrications, and size options
+        // Product Catalog Data
         let products = window.StudioStore ? window.StudioStore.getProducts() : [
             {
                 id: 1,
@@ -1523,6 +863,7 @@
         // Toast Notification Helper
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const toast = document.createElement('div');
             toast.className = `px-5 py-3 rounded-2xl shadow-xl text-xs font-semibold tracking-wide transition-all transform translate-y-2 opacity-0 flex items-center space-x-2 pointer-events-auto ${
                 type === 'success' ? 'bg-[#1A1A1A] text-white' : 'bg-[#C5A880] text-white'
@@ -1544,20 +885,19 @@
         // Format Price based on Currency
         function formatPrice(lkr, usd) {
             if (currentCurrency === 'LKR') {
-                return `Rs. ${lkr.toLocaleString()}`;
+                return `Rs. ${Number(lkr).toLocaleString()}`;
             } else {
-                return `$${usd.toFixed(2)}`;
+                return `$${Number(usd).toFixed(2)}`;
             }
         }
         window.formatPrice = formatPrice;
 
-        // 3D Item Tilt Engine with Smooth Spring Physics & Specular Glare
+        // Optimized 3D Item Tilt Engine (Zero Layout Thrashing: Caches dimensions on mouseenter)
         function attachItemTilt(element, maxTilt = 7) {
             if (!element || element.dataset.tiltAttached) return;
             element.dataset.tiltAttached = 'true';
             element.classList.add('item-tilt-card');
 
-            // Subtle specular glare layer
             let glare = element.querySelector('.item-tilt-glare');
             if (!glare) {
                 glare = document.createElement('div');
@@ -1566,40 +906,51 @@
             }
 
             let isHovered = false;
+            let rect = null;
+            let rafId = null;
 
             element.addEventListener('mouseenter', () => {
                 isHovered = true;
+                rect = element.getBoundingClientRect(); // Caches once on enter
                 element.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease, border-color 0.3s ease';
-            });
+            }, { passive: true });
 
             element.addEventListener('mousemove', (e) => {
-                if (!isHovered) return;
-                const rect = element.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
+                if (!isHovered || !rect) return;
+                if (rafId) return;
+                rafId = requestAnimationFrame(() => {
+                    rafId = null;
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
 
-                const percentX = (x / rect.width) * 2 - 1; // -1 to 1
-                const percentY = (y / rect.height) * 2 - 1; // -1 to 1
+                    const percentX = (x / rect.width) * 2 - 1;
+                    const percentY = (y / rect.height) * 2 - 1;
 
-                const rotateX = (-percentY * maxTilt).toFixed(2);
-                const rotateY = (percentX * maxTilt).toFixed(2);
-                const shadowX = (-percentX * 10).toFixed(1);
-                const shadowY = (-percentY * 8 + 18).toFixed(1);
+                    const rotateX = (-percentY * maxTilt).toFixed(2);
+                    const rotateY = (percentX * maxTilt).toFixed(2);
+                    const shadowX = (-percentX * 10).toFixed(1);
+                    const shadowY = (-percentY * 8 + 18).toFixed(1);
 
-                element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.025, 1.025, 1.025) translateY(-6px)`;
-                element.style.boxShadow = `${shadowX}px ${shadowY}px 38px -10px rgba(197, 168, 128, 0.42), 0 10px 25px -8px rgba(26, 26, 26, 0.08)`;
+                    element.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.025, 1.025, 1.025) translateY(-6px)`;
+                    element.style.boxShadow = `${shadowX}px ${shadowY}px 38px -10px rgba(197, 168, 128, 0.42), 0 10px 25px -8px rgba(26, 26, 26, 0.08)`;
 
-                if (glare) {
-                    glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 65%)`;
-                }
-            });
+                    if (glare) {
+                        glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 65%)`;
+                    }
+                });
+            }, { passive: true });
 
             element.addEventListener('mouseleave', () => {
                 isHovered = false;
+                rect = null;
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
                 element.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.3s ease';
                 element.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1) translateY(0px)';
                 element.style.boxShadow = '';
-            });
+            }, { passive: true });
         }
         window.attachItemTilt = attachItemTilt;
 
@@ -1607,6 +958,7 @@
         function renderProducts(filter = 'All') {
             products = window.StudioStore ? window.StudioStore.getProducts() : products;
             const grid = document.getElementById('product-grid');
+            if (!grid) return;
             grid.innerHTML = '';
 
             const filtered = filter === 'All' ? products : products.filter(p => p.fabric === filter);
@@ -1614,9 +966,10 @@
             filtered.forEach(product => {
                 const card = document.createElement('div');
                 card.className = 'item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all';
+                card.setAttribute('data-fabric', product.fabric);
                 card.innerHTML = `
                     <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
-                        <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
+                        <img src="${product.image}" alt="${product.title}" width="600" height="800" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
                         <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">${product.fabric}</span>
                         <div class="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
                             <button class="w-full bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-semibold uppercase tracking-[0.22em] py-3 rounded-full hover:bg-[#1A1A1A] hover:text-white transition-colors shadow-md">
@@ -1648,7 +1001,7 @@
             // Bind click events to product modal triggers
             document.querySelectorAll('.product-click').forEach(el => {
                 el.addEventListener('click', (e) => {
-                    const id = parseInt(e.currentTarget.getAttribute('data-id'));
+                    const id = parseInt(e.currentTarget.getAttribute('data-id'), 10);
                     openProductModal(id);
                 });
             });
@@ -1675,7 +1028,8 @@
             selectedProductForModal = product;
             selectedSizeForModal = 'M'; // default
 
-            document.getElementById('modal-img').src = product.image;
+            const imgEl = document.getElementById('modal-img');
+            if (imgEl) imgEl.src = product.image;
             document.getElementById('modal-fabric-badge').textContent = product.fabric;
             document.getElementById('modal-title').textContent = product.title;
             document.getElementById('modal-price').textContent = formatPrice(product.priceLKR, product.priceUSD);
@@ -1687,7 +1041,7 @@
             sizesContainer.innerHTML = '';
             product.sizes.forEach(size => {
                 const btn = document.createElement('button');
-                btn.className = `px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                btn.className = `px-4 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     size === selectedSizeForModal 
                         ? 'bg-[#1A1A1A] text-white border-[#1A1A1A]' 
                         : 'bg-[#F4F1EA] text-[#1A1A1A] border-[#D5CCBE] hover:border-[#1A1A1A]'
@@ -1695,7 +1049,7 @@
                 btn.textContent = size;
                 btn.addEventListener('click', () => {
                     selectedSizeForModal = size;
-                    openProductModal(product.id); // Re-render modal sizing state
+                    openProductModal(product.id);
                 });
                 sizesContainer.appendChild(btn);
             });
@@ -1704,29 +1058,22 @@
             modal.classList.remove('hidden');
             setTimeout(() => {
                 modal.classList.remove('opacity-0');
-                modal.querySelector('div').classList.remove('scale-95');
+                modal.querySelector('div')?.classList.remove('scale-95');
             }, 10);
         }
 
         // Close Product Modal
         function closeProductModal() {
             const modal = document.getElementById('product-modal');
+            if (!modal) return;
             modal.classList.add('opacity-0');
-            modal.querySelector('div').classList.add('scale-95');
+            modal.querySelector('div')?.classList.add('scale-95');
             setTimeout(() => {
                 modal.classList.add('hidden');
             }, 300);
         }
 
-        // Shopping bag disabled (Direct WhatsApp Concierge ordering)
-        function renderCart() {}
-        function openCartDrawer() {}
-        function closeCartDrawer() {}
-        window.renderCart = renderCart;
-        window.openCartDrawer = openCartDrawer;
-        window.closeCartDrawer = closeCartDrawer;
-
-        // Pinterest-Inspired Hero Engine Data & Logic (Harmonized with 001studio)
+        // Pinterest-Inspired Hero Engine Data & Logic
         const heroItems = [
             {
                 id: 1,
@@ -1841,7 +1188,6 @@
                 return;
             }
 
-            // 1. Trigger exit animations
             if (imgEl) {
                 imgEl.classList.remove('garment-animating-enter');
                 imgEl.classList.add('garment-animating-exit');
@@ -1852,7 +1198,6 @@
             if (priceEl) priceEl.classList.remove('text-swap-anim');
 
             setTimeout(() => {
-                // 2. Update content
                 if (counterEl) counterEl.textContent = `0${heroIndex + 1} / 0${heroItems.length}`;
                 if (headlineEl) {
                     headlineEl.innerHTML = `${item.headlineMain}<br><span class="font-normal italic text-[#9E8058]">${item.headlineSub}</span>`;
@@ -1886,7 +1231,6 @@
                 if (thumbImg) thumbImg.src = nextItem.image;
                 if (thumbTitle) thumbTitle.textContent = nextItem.title;
 
-                // 3. Trigger enter animation on garment
                 if (imgEl) {
                     imgEl.src = item.image;
                     imgEl.alt = item.title;
@@ -1920,119 +1264,153 @@
             }
         }
 
+        // Optimized Hero Parallax (Cached rect)
         function initHeroParallax() {
             const card = document.getElementById('hero-floating-card');
             const garment = document.getElementById('hero-garment-wrapper');
             if (!card) return;
 
+            let cardRect = null;
+            let rafParallax = null;
+
+            card.addEventListener('mouseenter', () => {
+                cardRect = card.getBoundingClientRect();
+                stopHeroAutoCycle();
+            }, { passive: true });
+
             card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left - rect.width / 2;
-                const y = e.clientY - rect.top - rect.height / 2;
+                if (!cardRect) return;
+                if (rafParallax) return;
+                rafParallax = requestAnimationFrame(() => {
+                    rafParallax = null;
+                    const x = e.clientX - cardRect.left - cardRect.width / 2;
+                    const y = e.clientY - cardRect.top - cardRect.height / 2;
 
-                const rotateX = (-y / rect.height) * 4;
-                const rotateY = (x / rect.width) * 4;
+                    const rotateX = (-y / cardRect.height) * 3;
+                    const rotateY = (x / cardRect.width) * 3;
 
-                card.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
-                if (garment) {
-                    garment.style.transform = `translate(${(x * 0.03).toFixed(1)}px, ${(y * 0.03).toFixed(1)}px)`;
-                }
-            });
-
-            card.addEventListener('mouseenter', stopHeroAutoCycle);
+                    card.style.transform = `perspective(1200px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+                    if (garment) {
+                        garment.style.transform = `translate(${(x * 0.02).toFixed(1)}px, ${(y * 0.02).toFixed(1)}px)`;
+                    }
+                });
+            }, { passive: true });
 
             card.addEventListener('mouseleave', () => {
+                cardRect = null;
+                if (rafParallax) {
+                    cancelAnimationFrame(rafParallax);
+                    rafParallax = null;
+                }
                 card.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg)';
                 if (garment) {
                     garment.style.transform = 'translate(0px, 0px)';
                 }
                 startHeroAutoCycle();
+            }, { passive: true });
+        }
+
+        // Search Modal Controller
+        function openSearchModal() {
+            const modal = document.getElementById('search-modal');
+            const input = document.getElementById('catalog-search-input');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('div')?.classList.remove('scale-95');
+                input?.focus();
+            }, 10);
+        }
+
+        function closeSearchModal() {
+            const modal = document.getElementById('search-modal');
+            if (!modal) return;
+            modal.classList.add('opacity-0');
+            modal.querySelector('div')?.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function performLiveSearch(query) {
+            const container = document.getElementById('search-results-container');
+            if (!container) return;
+            const q = query.trim().toLowerCase();
+
+            if (!q) {
+                container.innerHTML = '<p class="text-xs text-[#736B63] text-center py-6">Type above to instantly discover garments in our collection.</p>';
+                return;
+            }
+
+            const currentProducts = window.StudioStore ? window.StudioStore.getProducts() : products;
+            const matches = currentProducts.filter(p => 
+                p.title.toLowerCase().includes(q) || 
+                p.fabric.toLowerCase().includes(q) || 
+                p.description.toLowerCase().includes(q)
+            );
+
+            if (matches.length === 0) {
+                container.innerHTML = `<p class="text-xs text-[#736B63] text-center py-6">No styles found matching "${query}". Try searching "Linen", "Cotton", "Dress", or "Trouser".</p>`;
+                return;
+            }
+
+            container.innerHTML = matches.map(p => `
+                <div class="flex items-center justify-between p-3 rounded-2xl bg-white border border-[#EAE5DC] hover:border-[#1A1A1A] transition-colors cursor-pointer search-result-item" data-id="${p.id}">
+                    <div class="flex items-center space-x-3 min-w-0">
+                        <img src="${p.image}" alt="${p.title}" width="50" height="60" class="w-12 h-14 object-cover rounded-xl bg-[#EAE5DC] flex-shrink-0">
+                        <div class="truncate">
+                            <span class="text-[10px] uppercase tracking-wider text-[#9E8058] font-bold">${p.fabric}</span>
+                            <h4 class="serif-heading text-base text-[#1A1A1A] font-semibold truncate leading-tight">${p.title}</h4>
+                            <span class="text-xs font-semibold text-[#1A1A1A]">${formatPrice(p.priceLKR, p.priceUSD)}</span>
+                        </div>
+                    </div>
+                    <button class="px-3 py-1.5 rounded-full bg-[#1A1A1A] text-white text-[11px] font-semibold uppercase tracking-wider flex-shrink-0 ml-2">
+                        View
+                    </button>
+                </div>
+            `).join('');
+
+            container.querySelectorAll('.search-result-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const id = parseInt(item.getAttribute('data-id'), 10);
+                    closeSearchModal();
+                    openProductModal(id);
+                });
             });
         }
 
         // Event Listeners Initialization
         window.addEventListener('DOMContentLoaded', () => {
-            // Render initial catalog & Pinterest hero
-            renderProducts('All');
             renderHero();
             initHeroParallax();
             startHeroAutoCycle();
 
-            // Attach 3D tilt to fabric filter cards, hero thumbnail, and hero garment
+            // Attach 3D tilt to cards
+            document.querySelectorAll('.item-tilt-card').forEach(el => attachItemTilt(el, 8));
             document.querySelectorAll('.fabric-filter-card').forEach(el => attachItemTilt(el, 6));
             attachItemTilt(document.getElementById('hero-mini-thumb-btn'), 6);
             attachItemTilt(document.getElementById('hero-garment-wrapper'), 7);
 
-            // Initialize Admin engine
-            if (window.StudioAdmin) window.StudioAdmin.init();
-
-            // Owner-Only Admin Portal Visibility Management
-            function setupOwnerAdminMode() {
-                // Purge legacy persistent localStorage so regular site visits NEVER show admin buttons
-                try {
-                    localStorage.removeItem('001_admin_mode');
-                } catch (err) {}
-
-                const params = new URLSearchParams(window.location.search);
-                const adminParam = params.get('admin');
-                const adminHash = window.location.hash.toLowerCase() === '#admin';
-                const isAuthenticated = sessionStorage.getItem('001_admin_authenticated') === 'true';
-
-                // Explicitly disable/hide admin mode if visiting with ?admin=false or ?admin=0 or ?admin=hide
-                if (adminParam === 'false' || adminParam === '0' || adminParam === 'hide') {
-                    sessionStorage.removeItem('001_admin_authenticated');
-                    document.body.classList.remove('admin-mode-active');
-                    return;
-                }
-
-                // Show admin portal buttons ONLY if explicitly requested (?admin=1, #admin) or authenticated in this session
-                if (adminParam === '1' || adminParam === 'true' || adminHash || isAuthenticated) {
-                    document.body.classList.add('admin-mode-active');
-
-                    // If directly requested in URL or hash and not yet authenticated, prompt password modal immediately
-                    if ((adminParam === '1' || adminParam === 'true' || adminHash) && !isAuthenticated) {
-                        setTimeout(() => {
-                            if (window.StudioAdmin) window.StudioAdmin.open();
-                        }, 400);
-                    }
-                } else {
-                    document.body.classList.remove('admin-mode-active');
-                }
-
-                // Secret Owner Gesture: Triple-click on the "001STUDIO" logo
-                let logoClicks = 0;
-                let logoClickTimeout = null;
-                document.querySelectorAll('a[href="#home"]').forEach(logo => {
-                    logo.addEventListener('click', (e) => {
-                        logoClicks++;
-                        clearTimeout(logoClickTimeout);
-                        if (logoClicks >= 3) {
-                            e.preventDefault();
-                            logoClicks = 0;
-                            document.body.classList.add('admin-mode-active');
-                            if (window.showToast) window.showToast('Store Owner Admin Mode Unlocked', 'success');
-                            if (window.StudioAdmin) window.StudioAdmin.open();
-                        } else {
-                            logoClickTimeout = setTimeout(() => {
-                                logoClicks = 0;
-                            }, 800);
-                        }
-                    });
+            // Bind click events to initial pre-rendered product cards
+            document.querySelectorAll('.product-click').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    const id = parseInt(e.currentTarget.getAttribute('data-id'), 10);
+                    openProductModal(id);
                 });
+            });
 
-                // Secret Owner Keyboard Shortcut: Ctrl+Shift+A or Alt+A
-                window.addEventListener('keydown', (e) => {
-                    if ((e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) ||
-                        (e.altKey && (e.key === 'a' || e.key === 'A'))) {
-                        e.preventDefault();
-                        document.body.classList.add('admin-mode-active');
-                        if (window.showToast) window.showToast('Store Owner Admin Mode Unlocked', 'info');
-                        if (window.StudioAdmin) window.StudioAdmin.open();
+            // Bind initial WhatsApp direct order buttons
+            document.querySelectorAll('.whatsapp-direct-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(e.currentTarget.getAttribute('data-id'), 10);
+                    const prod = products.find(p => p.id === id);
+                    if (prod && window.StudioStore) {
+                        window.StudioStore.openWhatsAppForProduct(prod, 'M');
                     }
                 });
-            }
-
-            setupOwnerAdminMode();
+            });
 
             // Mobile menu toggle
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -2112,25 +1490,41 @@
             document.getElementById('hero-whatsapp-btn')?.addEventListener('click', () => {
                 window.StudioStore?.openGeneralWhatsAppChat();
             });
-            document.getElementById('hero-search-btn')?.addEventListener('click', () => {
-                document.getElementById('search-trigger')?.click();
+
+            // Modern Search Modal Triggers
+            document.getElementById('search-trigger')?.addEventListener('click', openSearchModal);
+            document.getElementById('hero-search-btn')?.addEventListener('click', openSearchModal);
+            document.getElementById('search-modal-close')?.addEventListener('click', closeSearchModal);
+            document.getElementById('search-modal')?.addEventListener('click', (e) => {
+                if (e.target.id === 'search-modal') closeSearchModal();
             });
-            document.getElementById('hero-admin-btn')?.addEventListener('click', () => {
-                if (window.StudioAdmin) window.StudioAdmin.open();
+            document.getElementById('catalog-search-input')?.addEventListener('input', (e) => {
+                performLiveSearch(e.target.value);
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeSearchModal();
             });
 
-            // Sticky Navigation Bar on Scroll
+            // Smooth Sticky Navigation Bar on Scroll (Throttled via requestAnimationFrame)
+            let scrollTicking = false;
             window.addEventListener('scroll', () => {
-                const stickyHeader = document.getElementById('sticky-header');
-                if (!stickyHeader) return;
-                if (window.scrollY > 160) {
-                    stickyHeader.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
-                    stickyHeader.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
-                } else {
-                    stickyHeader.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
-                    stickyHeader.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                if (!scrollTicking) {
+                    requestAnimationFrame(() => {
+                        const stickyHeader = document.getElementById('sticky-header');
+                        if (stickyHeader) {
+                            if (window.scrollY > 160) {
+                                stickyHeader.classList.remove('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                                stickyHeader.classList.add('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                            } else {
+                                stickyHeader.classList.remove('translate-y-0', 'opacity-100', 'pointer-events-auto');
+                                stickyHeader.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                            }
+                        }
+                        scrollTicking = false;
+                    });
+                    scrollTicking = true;
                 }
-            });
+            }, { passive: true });
 
             // Filter Tabs Logic
             const filterBtns = document.querySelectorAll('.filter-btn');
@@ -2155,7 +1549,6 @@
                     const fabric = card.getAttribute('data-fabric');
                     currentFilter = fabric;
                     
-                    // Update active state on filter buttons
                     filterBtns.forEach(b => {
                         if (b.getAttribute('data-filter') === fabric) {
                             b.classList.remove('bg-[#F4F1EA]', 'text-[#736B63]');
@@ -2168,13 +1561,13 @@
 
                     renderProducts(fabric);
                     const catalogSection = document.getElementById('catalog');
-                    catalogSection.scrollIntoView({ behavior: 'smooth' });
+                    catalogSection?.scrollIntoView({ behavior: 'smooth' });
                 });
             });
 
             // Modal Close Triggers
-            document.getElementById('modal-close').addEventListener('click', closeProductModal);
-            document.getElementById('product-modal').addEventListener('click', (e) => {
+            document.getElementById('modal-close')?.addEventListener('click', closeProductModal);
+            document.getElementById('product-modal')?.addEventListener('click', (e) => {
                 if (e.target.id === 'product-modal') closeProductModal();
             });
 
@@ -2184,12 +1577,6 @@
                 if (window.StudioStore) {
                     window.StudioStore.openWhatsAppForProduct(selectedProductForModal, selectedSizeForModal);
                 }
-            });
-
-            // Listen for Cloud Products Update (Supabase Real-Time Sync)
-            window.addEventListener('studio:products-updated', (e) => {
-                products = e.detail || (window.StudioStore ? window.StudioStore.getProducts() : products);
-                renderProducts(currentFilter);
             });
 
             // Global WhatsApp Concierge Triggers
@@ -2203,72 +1590,13 @@
                 window.StudioStore?.openGeneralWhatsAppChat();
             });
 
-            // Admin Buttons in Navigation
-            document.getElementById('nav-admin-btn')?.addEventListener('click', () => {
-                window.StudioAdmin?.open();
-            });
-            document.getElementById('mobile-admin-btn')?.addEventListener('click', () => {
-                window.StudioAdmin?.open();
-            });
-
-
             // Newsletter Form Submission
-            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
                 e.preventDefault();
-                const email = document.getElementById('newsletter-email').value;
-                if (email) {
+                const emailInput = document.getElementById('newsletter-email');
+                if (emailInput && emailInput.value) {
                     showToast('Welcome to the 001 Club! Check your inbox soon.');
                     document.getElementById('newsletter-form').reset();
-                }
-            });
-
-            // Search Trigger simulation
-            document.getElementById('search-trigger').addEventListener('click', () => {
-                const query = prompt('Search 001studio collection (e.g. Linen, Cotton, Dress, Trouser):');
-                if (query) {
-                    const q = query.toLowerCase();
-                    const found = products.filter(p => p.title.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || p.description.toLowerCase().includes(q));
-                    if (found.length > 0) {
-                        currentFilter = 'All';
-                        const grid = document.getElementById('product-grid');
-                        grid.innerHTML = '';
-                        found.forEach(product => {
-                            const card = document.createElement('div');
-                            card.className = 'item-tilt-card group bg-[#F4F1EA] rounded-3xl overflow-hidden border border-[#EAE5DC] flex flex-col justify-between transition-all';
-                            card.innerHTML = `
-                                <div class="relative aspect-[4/5] overflow-hidden bg-[#EAE5DC] cursor-pointer product-click" data-id="${product.id}">
-                                    <img src="${product.image}" alt="${product.title}" class="w-full h-full object-cover img-zoom" onerror="this.src='https://placehold.co/600x800/EAE5DC/1A1A1A?text=001studio'">
-                                    <span class="item-float-badge absolute top-4 left-4 bg-white/95 backdrop-blur-md text-[#1A1A1A] text-xs font-medium uppercase px-3 py-1 rounded-full tracking-[0.2em] shadow-sm">${product.fabric}</span>
-                                </div>
-                                <div class="p-6 flex flex-col justify-between flex-1">
-                                    <div>
-                                        <div class="flex justify-between items-baseline mb-2">
-                                            <span class="text-xs uppercase tracking-[0.22em] text-[#736B63] font-normal">Atelier Sri Lanka</span>
-                                            <span class="serif-heading text-xl sm:text-2xl font-light text-[#1A1A1A] tracking-tight">${formatPrice(product.priceLKR, product.priceUSD)}</span>
-                                        </div>
-                                        <h3 class="serif-heading text-2xl font-normal text-[#1A1A1A] cursor-pointer product-click hover:text-[#9E8058] transition-colors leading-snug" data-id="${product.id}">${product.title}</h3>
-                                    </div>
-                                    <div class="pt-4 mt-5 border-t border-[#EAE5DC] flex items-center justify-between">
-                                        <span class="text-xs tracking-wider text-[#736B63] font-light">Sizes: XS &ndash; 3XL</span>
-                                        <button class="text-xs font-semibold uppercase tracking-[0.18em] text-[#1A1A1A] hover:text-[#9E8058] transition-colors product-click flex items-center space-x-1" data-id="${product.id}">
-                                            <span>View Details</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                            `;
-                            grid.appendChild(card);
-                            attachItemTilt(card, 8);
-                        });
-                        document.querySelectorAll('.product-click').forEach(el => {
-                            el.addEventListener('click', (ev) => {
-                                openProductModal(parseInt(ev.currentTarget.getAttribute('data-id')));
-                            });
-                        });
-                        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-                        showToast(`Found ${found.length} style(s) matching "${query}"`);
-                    } else {
-                        showToast(`No styles found matching "${query}"`, 'error');
-                    }
                 }
             });
         });

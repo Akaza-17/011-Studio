@@ -15,8 +15,8 @@
 # Owner direct route to Admin Portal
 [[redirects]]
   from = "/admin"
-  to = "/index.html?admin=1"
-  status = 302
+  to = "/admin.html"
+  status = 200
 
 # Redirect all routing gracefully to index.html if needed
 [[redirects]]

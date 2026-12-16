@@ -492,13 +492,20 @@ window.StudioAdmin = (function () {
         document.getElementById('nav-admin-btn')?.addEventListener('click', authenticate);
         document.getElementById('mobile-admin-btn')?.addEventListener('click', authenticate);
         document.getElementById('hero-admin-btn')?.addEventListener('click', authenticate);
-        document.getElementById('admin-close')?.addEventListener('click', closeAdminModal);
+        document.getElementById('admin-close')?.addEventListener('click', () => {
+            if (window.location.pathname.includes('admin')) {
+                window.location.href = 'index.html';
+            } else {
+                closeAdminModal();
+            }
+        });
         document.getElementById('admin-lock-btn')?.addEventListener('click', () => {
             isAuthenticated = false;
             sessionStorage.removeItem('001_admin_authenticated');
             document.body.classList.remove('admin-mode-active');
             closeAdminModal();
             window.showToast?.("Admin Portal Locked", "info");
+            openLoginModal();
         });
 
         // Passkey Login Modal Listeners

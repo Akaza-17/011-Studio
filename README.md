@@ -68,24 +68,20 @@ Could you please confirm availability and guide me through the next steps? Thank
 
 ## 🔐 Owner-Only Store Management (Garment CRUD)
 
-The Admin Portal is **completely hidden from ordinary visitors and customers**. Only you (the store owner) can reveal and unlock it:
+The Admin Portal is now **completely separated from the public customer storefront** into its own dedicated dashboard (`admin.html`).
 
-### 🔑 How to Reveal the Admin Portal (Owner Only)
-Choose any of these convenient methods to reveal the Admin Portal:
+### 🔑 How to Access the Admin Dashboard (Owner Only)
+Access the dedicated Admin Dashboard directly via its private URL:
 
-1. **Secret URL Parameter (Recommended for Mobile & PC)**:
-   - Visit: `https://your-site.netlify.app/?admin=1` (or `#admin`)
-   - Once activated, your browser **remembers your device** so you won't need to type the parameter again.
-2. **Secret Brand Gesture (Quick on Phone & PC)**:
-   - **Triple-click (tap 3 times)** the `001STUDIO` logo in the top navigation bar or hero card capsule.
-3. **Keyboard Shortcut (Desktop)**:
-   - Press `Ctrl + Shift + A` (or `Alt + A`) anywhere on the page.
+1. **Direct Admin URL**:
+   - Local: `http://localhost/001/001/admin.html` (or open [admin.html](file:///c:/wamp64/www/001/001/admin.html))
+   - Live Netlify Deployment: `https://your-site.netlify.app/admin` (or `https://your-site.netlify.app/admin.html`)
+   - Or click the discrete **"Store Manager"** lock link in the website footer.
 
-### 🛡️ Unlocking the Admin Portal
-1. Click the **Admin** button (now visible in the top navbar, mobile menu, hero pill bar, or footer).
-2. Enter the secure store owner passkey: **`Studio001@`**
-   *(Note: The input field placeholder has been removed for privacy & security).*
-3. The **Garments & Showcase** tab opens automatically:
+### 🛡️ Unlocking the Admin Dashboard
+1. Open the Admin URL above.
+2. Enter the store owner passkey: **`Studio001@`**
+3. Click **"Unlock Portal"**. The **Garments & Showcase** dashboard opens immediately:
    - **Add New Garment**: Click **"+ Add New Garment"**.
      - Title, Fabric category (Linen, Cotton, Poly, Silk, etc.)
      - Price in LKR (USD is calculated automatically)
@@ -97,9 +93,9 @@ Choose any of these convenient methods to reveal the Admin Portal:
    - **Delete Garment**: Click **"Delete"** with a confirmation prompt.
    - **Search Filter**: Type any keyword into the admin search bar to find garments instantly.
    - **1-Click Backup Export**: Download a full JSON backup file of your product catalog anytime.
-4. **Locking / Re-hiding**:
+4. **Locking / Sign Out**:
    - Tap **"Lock"** in the admin header to sign out and lock the portal.
-   - To hide the buttons again completely on a device, simply visit `https://your-site.netlify.app/?admin=false`.
+   - Click **"View Store"** or **"Storefront"** to return to the public website.
 
 ---
 
@@ -113,7 +109,7 @@ By default, the website saves changes locally. Connecting a **free Supabase data
 4. In your Supabase Dashboard, go to **Project Settings -> API**:
    - Copy **Project URL** (e.g. `https://xyzcompany.supabase.co`)
    - Copy **anon / public key** (`eyJhbGci...`)
-5. Open your website -> Reveal Admin (`?admin=1` or triple-click logo) -> Unlock (`Studio001@`) -> Click **"WhatsApp & Cloud Sync"** tab:
+5. Open Admin Portal (`/admin.html` or `/admin`) -> Unlock (`Studio001@`) -> Click **"WhatsApp & Cloud Sync"** tab:
    - Paste your **WhatsApp phone number** (e.g. `94771234567`)
    - Paste your **Supabase URL** and **Anon Key**
    - Click **"Test Connection"** to verify
@@ -126,16 +122,20 @@ By default, the website saves changes locally. Connecting a **free Supabase data
 ## 📁 Project Structure
 
 ```text
-├── index.html              # Main storefront, WhatsApp ordering, and Admin modal
-├── netlify.toml            # Netlify deployment configuration & security headers
+├── index.html              # High-performance storefront & WhatsApp ordering
+├── admin.html              # Dedicated standalone visual Admin Portal & cloud manager
+├── netlify.toml            # Netlify deployment configuration & /admin route
 ├── vercel.json             # Vercel deployment configuration (alternative)
 ├── supabase_schema.sql     # PostgreSQL schema with Row-Level Security for products
+├── css/
+│   ├── input.css           # Tailwind & luxury custom styling source
+│   └── style.min.css       # Precompiled production-ready minified stylesheet
 ├── js/
 │   ├── config.js           # Brand info, default WhatsApp number, and fallback config
 │   ├── store.js            # State store, Supabase cloud sync, and WhatsApp URL builders
-│   ├── admin.js            # In-page passkey login, visual CRUD, and cloud settings
+│   ├── admin.js            # Visual CRUD, live cloud settings, and orders manager
 │   └── checkout.js         # Optional bag checkout logic
-├── images/                 # Local garment photography
+├── images/                 # Optimized local garment photography
 └── README.md               # Complete documentation & deployment guide
 ```
 
